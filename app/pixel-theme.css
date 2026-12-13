@@ -1,10 +1,20 @@
 /* Pixel theme. Light mode = Forest Quest, dark mode = Matrix (lib/pixel-theme.ts switches them).
    Every rule is scoped to html.theme-pixel, which a small script in <head> sets before the page draws. */
 
+/* The two pixel fonts ship with the site, so they load even where Google Fonts is blocked. */
+@import "@fontsource/vt323";
+@import "@fontsource/press-start-2p";
+
+/* Fallbacks scaled to the pixel fonts' width (measured), so text keeps its size while the fonts
+   load or if they ever fail. VT323 is ~73% as wide as Consolas; Press Start 2P ~182%. */
+@font-face { font-family: "VT323 Fallback"; src: local("Consolas"), local("Menlo"), local("DejaVu Sans Mono"); size-adjust: 73%; }
+@font-face { font-family: "VT323 Fallback Courier"; src: local("Courier New"), local("Courier"); size-adjust: 67%; }
+@font-face { font-family: "Press Start 2P Fallback"; src: local("Consolas"), local("Menlo"), local("DejaVu Sans Mono"); size-adjust: 182%; }
+
 html.theme-pixel {
-  --display: "Press Start 2P", "VT323", monospace;
-  --sans: "VT323", ui-monospace, monospace;
-  --hand: "VT323", monospace;
+  --display: "Press Start 2P", "Press Start 2P Fallback", "VT323", monospace;
+  --sans: "VT323", "VT323 Fallback", "VT323 Fallback Courier", ui-monospace, monospace;
+  --hand: "VT323", "VT323 Fallback", "VT323 Fallback Courier", monospace;
   --px: 4px;
   /* 8-bit notched border: four hard edges, corners left empty. */
   --px-border: 0 calc(-1 * var(--px)) 0 0 var(--ink), 0 var(--px) 0 0 var(--ink), calc(-1 * var(--px)) 0 0 0 var(--ink), var(--px) 0 0 0 var(--ink);
@@ -84,7 +94,7 @@ html.theme-pixel .stat.small strong { font-size: 16px; }
 html.theme-pixel .wordmark { font-size: 15px; font-weight: 400; }
 html.theme-pixel .header-ask { font-size: 20px; }
 html.theme-pixel .site-header nav { font-size: 21px; }
-html.theme-pixel .scribble { font-family: "VT323", monospace; font-size: clamp(20px, 2vw, 26px); }
+html.theme-pixel .scribble { font-family: var(--sans); font-size: clamp(20px, 2vw, 26px); }
 
 /* The stepped edge leads into the mustard About section, so it takes that colour. */
 html.theme-pixel .hero-edge { fill: var(--mustard); }
