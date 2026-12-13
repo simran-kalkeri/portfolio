@@ -3,6 +3,7 @@
 // in notes-only mode here: the same guardrails and retrieval, answering by quoting the knowledge docs.
 import { createRoot } from "react-dom/client";
 import "../app/globals.css";
+import "../app/pixel-theme.css";
 import Page from "../app/page.tsx";
 import { notesAnswer } from "../lib/guide.ts";
 import { validateChatPayload } from "../lib/retrieval.ts";

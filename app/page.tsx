@@ -1,6 +1,7 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
-import { ArrowUpRight, BookOpen, Check, ChevronDown, ChevronRight, CodeXml, Copy, Mail, Cpu, Database, BrainCircuit, LayoutGrid, MessageCircle, Play, Send, X } from "lucide-react";
+import { ArrowUpRight, BookOpen, Check, Moon, Sun, ChevronDown, ChevronRight, CodeXml, Copy, Mail, Cpu, Database, BrainCircuit, LayoutGrid, MessageCircle, Play, Send, X } from "lucide-react";
+import { initPixelTheme, setThemeMode, currentMode, type ThemeMode } from "../lib/pixel-theme";
 import { profile, projects, moreProjects, skillGroups, repositoryUrl, sourceUrl, type MinorProject, type Project } from "../lib/portfolio-data";
 
 type Source = { id: string; title: string; url: string };
@@ -150,6 +151,12 @@ export default function Portfolio() {
   const [demoOn, setDemoOn] = useState(true);
   const [moreOpen, setMoreOpen] = useState(false);
   const [copied, setCopied] = useState(false);
+  // Pixel theme: light = Forest Quest, dark = Matrix. The boot script in <head> already picked the mode.
+  useEffect(() => { initPixelTheme(); }, []);
+  function toggleMode() {
+    const next: ThemeMode = currentMode() === "dark" ? "light" : "dark";
+    setThemeMode(next);
+  }
   async function copyEmail() {
     try { await navigator.clipboard.writeText(profile.email); setCopied(true); setTimeout(() => setCopied(false), 2000); }
     catch { window.location.href = "mailto:" + profile.email; }
@@ -247,6 +254,10 @@ export default function Portfolio() {
         <a className="wordmark" href="#home">simran kalkeri</a>
         <nav aria-label="Main"><a href="#about">About</a><a href="#work">Projects</a><a href="#contact">Contact</a></nav>
         <button className="header-ask" onClick={() => openGuide()}><MessageCircle size={17} />Ask about me</button>
+        <button className="mode-toggle" onClick={toggleMode} aria-label="Switch between light and dark mode" title="Light / dark mode">
+          <Moon className="icon-moon" size={18} aria-hidden="true" />
+          <Sun className="icon-sun" size={18} aria-hidden="true" />
+        </button>
       </div>
     </header>
 

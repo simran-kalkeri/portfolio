@@ -8,7 +8,9 @@
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,600..800&family=Caveat:wght@600&display=swap" />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&display=swap" />
+    <!-- Applies the saved or system light/dark mode before the page draws (same as THEME_BOOT_SCRIPT in lib/pixel-theme.ts). -->
+    <script>(function(){try{var m=localStorage.getItem("simran-theme");if(m!=="light"&&m!=="dark")m=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";var d=document.documentElement;d.classList.add("theme-pixel");d.dataset.palette=m==="dark"?"matrix":"forest";d.dataset.mode=m;}catch(e){document.documentElement.classList.add("theme-pixel");document.documentElement.dataset.palette="forest";}})();</script>
   </head>
   <body>
     <div id="root"></div>

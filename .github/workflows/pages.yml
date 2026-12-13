@@ -1,5 +1,5 @@
 # Builds the static portfolio (notes-only project guide) and publishes it to GitHub Pages
-# at https://simran-kalkeri.github.io/simran-kalkeri-portfolio/ on every push to main.
+# at https://simran-kalkeri.github.io/portfolio/ on every push to main.
 # One-time setup: repository Settings -> Pages -> Source: "GitHub Actions".
 name: Deploy to GitHub Pages
 

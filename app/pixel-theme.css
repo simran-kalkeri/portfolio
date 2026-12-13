@@ -1,0 +1,173 @@
+/* Pixel theme. Light mode = Forest Quest, dark mode = Matrix (lib/pixel-theme.ts switches them).
+   Every rule is scoped to html.theme-pixel, which a small script in <head> sets before the page draws. */
+
+html.theme-pixel {
+  --display: "Press Start 2P", "VT323", monospace;
+  --sans: "VT323", ui-monospace, monospace;
+  --hand: "VT323", monospace;
+  --px: 4px;
+  /* 8-bit notched border: four hard edges, corners left empty. */
+  --px-border: 0 calc(-1 * var(--px)) 0 0 var(--ink), 0 var(--px) 0 0 var(--ink), calc(-1 * var(--px)) 0 0 0 var(--ink), var(--px) 0 0 0 var(--ink);
+  --shadow: var(--px-border), calc(var(--px) * 2) calc(var(--px) * 2) 0 0 var(--ink);
+  --shadow-sm: var(--px-border), var(--px) var(--px) 0 0 var(--ink);
+  -webkit-font-smoothing: none;
+  font-smooth: never;
+}
+html.theme-pixel body { font-size: 21px; line-height: 1.35; letter-spacing: .01em;
+  background-color: var(--paper);
+  background-image: linear-gradient(rgba(35,21,25,.045) 1px, transparent 1px), linear-gradient(90deg, rgba(35,21,25,.045) 1px, transparent 1px);
+  background-size: 8px 8px; }
+
+/* Square everything; notched pixel borders replace rounded outlines. */
+html.theme-pixel *, html.theme-pixel *::before, html.theme-pixel *::after { border-radius: 0 !important; }
+html.theme-pixel :is(.chat-card, .bubble, .card, .demo-frame, .btn, .chips button, .chips.preview span, .header-ask, .launcher, .teaser,
+  .more-toggle, .more-panel > ul, .contact-tile, .project-dialog, .filters button, .card-stack span, .toolbox li, .sources a,
+  .composer button, .tile-icon, .status-dot, .card-kind em, .more-title em, .frame-flow li span, .launcher-face, .confidential-note) {
+  border: 0 !important;
+  box-shadow: var(--px-border);
+}
+html.theme-pixel :is(.chat-card, .card, .demo-frame, .feature .demo-frame, .more-toggle, .contact-tile, .launcher, .project-dialog) { box-shadow: var(--shadow); }
+html.theme-pixel :is(.btn, .header-ask, .composer button, .teaser) { box-shadow: var(--shadow-sm); }
+html.theme-pixel .card .demo-frame, html.theme-pixel .dialog-inner .demo-frame { box-shadow: 0 var(--px) 0 0 var(--ink); }
+html.theme-pixel .more.is-open .more-toggle { box-shadow: var(--px-border); }
+html.theme-pixel .more.is-open .more-panel > ul { box-shadow: var(--px-border), calc(var(--px) * 2) calc(var(--px) * 2) 0 0 var(--ink); }
+html.theme-pixel .card .demo-frame { margin: 0; }
+
+/* Hover and press move in whole pixels. */
+html.theme-pixel :is(.btn, .header-ask, .launcher, .contact-tile, .more-toggle, .composer button):hover { transform: translate(calc(-1 * var(--px)), calc(-1 * var(--px))); }
+html.theme-pixel :is(.btn, .header-ask, .launcher, .contact-tile, .more-toggle, .composer button):active { transform: translate(var(--px), var(--px)); box-shadow: var(--px-border); }
+html.theme-pixel * { transition-timing-function: steps(3, end) !important; }
+
+/* Type: blocky display face, terminal body. */
+html.theme-pixel .hero h1 { font-family: var(--display); font-weight: 700; font-stretch: normal; letter-spacing: -.01em; line-height: 1; font-size: clamp(44px, 8.5vw, 96px); text-shadow: var(--px) var(--px) 0 var(--teal-deep); }
+html.theme-pixel h2 { font-family: var(--display); font-weight: 700; font-stretch: normal; letter-spacing: 0; }
+html.theme-pixel :is(.feature h3, .card h3, .more-heading, .tile-text strong, .launcher-text strong, .toolbox h3, .dialog-body h3, .wordmark, .stat strong) { font-family: var(--display); font-stretch: normal; letter-spacing: 0; }
+html.theme-pixel .wordmark { font-weight: 700; font-size: 22px; }
+html.theme-pixel .lede { font-size: clamp(22px, 2vw, 26px); }
+html.theme-pixel :is(.chat-head, .btn, .header-ask, .chips button, .chips.preview span, .card-kind, .more-hint, .frame-note, .frame-flow li span) { font-family: var(--sans); font-size: 20px; letter-spacing: .02em; }
+html.theme-pixel .bubble { font-size: 21px; line-height: 1.25; }
+html.theme-pixel .scribble { font-family: var(--display); font-size: clamp(16px, 1.6vw, 20px); font-weight: 500; transform: none; }
+
+/* A solid block cursor, like an old terminal. */
+html.theme-pixel .hero-caret { width: .42em; height: .78em; vertical-align: -.04em; margin-left: .12em; }
+html.theme-pixel .caret { width: .5em; }
+
+/* Status dots and bullets become single pixels. */
+html.theme-pixel :is(.status-dot, .card-kind i, .more-title i) { width: 10px; height: 10px; }
+html.theme-pixel .highlights li::before { border: 0; box-shadow: none; width: 8px; height: 8px; top: .55em; }
+
+/* Pixelated illustrations (pixel.ts swaps in low-resolution versions). */
+html.theme-pixel :is(.hero-art img, .about-art) { image-rendering: pixelated; }
+html.theme-pixel .launcher-face { image-rendering: pixelated; }
+
+/* Light scanlines over the hero, kept faint so text stays crisp. */
+html.theme-pixel .hero::before { content: ""; position: absolute; inset: 0; pointer-events: none; z-index: 0;
+  background: repeating-linear-gradient(to bottom, rgba(0,0,0,.06) 0 2px, transparent 2px 4px); }
+html.theme-pixel .hero > :not(.hero-edge) { position: relative; z-index: 1; }
+html.theme-pixel .hero-edge { z-index: 2; }
+
+/* Chat typing dots as square pixels. */
+html.theme-pixel .typing i { width: 8px; height: 8px; }
+
+/* Press Start 2P is wide: scale the headings to fit, with a little more line height. */
+html.theme-pixel .hero h1 { font-size: clamp(26px, 5vw, 62px); line-height: 1.25; font-weight: 400; letter-spacing: 0; }
+html.theme-pixel h2 { font-size: clamp(22px, 3.2vw, 38px); line-height: 1.3; font-weight: 400; }
+html.theme-pixel .contact h2 { font-size: clamp(20px, 2.8vw, 34px); max-width: 24ch; }
+html.theme-pixel .feature h3 { font-size: clamp(18px, 2.2vw, 26px); line-height: 1.35; font-weight: 400; }
+html.theme-pixel .card h3 { font-size: 17px; line-height: 1.4; font-weight: 400; }
+html.theme-pixel :is(.more-heading, .tile-text strong) { font-size: 16px; font-weight: 400; }
+html.theme-pixel .launcher-text strong { font-size: 13px; font-weight: 400; }
+html.theme-pixel .toolbox h3, html.theme-pixel .dialog-body h3 { font-size: 14px; font-weight: 400; line-height: 1.5; }
+html.theme-pixel .dialog-body h2 { font-size: clamp(18px, 2.4vw, 26px); }
+html.theme-pixel .stat strong { font-size: clamp(18px, 2.2vw, 26px); font-weight: 400; }
+html.theme-pixel .stat.small strong { font-size: 16px; }
+html.theme-pixel .wordmark { font-size: 15px; font-weight: 400; }
+html.theme-pixel .header-ask { font-size: 20px; }
+html.theme-pixel .site-header nav { font-size: 21px; }
+html.theme-pixel .scribble { font-family: "VT323", monospace; font-size: clamp(20px, 2vw, 26px); }
+
+/* The stepped edge leads into the mustard About section, so it takes that colour. */
+html.theme-pixel .hero-edge { fill: var(--mustard); }
+
+/* The terminal font runs small: lift the small print so it stays readable. */
+html.theme-pixel :is(.tile-text span, .stat span, .card-stack span, .toolbox li, .more-note, .card-short, .feature-short, .chat-meta, .contact-sub, .work-sub, .sources a, .teaser-ask, .launcher-text small, .private-note, .confidential-note, .footer, .frame-bar) { font-size: 19px; }
+html.theme-pixel :is(.about-copy > p, .dialog-overview, .highlights li) { font-size: 21px; line-height: 1.35; }
+
+/* ---------- Colour modes ---------- */
+html.theme-pixel { --card: #fff; --hero-text: #d9efe9; --contact-text: #f6d3dc; --line: #d9cccc; --online: #4ade80; }
+
+/* Forest Quest: an RPG overworld on parchment. */
+html.theme-pixel[data-palette="forest"] {
+  --ink: #1b1a10; --paper: #f6efd9; --card: #fffaea; --teal: #2d5a3d; --teal-deep: #1b3a26;
+  --crimson: #8c2f1b; --mustard: #d9a441; --pink: #e8886a; --muted: #5e5a42;
+  --hero-text: #d7e8c4; --contact-text: #f3d6c8; --line: #d8cba5; --online: #8fd16a;
+}
+
+/* Matrix: bright phosphor green on black, with faint binary rain behind the whole site.
+   A dark palette, so text and borders are green and surfaces are near-black. Big sections are
+   see-through so the rain shows behind them; cards, chat and buttons stay solid. */
+html.theme-pixel[data-palette="matrix"] {
+  --ink: #00ff41; --paper: #020a04; --card: #041a0a; --teal: transparent; --teal-deep: #000000;
+  --crimson: rgba(3, 31, 11, .62); --mustard: rgba(5, 46, 18, .55); --pink: #0b4d1f; --muted: #3fbf5f;
+  --hero-text: #8dffa8; --contact-text: #8dffa8; --line: #0f5c26; --online: #00ff41;
+  background: #000;
+}
+html.theme-pixel[data-palette="matrix"] body { background: transparent; }
+html.theme-pixel[data-palette="matrix"] .site-header { background: rgba(0, 0, 0, .85); border-bottom-color: var(--line); }
+html.theme-pixel[data-palette="matrix"] :is(.site-header, .hero, .contact, .hero h1, .contact h2, .frame-placeholder, .btn-ink, .contact-guide) { color: var(--ink); }
+html.theme-pixel[data-palette="matrix"] :is(.tone-teal, .tone-crimson) { --tone: #031f0b; --on-tone: var(--ink); }
+html.theme-pixel[data-palette="matrix"] :is(.tone-mustard, .tone-pink) { --tone: #0b4d1f; --on-tone: var(--ink); }
+html.theme-pixel[data-palette="matrix"] .hero h1 { text-shadow: 0 0 12px rgba(0, 255, 65, .55), var(--px) var(--px) 0 #003b10; }
+html.theme-pixel[data-palette="matrix"] :is(.btn-ink, .bubble.user) { background: #0b4d1f; }
+html.theme-pixel[data-palette="matrix"] .scribble { color: var(--muted); }
+html.theme-pixel[data-palette="matrix"] .scribble path { stroke: var(--muted); }
+html.theme-pixel[data-palette="matrix"] ::selection { background: var(--ink); color: #000; }
+html.theme-pixel[data-palette="matrix"] :is(.about, .work, .contact, .footer) { border-color: var(--line); }
+html.theme-pixel[data-palette="matrix"] .hero::before { display: none; }
+/* Plain text gets a black halo so it stays crisp over the rain. */
+html.theme-pixel[data-palette="matrix"] :is(.lede, .about-copy > p, .work-sub, .contact-sub, .feature-short, .card-short, .stat span, .card-kind, .footer) {
+  text-shadow: 0 0 3px #000, 0 0 7px #000;
+}
+
+/* Binary rain, fixed behind the whole site (matrix palette only; pixel.ts draws it). */
+.matrix-rain { position: fixed; inset: 0; width: 100vw; height: 100vh; pointer-events: none; z-index: -1; opacity: .32; }
+
+/* Hard-coded colours in the base theme, routed through the palette. */
+html.theme-pixel :is(.bubble.assistant, .card, .demo-frame, .more-panel > ul, .project-dialog, .teaser, .composer:focus-within) { background-color: var(--card); }
+html.theme-pixel .lede { color: var(--hero-text); }
+html.theme-pixel .contact-sub { color: var(--contact-text); }
+html.theme-pixel :is(.card-stack span, .card-kind em, .more-title em) { border-color: var(--line); }
+html.theme-pixel .more li + li { border-top-color: var(--line); }
+html.theme-pixel .launcher-face::after { background: var(--online); }
+html.theme-pixel .hero h1 { color: var(--paper); }
+
+
+/* More projects: the bar and rows follow the palette instead of plain white. */
+html.theme-pixel :is(.more-toggle, .more-panel > ul) { background-color: var(--card); }
+html.theme-pixel .more-row:hover { background-color: var(--paper); }
+html.theme-pixel[data-palette="matrix"] .more-github { background: #031f0b; }
+html.theme-pixel[data-palette="matrix"] .more-github .more-row:hover { background: #0b4d1f; }
+html.theme-pixel[data-palette="matrix"] :is(.more-github .more-title, .more-github .more-note) { color: var(--ink); }
+html.theme-pixel .more-github .more-title { font-size: 14px; font-weight: 400; line-height: 1.4; }
+
+/* Light / dark mode toggle in the header. */
+.mode-toggle { display: inline-grid; place-items: center; width: 40px; height: 40px; margin-left: 12px; flex: none;
+  background: var(--card, #fff); color: var(--ink); border: 2px solid var(--ink); cursor: pointer; }
+html.theme-pixel .mode-toggle { border: 0; box-shadow: var(--shadow-sm); }
+html.theme-pixel .mode-toggle:hover { transform: translate(calc(-1 * var(--px)), calc(-1 * var(--px))); }
+html.theme-pixel .mode-toggle:active { transform: translate(var(--px), var(--px)); box-shadow: var(--px-border); }
+@media (max-width: 480px) { .mode-toggle { width: 36px; height: 36px; margin-left: 10px; } }
+/* The icon shows the mode you would switch to: a moon in light mode, a sun in dark mode. */
+.mode-toggle .icon-sun, html[data-mode="dark"] .mode-toggle .icon-moon { display: none; }
+html[data-mode="dark"] .mode-toggle .icon-sun { display: block; }
+
+/* The pixel fonts are wider, so the header sheds items earlier to avoid sideways scrolling. */
+@media (max-width: 860px) {
+  html.theme-pixel .site-header nav { display: none; }
+  html.theme-pixel .header-ask { margin-left: auto; }
+}
+@media (max-width: 480px) {
+  html.theme-pixel .wordmark { font-size: 12px; }
+  html.theme-pixel .site-header .header-inner > .header-ask { font-size: 0; gap: 0; padding: 8px 10px; }
+  html.theme-pixel .header-ask svg { width: 18px; height: 18px; }
+}
