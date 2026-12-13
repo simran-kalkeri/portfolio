@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import "./globals.css";
 import "./pixel-theme.css";
+import "./landing.css";
 import { THEME_BOOT_SCRIPT } from "../lib/pixel-theme";
 
 export const metadata: Metadata = {

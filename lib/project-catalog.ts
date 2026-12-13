@@ -1,0 +1,30 @@
+// Every project for the projects shelf, sorted by area. The six featured projects and the smaller ones
+// come from portfolio-data; the rest are public GitHub repositories, described with their own
+// descriptions and topics. Forks and the profile README are left out. The Havells project stays
+// confidential: no repository link and no technical detail.
+import { projects, moreProjects, type Project, type MinorProject } from "./portfolio-data";
+
+export type Track = Project["track"];
+export type Entry = {
+  key: string; title: string; track: Track; short: string; tags: string[];
+  repo?: string; live?: string; tag?: string; confidential?: boolean;
+  project?: Project; minor?: MinorProject;
+};
+const GH = "https://github.com/simran-kalkeri/";
+
+const featured: Entry[] = projects.map((p) => ({ key: p.id, title: p.title, track: p.track, short: p.short, tags: p.stack.slice(0, 4),
+  repo: p.repository && GH + p.repository, live: p.live, tag: p.context, project: p }));
+const minor: Entry[] = moreProjects.map((m) => ({ key: m.title, title: m.title, track: m.track, short: m.note, tags: (m.stack ?? []).slice(0, 4),
+  repo: m.repository && GH + m.repository, tag: m.tag, confidential: !!m.confidential, minor: m }));
+const fromGitHub: Entry[] = [
+  { key: "e-commerce-website", title: "E-commerce Store", track: "Software", short: "MERN store with cart, orders, product variants, live updates over Socket.IO and an admin analytics dashboard.", tags: ["MERN", "MongoDB", "Socket.IO", "Recharts"], repo: GH + "e-commerce-website" },
+  { key: "inventory-management-system", title: "Inventory Management", track: "Software", short: "MERN inventory app with admin and user roles, JWT cookie auth, stock-status badges, purchases and invoices.", tags: ["MERN", "Express", "JWT", "MongoDB"], repo: GH + "inventory-management-system" },
+  { key: "task-tracker", title: "Task Tracker", track: "Software", short: "MERN task tracker with an Express REST API, a Docker Compose setup and GitHub Actions CI.", tags: ["MERN", "Express", "Docker", "GitHub Actions"], repo: GH + "task-tracker" },
+  { key: "tourist-safety", title: "Tourist Safety ID", track: "Software", short: "Prototype blockchain tourist ID: an ERC-721 with expiry, an Express and ethers backend, and MetaMask registration.", tags: ["Solidity", "ERC-721", "Hardhat", "Express"], repo: GH + "tourist-safety" },
+  { key: "verdantia", title: "Verdantia", track: "Software", short: "Course project site: railway network optimisation for a planned city using Dijkstra, Prim, hashing and sorting.", tags: ["Graph algorithms", "DAA", "HTML/CSS"], repo: GH + "verdantia", live: "https://simran-kalkeri.github.io/verdantia/" },
+  { key: "portfolio", title: "This portfolio", track: "Software", short: "This site: a pixel-art portfolio with a project explorer and a chatbot that answers from my project notes.", tags: ["React", "RAG", "Guardrails", "Cloudflare Workers"], repo: GH + "portfolio", live: "https://simran-kalkeri.github.io/portfolio/" },
+];
+
+export const ALL: Entry[] = [...featured, ...minor, ...fromGitHub];
+export const TOP: Entry[] = featured;
+export const byTrack = (t: Track) => ALL.filter((e) => e.track === t);

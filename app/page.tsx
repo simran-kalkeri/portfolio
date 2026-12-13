@@ -1,8 +1,10 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
-import { ArrowUpRight, BookOpen, Check, Moon, Sun, ChevronDown, ChevronRight, CodeXml, Copy, Mail, Cpu, Database, BrainCircuit, LayoutGrid, MessageCircle, Play, Send, X } from "lucide-react";
+import { ArrowUpRight, BookOpen, Check, Moon, Sun, CodeXml, Copy, Mail, Cpu, Database, BrainCircuit, LayoutGrid, MessageCircle, Play, Send, X } from "lucide-react";
+import { HeroScene, HeroCritters } from "../components/landing/hero-scene";
+import { ProjectShelf } from "../components/landing/project-shelf";
 import { initPixelTheme, setThemeMode, currentMode, type ThemeMode } from "../lib/pixel-theme";
-import { profile, projects, moreProjects, skillGroups, repositoryUrl, sourceUrl, type MinorProject, type Project } from "../lib/portfolio-data";
+import { profile, skillGroups, repositoryUrl, sourceUrl, type MinorProject, type Project } from "../lib/portfolio-data";
 
 type Source = { id: string; title: string; url: string };
 type ChatResponse = { answer: string; error?: string; sources?: Source[]; mode?: string; notice?: string };
@@ -58,67 +60,6 @@ function DemoFrame({ project }: { project: Project }) {
   </div>;
 }
 
-function ProjectLinks({ project, onOpen }: { project: Project; onOpen: () => void }) {
-  const repo = repositoryUrl(project);
-  return <div className="project-actions">
-    <button className="btn btn-ink" onClick={onOpen}>See how it works</button>
-    {project.live && <a className="text-link" href={project.live} target="_blank" rel="noreferrer">Open live demo<ArrowUpRight size={16} /></a>}
-    {repo && <a className="text-link" href={repo} target="_blank" rel="noreferrer">Code<ArrowUpRight size={16} /></a>}
-  </div>;
-}
-
-/* Scripted exchanges for the hero's looping "live" preview. Every answer is drawn from portfolio-data. */
-const demoScript = [
-  { q: "What do you build?", a: "Mostly three kinds of things: data pipelines like a payment reconciliation engine, AI agents built with LangGraph, and connected hardware like an ESP32 smart helmet." },
-  { q: "How does the smart helmet work?", a: "An ESP32 with an MPU6050 motion sensor sends readings over MQTT to a Node.js server. If it detects a crash, a countdown starts before a high-severity alert reaches the dashboard." },
-  { q: "Tell me about the self-healing ML pipeline", a: "It's a LangGraph agent that spots data problems, trains and evaluates a model, then picks a repair, like fixing the schema or rebalancing, until it reaches its F1 goal." },
-  { q: "Which project uses fuzzy matching?", a: "The Payment Reconciliation Engine. It matches exact references first, then runs a constrained fuzzy pass with RapidFuzz and sends ambiguous matches to a review queue." },
-];
-type DemoPhase = "idle" | "asking" | "thinking" | "answering" | "fading";
-
-/** Loops: question types itself, the guide "thinks", the answer streams in, then fades before it finishes. */
-function DemoThread({ running }: { running: boolean }) {
-  const [q, setQ] = useState("");
-  const [a, setA] = useState("");
-  const [phase, setPhase] = useState<DemoPhase>("idle");
-  const [reduce] = useState(() => typeof window !== "undefined" && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
-
-  useEffect(() => {
-    if (!running || reduce) return;
-    let dead = false;
-    const sleep = (ms: number) => new Promise(r => setTimeout(r, ms));
-    (async () => {
-      for (let i = 0; !dead; i++) {
-        const { q: question, a: answer } = demoScript[i % demoScript.length];
-        setQ(""); setA(""); setPhase("idle");
-        await sleep(i === 0 ? 900 : 1400); if (dead) return;
-        setPhase("asking");
-        for (let k = 1; k <= question.length; k++) { if (dead) return; setQ(question.slice(0, k)); await sleep(55 + Math.random() * 45); }
-        await sleep(350); if (dead) return;
-        setPhase("thinking");
-        await sleep(1300); if (dead) return;
-        setPhase("answering");
-        const stopAt = Math.floor(answer.length * 0.72);
-        for (let k = 1; k <= stopAt; k++) { if (dead) return; setA(answer.slice(0, k)); await sleep(24); }
-        setPhase("fading");
-        await sleep(650);
-      }
-    })();
-    return () => { dead = true; };
-  }, [running, reduce]);
-
-  const shownQ = reduce ? demoScript[0].q : q;
-  const shownA = reduce ? demoScript[0].a : a;
-  return <div className="thread demo" aria-hidden="true">
-    <div className="bubble assistant"><p>{welcome}</p></div>
-    <div className={"demo-pair" + (phase === "fading" ? " fading" : "")}>
-      {shownQ && <div className="bubble user"><p>{shownQ}{phase === "asking" && <span className="caret" />}</p></div>}
-      {phase === "thinking" && <div className="bubble assistant typing"><i /><i /><i /></div>}
-      {shownA && <div className="bubble assistant"><p>{shownA}{phase === "answering" && <span className="caret" />}</p></div>}
-    </div>
-  </div>;
-}
-
 function Thread({ messages, loading, endRef }: { messages: Message[]; loading: boolean; endRef: React.RefObject<HTMLDivElement | null> }) {
   return <div className="thread" aria-live="polite" aria-relevant="additions">
     {messages.map(m => <div className={"bubble " + m.role} key={m.id}>
@@ -135,21 +76,17 @@ function Thread({ messages, loading, endRef }: { messages: Message[]; loading: b
 export default function Portfolio() {
   const [selected, setSelected] = useState<Project | MinorProject | null>(null);
   const [panelOpen, setPanelOpen] = useState(false);
-  const [heroVisible, setHeroVisible] = useState(true);
   const [greeted, setGreeted] = useState(false);
   const [question, setQuestion] = useState("");
   const [loading, setLoading] = useState(false);
   const [messages, setMessages] = useState<Message[]>([]);
   const dialog = useRef<HTMLDialogElement>(null);
   const hero = useRef<HTMLElement>(null);
-  const heroEnd = useRef<HTMLDivElement>(null);
   const panelEnd = useRef<HTMLDivElement>(null);
   const panelInput = useRef<HTMLTextAreaElement>(null);
   const launcher = useRef<HTMLButtonElement>(null);
   const busy = useRef(false);
   const lastTrigger = useRef<HTMLElement | null>(null);
-  const [demoOn, setDemoOn] = useState(true);
-  const [moreOpen, setMoreOpen] = useState(false);
   const [copied, setCopied] = useState(false);
   // Pixel theme: light = Forest Quest, dark = Matrix. The boot script in <head> already picked the mode.
   useEffect(() => { initPixelTheme(); }, []);
@@ -174,21 +111,15 @@ export default function Portfolio() {
     return () => io.disconnect();
   }, []);
 
-  /** Every "ask" entry point goes through here: the hero chat while it's on screen, the panel otherwise. */
+  /** Every "ask" entry point opens the chat panel. */
   function openGuide(prompt?: string) {
     setTeaserDismissed(true);
-    if (heroVisible) {
-      const input = document.getElementById("hero-question");
-      input?.closest(".chat-card")?.scrollIntoView({ block: "center", behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
-      input?.focus({ preventScroll: true });
-    } else {
-      lastTrigger.current = null;
-      setPanelOpen(true);
-    }
+    lastTrigger.current = null;
+    setPanelOpen(true);
     if (prompt) ask(prompt);
   }
 
-  // The guide "types" its hello on load, then the hero runs its looping preview.
+  // The guide "types" its hello on load.
   useEffect(() => {
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     const t = setTimeout(() => { setMessages([{ id: "welcome", role: "assistant", text: welcome }]); setGreeted(true); }, reduce ? 0 : 1100);
@@ -196,15 +127,8 @@ export default function Portfolio() {
   }, []);
 
   useEffect(() => {
-    const el = hero.current; if (!el || !window.IntersectionObserver) return;
-    const io = new IntersectionObserver(([e]) => { setHeroVisible(e.isIntersecting); if (e.isIntersecting) setPanelOpen(false); }, { threshold: 0.15 });
-    io.observe(el); return () => io.disconnect();
-  }, []);
-
-  useEffect(() => {
     const behavior = window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth";
-    const end = panelOpen ? panelEnd.current : heroEnd.current;
-    const box = end?.parentElement;
+    const box = panelEnd.current?.parentElement;
     if (box && messages.length > 1) box.scrollTo({ top: box.scrollHeight, behavior });
   }, [messages, loading, panelOpen]);
 
@@ -223,7 +147,7 @@ export default function Portfolio() {
 
   async function ask(value: string) {
     const text = value.trim(); if (!text || busy.current || text.length > 1000) return;
-    busy.current = true; setLoading(true); setQuestion(""); setDemoOn(false);
+    busy.current = true; setLoading(true); setQuestion("");
     const history = messages.filter(m => m.role === "user").slice(-4).map(m => m.text);
     setMessages(old => [...old, { id: crypto.randomUUID(), role: "user", text }]);
     try {
@@ -237,14 +161,12 @@ export default function Portfolio() {
   const composer = (id: string, inputRef?: React.RefObject<HTMLTextAreaElement | null>) =>
     <form className="composer" onSubmit={e => { e.preventDefault(); ask(question); }}>
       <label className="sr-only" htmlFor={id}>Ask about Simran&rsquo;s work</label>
-      <textarea ref={inputRef} id={id} rows={1} value={question} maxLength={1000} onChange={e => setQuestion(e.target.value)} onFocus={() => setDemoOn(false)} placeholder={demoOn ? "Ask your own question…" : "Ask about a project…"} disabled={loading}
+      <textarea ref={inputRef} id={id} rows={1} value={question} maxLength={1000} onChange={e => setQuestion(e.target.value)} placeholder="Ask about a project…" disabled={loading}
         onKeyDown={e => { if (e.key === "Enter" && !e.shiftKey && !e.nativeEvent.isComposing) { e.preventDefault(); e.currentTarget.form?.requestSubmit(); } }} />
       <button type="submit" disabled={loading || !question.trim()} aria-label="Send question"><Send size={18} /></button>
     </form>;
 
   const chips = messages.length <= 1 && <div className="chips">{suggestions.map(s => <button key={s} onClick={() => ask(s)} disabled={loading || !greeted}>{s}</button>)}</div>;
-  // In the hero they're part of the preview: they light up on hover but do nothing.
-  const previewChips = messages.length <= 1 && <div className="chips preview" aria-hidden="true">{suggestions.map(s => <span key={s}>{s}</span>)}</div>;
 
 
   return <>
@@ -262,29 +184,15 @@ export default function Portfolio() {
     </header>
 
     <main id="main">
-      <section ref={hero} className="hero" id="home" aria-labelledby="hero-title">
+      <section ref={hero} className="hero hd-hero" id="home" aria-labelledby="hero-title">
+        <HeroCritters host={hero} />
         <div className="shell hero-grid">
           <div className="hero-intro">
             <h1 id="hero-title">Hi, I&rsquo;m <span className="nowrap">Simran.<span className="hero-caret" aria-hidden="true" /></span></h1>
             <p className="lede">I build data pipelines, AI agents and small connected devices, mostly to find out how they work.</p>
           </div>
 
-          <div className="hero-art">
-            <img src="assets/hero-girl-v2.png" alt="Illustration of Simran with pink headphones, thinking at a red laptop" width="1433" height="1098" fetchPriority="high" />
-            <p className="scribble" aria-hidden="true">
-              <svg viewBox="0 0 80 50"><path d="M4 8c22 2 44 12 58 34m0 0-2-14m2 14-13-4" /></svg>
-              thinking about the next build…
-            </p>
-          </div>
-
-          <div className="chat-card" role="region" aria-label="Ask Simran's project guide">
-            <div className="chat-head"><span className="status-dot" aria-hidden="true" />Project guide<span className="chat-meta">answers from my project notes</span></div>
-            {!greeted ? <div className="thread"><div className="bubble assistant typing" aria-hidden="true"><i /><i /><i /></div></div>
-              : demoOn ? <><p className="sr-only">{welcome}</p><DemoThread running={heroVisible} /></>
-              : <Thread messages={messages} loading={loading} endRef={heroEnd} />}
-            {previewChips}
-            {composer("hero-question")}
-          </div>
+          <HeroScene openProject={p => setSelected(p)} askGuide={q => openGuide(q)} />
         </div>
         <svg className="hero-edge" viewBox="0 0 1440 40" preserveAspectRatio="none" aria-hidden="true"><path d="M0 22C200-6 420 38 700 20S1180 36 1440 8V40H0Z" /></svg>
       </section>
@@ -305,62 +213,10 @@ export default function Portfolio() {
       <section className="work shell" id="work" aria-labelledby="work-title">
         <div className="work-head">
           <h2 id="work-title">Things I&rsquo;ve built</h2>
-          <p className="work-sub">Six projects I&rsquo;d most like to walk you through. Each one opens into the full story.</p>
+          <p className="work-sub">Start with my top six, or browse everything by area. Pick a cartridge to load it.</p>
         </div>
 
-        <div className="featured">
-          {projects.slice(0, 3).map((p, i) => <article className={"feature tone-" + trackStyle[p.track].tone + (i % 2 ? " flip" : "")} key={p.id}>
-            <DemoFrame project={p} />
-            <div className="feature-copy">
-              <span className="card-kind"><i aria-hidden="true" />{trackStyle[p.track].label}{p.context && <em>{p.context}</em>}</span>
-              <h3>{p.title}</h3>
-              <p className="feature-short">{p.short}</p>
-              {p.stat && <p className="stat"><strong>{p.stat.value}</strong><span>{p.stat.label}</span></p>}
-              <div className="card-stack">{p.stack.slice(0, 6).map(s => <span key={s}>{s}</span>)}</div>
-              <ProjectLinks project={p} onOpen={() => setSelected(p)} />
-            </div>
-          </article>)}
-        </div>
-
-        <div className="grid">
-          {projects.slice(3).map(p => <article className={"card tone-" + trackStyle[p.track].tone} key={p.id}>
-            <DemoFrame project={p} />
-            <div className="card-body">
-              <span className="card-kind"><i aria-hidden="true" />{trackStyle[p.track].label}{p.context && <em>{p.context}</em>}</span>
-              <h3>{p.title}</h3>
-              <p className="card-short">{p.short}</p>
-              {p.stat && <p className="stat small"><strong>{p.stat.value}</strong><span>{p.stat.label}</span></p>}
-              <ProjectLinks project={p} onOpen={() => setSelected(p)} />
-            </div>
-          </article>)}
-        </div>
-
-        <div className={"more" + (moreOpen ? " is-open" : "")}>
-          <h3>
-            <button className="more-toggle" aria-expanded={moreOpen} aria-controls="more-list" onClick={() => setMoreOpen(o => !o)}>
-              <span className="more-heading">More projects</span>
-              <span className="more-hint">{moreOpen ? "Hide" : "Agents, hackathons, internship work and more"}</span>
-              <ChevronDown className="more-chevron" size={22} aria-hidden="true" />
-            </button>
-          </h3>
-          <div className="more-panel" id="more-list" inert={!moreOpen}>
-            <ul>{moreProjects.map(m => <li key={m.title} className={"tone-" + trackStyle[m.track].tone}>
-              <button className="more-row" onClick={() => setSelected(m)}>
-                <span className="more-title"><i aria-hidden="true" />{m.title}{m.tag && <em>{m.tag}</em>}</span>
-                <span className="more-note">{m.note}</span>
-                <ChevronRight size={18} aria-hidden="true" />
-              </button>
-            </li>)}
-              <li className="more-github">
-                <a className="more-row" href={profile.github} target="_blank" rel="noreferrer">
-                  <span className="more-title">Want to see more?</span>
-                  <span className="more-note">Everything else I&rsquo;ve built is on my GitHub.</span>
-                  <ArrowUpRight size={18} aria-hidden="true" />
-                </a>
-              </li>
-            </ul>
-          </div>
-        </div>
+        <ProjectShelf flows={flows} trackStyle={trackStyle} open={p => setSelected(p)} github={profile.github} />
       </section>
 
       <section className="contact" id="contact" aria-labelledby="contact-title">
@@ -399,7 +255,7 @@ export default function Portfolio() {
       <footer className="shell footer"><span>Simran Kalkeri, {new Date().getFullYear()}</span><span>Illustrations are concept art, not photos.</span></footer>
     </main>
 
-    <div className={"launcher-wrap" + (heroVisible || panelOpen ? " is-hidden" : "")} inert={heroVisible || panelOpen}>
+    <div className={"launcher-wrap" + (panelOpen ? " is-hidden" : "")} inert={panelOpen}>
       {!teaserDismissed && <div className="teaser">
         <button className="teaser-ask" onClick={() => openGuide(teaser)}>{teaser}</button>
         <button className="teaser-close" onClick={() => setTeaserDismissed(true)} aria-label="Hide suggestion"><X size={14} /></button>
