@@ -9,10 +9,10 @@ status: complete
 # TouristGuardian
 
 ## Summary
-TouristGuardian is a full-stack tourist safety and incident response system built by a team for Smart India Hackathon (SIH). Tourists register with face verification and get an on-chain ID on a local Ethereum blockchain; their movement is tracked on a live map (simulated IoT updates every 5 seconds), they can raise an SOS, and admins and police see alerts, risk zones and analytics on dashboards. It combines a React web app, a React Native mobile app, a Node/Express + MongoDB backend, a Solidity smart contract, and a small Python ML service for safety scores and anomaly detection.
+TouristGuardian is a full-stack tourist safety and incident response system built for Smart India Hackathon (SIH). Tourists register with face verification and get an on-chain ID on a local Ethereum blockchain; their movement is tracked on a live map (simulated IoT updates every 5 seconds), they can raise an SOS, and admins and police see alerts, risk zones and analytics on dashboards. It combines a React web app, a React Native mobile app, a Node/Express + MongoDB backend, a Solidity smart contract, and a small Python ML service for safety scores and anomaly detection.
 
 ## Why Simran built it
-TouristGuardian was built by Simran's team for Smart India Hackathon 2025, under a tourism theme in which using blockchain was a requirement. The team focused on tourist safety in remote or unfamiliar areas, where authorities often lack a verified identity, a last known location and a quick way to raise and track an incident. They wanted the project to show identity, live location, geofenced risk zones, SOS handling and incident reports working together in one system, with the blockchain keeping identity and SOS records tamper-evident.
+Simran worked on TouristGuardian for Smart India Hackathon 2025, under a tourism theme in which using blockchain was a requirement. The project focused on tourist safety in remote or unfamiliar areas, where authorities often lack a verified identity, a last known location and a quick way to raise and track an incident. It set out to show identity, live location, geofenced risk zones, SOS handling and incident reports working together in one system, with the blockchain keeping identity and SOS records tamper-evident.
 
 ## The problem
 TouristGuardian addresses tourist safety in remote or unfamiliar areas, with seed locations in Northeast India such as Kaziranga, Tawang and Kohima. When a tourist goes missing or gets into trouble, authorities often lack a verified identity, a last known location and a quick way to raise and track an incident. The project tries to put identity, live location, geofenced risk zones, SOS handling and incident reports in one system, with identity records stored on a blockchain so they are tamper-evident.
@@ -46,7 +46,7 @@ TouristGuardian has five parts:
 
 ## Results and evaluation
 TouristGuardian's recorded metrics are for the ML service, trained on synthetic data. The LightGBM safety score model (0-100) reached test RMSE 5.03, MAE 4.00 and R² 0.936. The anomaly detection models (Isolation Forest and One-Class SVM) were set to flag about 10% of records as outliers.
-TouristGuardian's team qualified in the Smart India Hackathon 2025.
+TouristGuardian qualified in the Smart India Hackathon 2025.
 TouristGuardian addressed the Smart India Hackathon 2025 tourism-theme problem of smart tourist safety monitoring and incident response, where a blockchain-based digital ID for tourists was a requirement.
 
 ## Tech stack
@@ -73,7 +73,7 @@ TouristGuardian runs on a local development blockchain with simulated location d
 
 ## Frequently asked questions
 **What is TouristGuardian?**
-A team project for Smart India Hackathon: a tourist safety system with on-chain tourist IDs, live location tracking, geofenced risk zones, SOS alerts, and admin and police dashboards.
+A Smart India Hackathon project: a tourist safety system with on-chain tourist IDs, live location tracking, geofenced risk zones, SOS alerts, and admin and police dashboards.
 
 **Why use a blockchain?**
 To keep tourist identity and SOS records tamper-evident. It runs on a local Ganache chain via a Solidity contract; detailed data lives in MongoDB.
@@ -89,6 +89,3 @@ A FastAPI service gives a 0-100 safety score (LightGBM, test R² 0.936 on synthe
 
 **Is it deployed?**
 It runs locally.
-
-**Was it built alone?**
-No, it was a team project for Smart India Hackathon.

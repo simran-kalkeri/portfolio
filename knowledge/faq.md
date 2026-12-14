@@ -24,9 +24,6 @@ Simran's data projects are the Payment Reconciliation Engine, which reconciles e
 ## Does Simran work with hardware?
 Yes. Simran's Smart Helmet System uses an ESP32 microcontroller and an MPU6050 motion sensor to detect crashes, sends readings over MQTT to a server, and shows alerts on a mobile app and a web dashboard.
 
-## Which projects are team projects?
-Cobot, the Synapse AI Tutor, TouristGuardian and DC-SAM were built in teams. The other projects on the portfolio were built by Simran.
-
 ## Which projects are live?
 EchoLens is deployed: its dashboard runs on GitHub Pages at https://simran-kalkeri.github.io/echolens/ and its API runs on Render. The other projects run locally from their repositories; each project page links to its code where the repository is public.
 

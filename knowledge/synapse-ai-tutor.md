@@ -9,10 +9,10 @@ status: complete
 # Synapse AI Tutor
 
 ## Summary
-Synapse AI Tutor is an adaptive AI tutor for machine learning and generative AI topics, built by a team ("Team A2") for a Gen AI class hackathon that formed part of their end-semester evaluation, where it was assessed by the course's Gen AI teacher. A student takes a 15-question diagnostic, gets a level (Beginner, Intermediate or Advanced), and then gets explanations matched to that level, grounded in textbook passages found with GraphRAG (FAISS vector search combined with BM25 keyword search and NetworkX knowledge-graph expansion). It also has a visual animation engine that draws step-by-step frames for concepts like binary search or self-attention, a voice layer (Faster-Whisper speech-to-text, gTTS/ElevenLabs text-to-speech), streamed responses over Server-Sent Events, JWT login, and a React 19 frontend on a FastAPI backend.
+Synapse AI Tutor is an adaptive AI tutor for machine learning and generative AI topics, built for a Gen AI class hackathon that formed part of the end-semester evaluation, where it was assessed by the course's Gen AI teacher. A student takes a 15-question diagnostic, gets a level (Beginner, Intermediate or Advanced), and then gets explanations matched to that level, grounded in textbook passages found with GraphRAG (FAISS vector search combined with BM25 keyword search and NetworkX knowledge-graph expansion). It also has a visual animation engine that draws step-by-step frames for concepts like binary search or self-attention, a voice layer (Faster-Whisper speech-to-text, gTTS/ElevenLabs text-to-speech), streamed responses over Server-Sent Events, JWT login, and a React 19 frontend on a FastAPI backend.
 
 ## Why Simran built it
-Synapse AI Tutor was built by Simran's team, Team A2, for a Gen AI class hackathon that formed part of their end-semester evaluation. The team took on the "one size fits all" problem in online learning, where every learner gets the same content regardless of their pace or missing prerequisites. They wanted the project to show a tutor that estimates a student's level, explains at that level with answers grounded in textbook passages through GraphRAG, and teaches visually and through voice as well as text.
+Simran worked on Synapse AI Tutor for a Gen AI class hackathon that formed part of the end-semester evaluation. The project took on the "one size fits all" problem in online learning, where every learner gets the same content regardless of their pace or missing prerequisites. It set out to show a tutor that estimates a student's level, explains at that level with answers grounded in textbook passages through GraphRAG, and teaches visually and through voice as well as text.
 
 ## The problem
 Synapse AI Tutor addresses the "one size fits all" problem in online learning. The README describes it this way: most platforms give every learner the same content, no matter their pace or which prerequisites they are missing. Synapse tries to find what a student does not know yet, change how it explains things based on their level, and show concepts visually and through voice, not only as text. This is hard because you need a quick way to estimate a student's level, a way to link a question to the concepts it depends on, answers grounded in trusted material instead of whatever the LLM makes up, and all of this has to stay responsive.
@@ -115,7 +115,7 @@ Next steps for Synapse AI Tutor, from the README roadmap, include adding animati
 A: An adaptive AI tutor for ML and generative AI topics. It tests a student's level with a 15-question diagnostic, then explains concepts at that level using textbook passages found with GraphRAG, plus animations and voice.
 
 **Q: Who built it?**
-A: Team A2, a team that included Simran, built it for a Gen AI class hackathon that was part of their end-semester evaluation. It was assessed by the course's Gen AI teacher.
+A: Simran worked on it for a Gen AI class hackathon that was part of the end-semester evaluation. It was assessed by the course's Gen AI teacher.
 
 **Q: How does GraphRAG work here?**
 A: The question is matched to concepts in a NetworkX knowledge graph, their prerequisites and related concepts are added to the query, FAISS finds matching textbook chunks, and chunks that mention more of those concepts are moved up before being given to the LLM.

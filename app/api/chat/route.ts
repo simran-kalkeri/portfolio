@@ -4,11 +4,25 @@ import { SYSTEM_PROMPT } from "../../../lib/guardrails";
 import { preflight, generate } from "../../../lib/guide";
 
 const HEADERS = { "Cache-Control": "no-store", "X-Content-Type-Options": "nosniff" };
-const SITE_ORIGIN = "https://simran-kalkeri-portfolio-1123.activeskink129.chatgpt.site";
+// Sites allowed to call this route from a browser: the GitHub Pages portfolio and the older hosted copy.
+const ALLOWED_ORIGINS = new Set(["https://simran-kalkeri.github.io", "https://simran-kalkeri-portfolio-1123.activeskink129.chatgpt.site"]);
+let corsOrigin: string | null = null;
 const localLimits = new Map<string, { count: number; expires: number }>();
 
+function corsHeaders(origin: string | null): Record<string, string> {
+  return origin && ALLOWED_ORIGINS.has(origin)
+    ? { "Access-Control-Allow-Origin": origin, "Vary": "Origin", "Access-Control-Allow-Methods": "POST, OPTIONS", "Access-Control-Allow-Headers": "Content-Type", "Access-Control-Max-Age": "86400" }
+    : {};
+}
+
 function json(body: unknown, status = 200) {
-  return Response.json(body, { status, headers: HEADERS });
+  return Response.json(body, { status, headers: { ...HEADERS, ...corsHeaders(corsOrigin) } });
+}
+
+/** Browsers ask before a cross-site POST with a JSON body; answer only for the allowed sites. */
+export function OPTIONS(request: Request) {
+  const origin = request.headers.get("origin");
+  return new Response(null, { status: origin && ALLOWED_ORIGINS.has(origin) ? 204 : 403, headers: corsHeaders(origin) });
 }
 
 async function readBounded(request: Request) {
@@ -51,7 +65,8 @@ function localRate(key: string) {
 export async function POST(request: Request) {
   const origin = request.headers.get("origin");
   const requestOrigin = new URL(request.url).origin;
-  if (origin && origin !== requestOrigin && origin !== SITE_ORIGIN) return json({ error: "This request is not allowed." }, 403);
+  corsOrigin = origin;
+  if (origin && origin !== requestOrigin && !ALLOWED_ORIGINS.has(origin)) return json({ error: "This request is not allowed." }, 403);
   if (request.headers.get("content-type")?.split(";")[0].trim().toLowerCase() !== "application/json") return json({ error: "Use a JSON message." }, 415);
   let payload;
   try { payload = validateChatPayload(await readBounded(request)); }

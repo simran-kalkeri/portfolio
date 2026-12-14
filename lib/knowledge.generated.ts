@@ -76,7 +76,7 @@ export const docChunks: KnowledgeChunk[] = [
   {
     "id": "about-me:hackathons-and-leadership",
     "title": "About Simran — Hackathons and leadership",
-    "text": "Simran was the lead organiser and technical lead of the Ignitrix Hackathon 2026 (Agent AI Hack Ignitrix), a state-level event at her college, where she also delivered a workshop on agentic AI using her Email Summarizer project as the worked example. Her team qualified in the Smart India Hackathon 2025 with TouristGuardian, a tourist-safety system for the tourism theme that uses blockchain-based digital IDs. The Synapse AI Tutor was built for a Gen AI class hackathon and assessed by the course's Gen AI teacher. Simran is also a core member of the AWS Student Builder Group, a student-led community for hands-on cloud learning, and the technical lead of her college's Data Science Club, where she organises workshops and mentors peers.",
+    "text": "Simran was the lead organiser and technical lead of the Ignitrix Hackathon 2026 (Agent AI Hack Ignitrix), a state-level event at her college, where she also delivered a workshop on agentic AI using her Email Summarizer project as the worked example. She qualified in the Smart India Hackathon 2025 with TouristGuardian, a tourist-safety system for the tourism theme that uses blockchain-based digital IDs. The Synapse AI Tutor was built for a Gen AI class hackathon and assessed by the course's Gen AI teacher. Simran is also a core member of the AWS Student Builder Group, a student-led community for hands-on cloud learning, and the technical lead of her college's Data Science Club, where she organises workshops and mentors peers.",
     "url": "https://github.com/simran-kalkeri",
     "tags": [
       "About Simran",
@@ -127,7 +127,7 @@ export const docChunks: KnowledgeChunk[] = [
   {
     "id": "cobot:why-simran-built-it",
     "title": "Cobot — Why Simran built it",
-    "text": "Simran is building Cobot with a team of four to help faculty in project-based courses see how well each student understands the team project they built, something team marks and reading every repository by hand do not show. The team wanted Cobot to show that an LLM can be genuinely useful in academic assessment while deterministic code keeps permissions, answer keys, scoring and publication reproducible, auditable and under faculty control. Cobot has already been tested with real students.",
+    "text": "Simran is building Cobot to help faculty in project-based courses see how well each student understands the team project they built, something team marks and reading every repository by hand do not show. Cobot sets out to show that an LLM can be genuinely useful in academic assessment while deterministic code keeps permissions, answer keys, scoring and publication reproducible, auditable and under faculty control. Cobot has already been tested with real students.",
     "url": "https://github.com/simran-kalkeri",
     "tags": [
       "Cobot",
@@ -138,7 +138,7 @@ export const docChunks: KnowledgeChunk[] = [
   {
     "id": "cobot:the-problem",
     "title": "Cobot — The problem",
-    "text": "Cobot addresses a common problem in project-based courses: a team submits a working project, but it is hard for faculty to tell how well each individual student understands what was built. Reading every repository by hand does not scale, and team marks hide differences between members. Using an LLM to \"grade\" projects directly raises its own problems: it can invent facts about the code, change correct answers, be manipulated by text inside a student's repository, or fail halfway through and leave a student with a wrong or missing mark. Cobot tries to make AI assistance useful for this job while keeping the academic decisions reproducible, auditable and under faculty control.\n\nCobot is being built by a team of four and is still in active development. It has already been tested at production level with real students.",
+    "text": "Cobot addresses a common problem in project-based courses: a team submits a working project, but it is hard for faculty to tell how well each individual student understands what was built. Reading every repository by hand does not scale, and team marks hide differences between members. Using an LLM to \"grade\" projects directly raises its own problems: it can invent facts about the code, change correct answers, be manipulated by text inside a student's repository, or fail halfway through and leave a student with a wrong or missing mark. Cobot tries to make AI assistance useful for this job while keeping the academic decisions reproducible, auditable and under faculty control.\n\nCobot is still in active development. It has already been tested at production level with real students.",
     "url": "https://github.com/simran-kalkeri",
     "tags": [
       "Cobot",
@@ -226,7 +226,7 @@ export const docChunks: KnowledgeChunk[] = [
   {
     "id": "cobot:results-and-evaluation",
     "title": "Cobot — Results and evaluation",
-    "text": "Cobot's repository contains about 41 backend pytest files covering authorization scope, hierarchy, Gates, GitHub ingestion, static intelligence, official MCQ handling, assessment concurrency, exam security, proctoring, academic marks, evaluation contracts, LLM provider behaviour and migrations. The frontend has lint, type checking, a build check and Node-based workflow tests, some using Playwright.\n\nCobot has been tested at production level with real students while the team continues to build it.",
+    "text": "Cobot's repository contains about 41 backend pytest files covering authorization scope, hierarchy, Gates, GitHub ingestion, static intelligence, official MCQ handling, assessment concurrency, exam security, proctoring, academic marks, evaluation contracts, LLM provider behaviour and migrations. The frontend has lint, type checking, a build check and Node-based workflow tests, some using Playwright.\n\nCobot has been tested at production level with real students and is still being built.",
     "url": "https://github.com/simran-kalkeri",
     "tags": [
       "Cobot",
@@ -457,7 +457,7 @@ export const docChunks: KnowledgeChunk[] = [
   {
     "id": "dc-sam:summary",
     "title": "DC-SAM (Domain-Consistent SAM) — Summary",
-    "text": "DC-SAM (Domain-Consistent Sharpness-Aware Minimization) is a team project on domain generalisation: training an image classifier on several visual domains so that it still works on a domain it never saw. It is built on a fork of Facebook Research's DomainBed benchmark and adds a new algorithm, DCSAM, that combines Sharpness-Aware Minimization with a domain-balanced loss and CORAL feature alignment. The repository README reports DC-SAM above ERM and ERM++ on PACS and VLCS with a ResNet-18 backbone.",
+    "text": "DC-SAM (Domain-Consistent Sharpness-Aware Minimization) is a project on domain generalisation: training an image classifier on several visual domains so that it still works on a domain it never saw. It is built on a fork of Facebook Research's DomainBed benchmark and adds a new algorithm, DCSAM, that combines Sharpness-Aware Minimization with a domain-balanced loss and CORAL feature alignment. The repository README reports DC-SAM above ERM and ERM++ on PACS and VLCS with a ResNet-18 backbone.",
     "url": "https://github.com/simran-kalkeri/domain-bed",
     "tags": [
       "DC-SAM (Domain-Consistent SAM)",
@@ -468,7 +468,7 @@ export const docChunks: KnowledgeChunk[] = [
   {
     "id": "dc-sam:why-simran-built-it",
     "title": "DC-SAM (Domain-Consistent SAM) — Why Simran built it",
-    "text": "DC-SAM was built by Simran's team as a project on domain generalisation, starting from the reasoning that vanilla Sharpness-Aware Minimization computes one perturbation from gradients pooled over all domains, so high-loss domains dominate it. The team wanted the project to show that a focused change to the training step, giving every domain equal weight and aligning features across domains, can improve accuracy on unseen domains in a same-backbone comparison on the DomainBed benchmark.",
+    "text": "Simran worked on DC-SAM as a project on domain generalisation, starting from the reasoning that vanilla Sharpness-Aware Minimization computes one perturbation from gradients pooled over all domains, so high-loss domains dominate it. The project set out to show that a focused change to the training step, giving every domain equal weight and aligning features across domains, can improve accuracy on unseen domains in a same-backbone comparison on the DomainBed benchmark.",
     "url": "https://github.com/simran-kalkeri/domain-bed",
     "tags": [
       "DC-SAM (Domain-Consistent SAM)",
@@ -621,17 +621,6 @@ export const docChunks: KnowledgeChunk[] = [
   },
   {
     "id": "dc-sam:frequently-asked-questions-5",
-    "title": "DC-SAM (Domain-Consistent SAM) — Was this a solo project?",
-    "text": "No, it was a team project built on top of DomainBed.",
-    "url": "https://github.com/simran-kalkeri/domain-bed",
-    "tags": [
-      "DC-SAM (Domain-Consistent SAM)",
-      "faq"
-    ],
-    "projectId": "dc-sam"
-  },
-  {
-    "id": "dc-sam:frequently-asked-questions-6",
     "title": "DC-SAM (Domain-Consistent SAM) — What is DomainBed?",
     "text": "An open-source PyTorch suite from Facebook Research with benchmark datasets and many domain generalisation algorithms; DC-SAM was added as one more algorithm in it.",
     "url": "https://github.com/simran-kalkeri/domain-bed",
@@ -640,6 +629,160 @@ export const docChunks: KnowledgeChunk[] = [
       "faq"
     ],
     "projectId": "dc-sam"
+  },
+  {
+    "id": "e-commerce-website:summary",
+    "title": "E-commerce Store — Summary",
+    "text": "The E-commerce Store is a full-stack online store with an admin back office, built by Simran on the MERN stack (MongoDB, Express, React, Node.js). Shoppers browse a storefront, filter products, pick variant options on a product detail page and manage a cart. Admins manage products, categories and variants, track stock, move orders through their status steps, and see sales on an analytics dashboard with order trends, top products and pincode-wise demand. Socket.IO pushes product changes to open browsers without a page reload.",
+    "url": "https://github.com/simran-kalkeri/e-commerce-website",
+    "tags": [
+      "E-commerce Store",
+      "Summary"
+    ],
+    "projectId": "e-commerce-website"
+  },
+  {
+    "id": "e-commerce-website:why-simran-built-it",
+    "title": "E-commerce Store — Why Simran built it",
+    "text": "Simran built the E-commerce Store as an educational project that grew out of her earlier Inventory Management app. It started from the same code and was extended into a full e-commerce app (the backend calls this API version 2.0.0). The project shows a layered Node.js backend, variant-based product data, a cart and order flow, real-time updates with Socket.IO, and an admin analytics dashboard built on MongoDB aggregation pipelines.",
+    "url": "https://github.com/simran-kalkeri/e-commerce-website",
+    "tags": [
+      "E-commerce Store",
+      "Why Simran built it"
+    ],
+    "projectId": "e-commerce-website"
+  },
+  {
+    "id": "e-commerce-website:how-it-works-1",
+    "title": "E-commerce Store — How it works",
+    "text": "The E-commerce Store works like this:\n1. A visitor registers and picks an account type: user (shopper) or admin. Login sets a JWT in an HttpOnly cookie.\n2. A shopper browses the shop page, searches from the navbar, and filters by category, deals, new arrivals or best sellers.\n3. On a product detail page the shopper picks variant options (for example RAM, size or colour), sees similar and recommended items, and adds the product to the cart. The server checks stock for every cart change.\n4. Orders are placed through the orders API with a shipping address that must have a 6-digit Indian pincode. Each order keeps a status history: placed, shipped, delivered or cancelled. Cancelling an order puts the stock back.\n5. Admins manage stock on the inventory page, create products with category specs and variants, and change order status.\n6. The server sends Socket.IO events such as product:created, product:updated, product:deleted, order:created and order:statusUpdated, and the shop page updates without a reload.",
+    "url": "https://github.com/simran-kalkeri/e-commerce-website",
+    "tags": [
+      "E-commerce Store",
+      "How it works"
+    ],
+    "projectId": "e-commerce-website"
+  },
+  {
+    "id": "e-commerce-website:how-it-works-2",
+    "title": "E-commerce Store — How it works",
+    "text": "7. Admins see charts on the analytics page: an order-status bar chart, order trends over time (30 days by default), top-selling products and a pincode-wise delivery table.\n\nThe E-commerce Store storefront also has a rotating hero banner, a Pinterest-style masonry grid, a wishlist and a light/dark theme toggle (both saved in the browser), and a settings page for profile, delivery addresses and security preferences. The cart API supports add, update quantity, remove and clear, plus a cart-count endpoint for the navbar badge.",
+    "url": "https://github.com/simran-kalkeri/e-commerce-website",
+    "tags": [
+      "E-commerce Store",
+      "How it works"
+    ],
+    "projectId": "e-commerce-website"
+  },
+  {
+    "id": "e-commerce-website:architecture",
+    "title": "E-commerce Store — Architecture",
+    "text": "The E-commerce Store has a React frontend and a Node.js/Express backend backed by MongoDB.\n- Backend: requests flow through routes, then controllers (HTTP handling for auth, products, categories, orders and analytics), then services (business logic, database queries and analytics aggregations), then Mongoose models (User, Product with variants, Category with specs, Cart, Order, Purchase).\n- middleware/auth.js provides authenticate, optionalAuth, authorizeAdmin and authorizeUser.\n- A socket/ module manages Socket.IO rooms and emit helpers. Clients join a room with their user ID and role.\n- server.js sets up Express, the HTTP server and Socket.IO, and mounts the routes.\n- Seed scripts (scripts/seed.js and scripts/seedProducts.js) load sample categories and variant products.\n- Frontend: pages for Shop, Product Detail, Cart, Invoice, Inventory, Add Product, Analytics, Settings, Login and Register; components including a navigation bar, a dynamic header and a masonry product grid; chart components for order status, order trends and pincode stats; AuthContext and ThemeContext; and a useSocket hook.",
+    "url": "https://github.com/simran-kalkeri/e-commerce-website",
+    "tags": [
+      "E-commerce Store",
+      "Architecture"
+    ],
+    "projectId": "e-commerce-website"
+  },
+  {
+    "id": "e-commerce-website:key-design-decisions",
+    "title": "E-commerce Store — Key design decisions",
+    "text": "- The E-commerce Store backend is layered as routes, controllers, services and models, so request handling, business logic and data access live in separate places.\n- Stock is held per product variant, and each variant has its own spec map and price modifier. Categories define their spec options (select, colour or size), and each option can change the price.\n- Shoppers see stock only as a status (In Stock, Low Stock below 10, Out of Stock), never the exact quantity; admins see the numbers.\n- Authentication uses a JWT in an HttpOnly cookie with bcrypt password hashing, and role checks run both in server middleware and in protected React routes.\n- Analytics are computed in the database with MongoDB aggregation pipelines and drawn with Recharts.\n- Socket.IO events keep open browsers in sync with product and order changes without a page reload.",
+    "url": "https://github.com/simran-kalkeri/e-commerce-website",
+    "tags": [
+      "E-commerce Store",
+      "Key design decisions"
+    ],
+    "projectId": "e-commerce-website"
+  },
+  {
+    "id": "e-commerce-website:tech-stack",
+    "title": "E-commerce Store — Tech stack",
+    "text": "- React 19, React Router 7 and Vite 7: the E-commerce Store frontend.\n- Recharts 3: analytics charts.\n- Socket.IO 4 (server and client): real-time product, order and cart events.\n- React Icons and plain CSS with theme variables: styling, including a light/dark theme.\n- Node.js and Express 4: the REST API.\n- jsonwebtoken, bcryptjs and cookie-parser: authentication.\n- MongoDB with Mongoose 8: data storage and aggregation pipelines for analytics.\n- ESLint 9 and nodemon: development tooling.",
+    "url": "https://github.com/simran-kalkeri/e-commerce-website",
+    "tags": [
+      "E-commerce Store",
+      "Tech stack"
+    ],
+    "projectId": "e-commerce-website"
+  },
+  {
+    "id": "e-commerce-website:links",
+    "title": "E-commerce Store — Links",
+    "text": "- Repository: https://github.com/simran-kalkeri/e-commerce-website",
+    "url": "https://github.com/simran-kalkeri/e-commerce-website",
+    "tags": [
+      "E-commerce Store",
+      "Links"
+    ],
+    "projectId": "e-commerce-website"
+  },
+  {
+    "id": "e-commerce-website:frequently-asked-questions-1",
+    "title": "E-commerce Store — What is the E-commerce Store?",
+    "text": "A full-stack MERN online store by Simran with a shopper storefront, cart and orders, and an admin back office with inventory, variants and an analytics dashboard.",
+    "url": "https://github.com/simran-kalkeri/e-commerce-website",
+    "tags": [
+      "E-commerce Store",
+      "faq"
+    ],
+    "projectId": "e-commerce-website"
+  },
+  {
+    "id": "e-commerce-website:frequently-asked-questions-2",
+    "title": "E-commerce Store — How is it related to the Inventory Management project?",
+    "text": "The E-commerce Store started from the same code as Simran's Inventory Management app and grew into a full e-commerce app with a layered backend, variants, a cart, orders, Socket.IO and analytics.",
+    "url": "https://github.com/simran-kalkeri/e-commerce-website",
+    "tags": [
+      "E-commerce Store",
+      "faq"
+    ],
+    "projectId": "e-commerce-website"
+  },
+  {
+    "id": "e-commerce-website:frequently-asked-questions-3",
+    "title": "E-commerce Store — Does the E-commerce Store update in real time?",
+    "text": "Yes. Socket.IO events for product and order changes reach open browsers, and the shop page updates without a reload.",
+    "url": "https://github.com/simran-kalkeri/e-commerce-website",
+    "tags": [
+      "E-commerce Store",
+      "faq"
+    ],
+    "projectId": "e-commerce-website"
+  },
+  {
+    "id": "e-commerce-website:frequently-asked-questions-4",
+    "title": "E-commerce Store — What does the analytics dashboard show?",
+    "text": "Order counts by status, order trends over time, top-selling products and orders grouped by delivery pincode, computed with MongoDB aggregation pipelines and drawn with Recharts.",
+    "url": "https://github.com/simran-kalkeri/e-commerce-website",
+    "tags": [
+      "E-commerce Store",
+      "faq"
+    ],
+    "projectId": "e-commerce-website"
+  },
+  {
+    "id": "e-commerce-website:frequently-asked-questions-5",
+    "title": "E-commerce Store — How does login work in the E-commerce Store?",
+    "text": "A JWT is stored in an HttpOnly cookie, passwords are hashed with bcrypt, and admin and user roles are checked on the server and in the React routes.",
+    "url": "https://github.com/simran-kalkeri/e-commerce-website",
+    "tags": [
+      "E-commerce Store",
+      "faq"
+    ],
+    "projectId": "e-commerce-website"
+  },
+  {
+    "id": "e-commerce-website:frequently-asked-questions-6",
+    "title": "E-commerce Store — Can shoppers see exact stock numbers?",
+    "text": "No. Shoppers see In Stock, Low Stock (below 10) or Out of Stock; only admins see quantities.",
+    "url": "https://github.com/simran-kalkeri/e-commerce-website",
+    "tags": [
+      "E-commerce Store",
+      "faq"
+    ],
+    "projectId": "e-commerce-website"
   },
   {
     "id": "echolens:summary",
@@ -1265,16 +1408,6 @@ export const docChunks: KnowledgeChunk[] = [
     ]
   },
   {
-    "id": "faq:which-projects-are-team-projects",
-    "title": "Frequently asked questions — Which projects are team projects?",
-    "text": "Cobot, the Synapse AI Tutor, TouristGuardian and DC-SAM were built in teams. The other projects on the portfolio were built by Simran.",
-    "url": "https://github.com/simran-kalkeri",
-    "tags": [
-      "Frequently asked questions",
-      "Which projects are team projects?"
-    ]
-  },
-  {
     "id": "faq:which-projects-are-live",
     "title": "Frequently asked questions — Which projects are live?",
     "text": "EchoLens is deployed: its dashboard runs on GitHub Pages at https://simran-kalkeri.github.io/echolens/ and its API runs on Render. The other projects run locally from their repositories; each project page links to its code where the repository is public.",
@@ -1323,6 +1456,160 @@ export const docChunks: KnowledgeChunk[] = [
       "Frequently asked questions",
       "What can't the project guide answer?"
     ]
+  },
+  {
+    "id": "inventory-management-system:summary",
+    "title": "Inventory Management — Summary",
+    "text": "Inventory Management is a full-stack MERN inventory app built by Simran with two roles. Admins manage the product catalogue and stock levels. Users browse a shop, purchase products and see their purchase invoices. The app keeps stock in one place, updates it on every purchase and shows clear stock-status badges.",
+    "url": "https://github.com/simran-kalkeri/inventory-management-system",
+    "tags": [
+      "Inventory Management",
+      "Summary"
+    ],
+    "projectId": "inventory-management-system"
+  },
+  {
+    "id": "inventory-management-system:why-simran-built-it",
+    "title": "Inventory Management — Why Simran built it",
+    "text": "Simran built Inventory Management as an educational project and the first version of what later became her E-commerce Store. It shows a complete MERN app with JWT authentication in HttpOnly cookies, role-based access for admins and users, and stock that is checked and updated on the server with every purchase.",
+    "url": "https://github.com/simran-kalkeri/inventory-management-system",
+    "tags": [
+      "Inventory Management",
+      "Why Simran built it"
+    ],
+    "projectId": "inventory-management-system"
+  },
+  {
+    "id": "inventory-management-system:the-problem",
+    "title": "Inventory Management — The problem",
+    "text": "Inventory Management addresses how small shops often track stock in spreadsheets, where it is easy to oversell or miss low stock. The app keeps stock in one place, reduces it on every purchase after a server-side stock check, and shows a status badge so low stock is easy to spot.",
+    "url": "https://github.com/simran-kalkeri/inventory-management-system",
+    "tags": [
+      "Inventory Management",
+      "The problem"
+    ],
+    "projectId": "inventory-management-system"
+  },
+  {
+    "id": "inventory-management-system:how-it-works",
+    "title": "Inventory Management — How it works",
+    "text": "Inventory Management works like this:\n1. A visitor registers and chooses an account type: admin (inventory management) or regular user. Passwords are hashed with bcrypt, and login sets a JWT in an HttpOnly cookie that lasts 30 days.\n2. Each role is sent to its own pages by protected React routes, and the server checks the role with middleware.\n3. An admin opens the Inventory page to view, edit, restock or delete products, and the Add Product page to create new ones. Each product has a name, category, price and quantity. The footer shows a live product count.\n4. A user opens the Shop page, browses products by stock status and purchases a quantity. The server checks the stock, reduces it, and saves the purchase as a Purchase record. If the stock is too low, the purchase is refused with a message showing how many items are available.\n5. The user opens the Invoices page to see past purchases with a grand total.",
+    "url": "https://github.com/simran-kalkeri/inventory-management-system",
+    "tags": [
+      "Inventory Management",
+      "How it works"
+    ],
+    "projectId": "inventory-management-system"
+  },
+  {
+    "id": "inventory-management-system:architecture",
+    "title": "Inventory Management — Architecture",
+    "text": "Inventory Management has a React frontend and a Node.js/Express backend backed by MongoDB.\n- backend/server.js: the Express app, auth routes and MongoDB connection.\n- backend/routes/products.js: product create, read, update and delete, purchase, and purchase-history routes.\n- backend/middleware/auth.js: authenticate, authorizeAdmin, authorizeUser and token generation.\n- Models: Product (name, category, price, quantity, plus a computed stock status), Purchase (user, line items, total amount, purchase date) and User (name, email, hashed password, role).\n- Frontend: a router with protected routes, a role-aware navbar, product card, form and list components, an AuthContext for login state, and pages for Inventory, Add Product, Shop, Invoices, Login and Register.",
+    "url": "https://github.com/simran-kalkeri/inventory-management-system",
+    "tags": [
+      "Inventory Management",
+      "Architecture"
+    ],
+    "projectId": "inventory-management-system"
+  },
+  {
+    "id": "inventory-management-system:key-design-decisions",
+    "title": "Inventory Management — Key design decisions",
+    "text": "- Inventory Management shows regular users only a stock status, never the exact quantity: In Stock (10 or more), Low Stock (fewer than 10) or Out of Stock (0).\n- Stock is checked and reduced on the server, not in the browser, and each purchase is saved as its own Purchase record, which the Invoices page lists with a grand total.\n- Validation runs on both client and server: all fields are required, and price and quantity cannot be negative, which is also enforced in the Mongoose schema.\n- Authentication uses a JWT in an HttpOnly cookie, and role checks happen both in server middleware and in React routes.\n- Errors share one shape, { success: false, message }, with status 400, 401, 403, 404 or 500 as appropriate.",
+    "url": "https://github.com/simran-kalkeri/inventory-management-system",
+    "tags": [
+      "Inventory Management",
+      "Key design decisions"
+    ],
+    "projectId": "inventory-management-system"
+  },
+  {
+    "id": "inventory-management-system:tech-stack",
+    "title": "Inventory Management — Tech stack",
+    "text": "- React 19, React Router 7 and Vite 7: the Inventory Management frontend.\n- Plain CSS: a dark theme with gradient accents, hover animations and a responsive grid.\n- Node.js and Express 4: the REST API.\n- jsonwebtoken, bcryptjs and cookie-parser: authentication.\n- MongoDB with Mongoose 8: products, purchases and users.\n- ESLint 9 and nodemon: development tooling.",
+    "url": "https://github.com/simran-kalkeri/inventory-management-system",
+    "tags": [
+      "Inventory Management",
+      "Tech stack"
+    ],
+    "projectId": "inventory-management-system"
+  },
+  {
+    "id": "inventory-management-system:next-steps",
+    "title": "Inventory Management — Next steps",
+    "text": "Inventory Management was followed by Simran's E-commerce Store, which grew from the same code and adds multi-item cart checkout, orders, categories with variants, analytics and Socket.IO live updates.",
+    "url": "https://github.com/simran-kalkeri/inventory-management-system",
+    "tags": [
+      "Inventory Management",
+      "Next steps"
+    ],
+    "projectId": "inventory-management-system"
+  },
+  {
+    "id": "inventory-management-system:links",
+    "title": "Inventory Management — Links",
+    "text": "- Repository: https://github.com/simran-kalkeri/inventory-management-system",
+    "url": "https://github.com/simran-kalkeri/inventory-management-system",
+    "tags": [
+      "Inventory Management",
+      "Links"
+    ],
+    "projectId": "inventory-management-system"
+  },
+  {
+    "id": "inventory-management-system:frequently-asked-questions-1",
+    "title": "Inventory Management — What is Inventory Management?",
+    "text": "A full-stack MERN app by Simran where admins manage products and stock, and users purchase products and see their invoices.",
+    "url": "https://github.com/simran-kalkeri/inventory-management-system",
+    "tags": [
+      "Inventory Management",
+      "faq"
+    ],
+    "projectId": "inventory-management-system"
+  },
+  {
+    "id": "inventory-management-system:frequently-asked-questions-2",
+    "title": "Inventory Management — What roles does Inventory Management have?",
+    "text": "Two: admin, who adds, edits, restocks and deletes products, and user, who shops and sees purchase history.",
+    "url": "https://github.com/simran-kalkeri/inventory-management-system",
+    "tags": [
+      "Inventory Management",
+      "faq"
+    ],
+    "projectId": "inventory-management-system"
+  },
+  {
+    "id": "inventory-management-system:frequently-asked-questions-3",
+    "title": "Inventory Management — How does Inventory Management prevent overselling?",
+    "text": "The server checks stock before every purchase and reduces it in the same step. A purchase larger than the available stock is refused.",
+    "url": "https://github.com/simran-kalkeri/inventory-management-system",
+    "tags": [
+      "Inventory Management",
+      "faq"
+    ],
+    "projectId": "inventory-management-system"
+  },
+  {
+    "id": "inventory-management-system:frequently-asked-questions-4",
+    "title": "Inventory Management — What do the stock badges mean?",
+    "text": "In Stock means 10 or more, Low Stock means fewer than 10, and Out of Stock means 0. Regular users see only the badge, not the number.",
+    "url": "https://github.com/simran-kalkeri/inventory-management-system",
+    "tags": [
+      "Inventory Management",
+      "faq"
+    ],
+    "projectId": "inventory-management-system"
+  },
+  {
+    "id": "inventory-management-system:frequently-asked-questions-5",
+    "title": "Inventory Management — How is Inventory Management related to the E-commerce Store?",
+    "text": "Inventory Management is the first version. The E-commerce Store grew from the same code and adds a cart, orders, variants, analytics and real-time updates.",
+    "url": "https://github.com/simran-kalkeri/inventory-management-system",
+    "tags": [
+      "Inventory Management",
+      "faq"
+    ],
+    "projectId": "inventory-management-system"
   },
   {
     "id": "kintsugi-search:summary",
@@ -2117,6 +2404,193 @@ export const docChunks: KnowledgeChunk[] = [
     "projectId": "payment-reconciliation"
   },
   {
+    "id": "portfolio:summary",
+    "title": "This portfolio — Summary",
+    "text": "This portfolio is Simran's personal website: an illustrated one-page portfolio paired with a project guide chatbot that answers questions grounded only in her own project notes. The guide retrieves passages from a curated Markdown knowledge base and either quotes them or has a Groq model write a short, cited answer. Layered guardrails keep the guide on topic, keep personal details private and reject injected instructions.",
+    "url": "https://github.com/simran-kalkeri/portfolio",
+    "tags": [
+      "This portfolio",
+      "Summary"
+    ],
+    "projectId": "portfolio"
+  },
+  {
+    "id": "portfolio:why-simran-built-it",
+    "title": "This portfolio — Why Simran built it",
+    "text": "Simran built this portfolio because a list of project cards answers \"what did she build?\" but rarely \"how does it work?\" or \"what were the results?\". Pairing the one-page portfolio with a project guide lets visitors ask those questions and get answers drawn from her own notes about each project.",
+    "url": "https://github.com/simran-kalkeri/portfolio",
+    "tags": [
+      "This portfolio",
+      "Why Simran built it"
+    ],
+    "projectId": "portfolio"
+  },
+  {
+    "id": "portfolio:the-problem",
+    "title": "This portfolio — The problem",
+    "text": "This portfolio addresses a gap in typical portfolio sites: project cards say what was built but rarely explain how it works or what the results were. A chatbot can answer those questions, but it has to stay grounded in real project facts, stay on topic, protect personal details and resist prompt injection. The portfolio's project guide answers only from a curated knowledge base and wraps the model in several guardrail layers.",
+    "url": "https://github.com/simran-kalkeri/portfolio",
+    "tags": [
+      "This portfolio",
+      "The problem"
+    ],
+    "projectId": "portfolio"
+  },
+  {
+    "id": "portfolio:how-it-works",
+    "title": "This portfolio — How it works",
+    "text": "The portfolio's project guide answers a question in these steps:\n1. The visitor opens the guide from \"Ask about me\" in the header or the bottom-right launcher. The guide keeps the last four visitor questions as context for follow-ups.\n2. An input screen gives fixed replies for greetings, prompt injection, unrelated tasks (code, essays, maths, translation) and personal questions.\n3. BM25 retrieval ranks knowledge chunks, with title and tag boosts, query aliases (for example \"iot\" to helmet, ESP32 and MQTT), project-name detection and follow-up handling.\n4. A relevance gate stops low-scoring questions: below a score of 2.5 no model is called.\n5. With a Groq key and a database configured, a Groq model writes the answer as strict JSON, declaring whether the question is in scope and covered, and citing the passages it used (mode: \"ai\"). Otherwise the guide quotes the best passages with source links (mode: \"sources\").\n6. An answer check rejects empty or over-long answers (1,500+ characters), code or HTML, unapproved links or emails, and answers that talk about their own instructions. Uncited answers are discarded.",
+    "url": "https://github.com/simran-kalkeri/portfolio",
+    "tags": [
+      "This portfolio",
+      "How it works"
+    ],
+    "projectId": "portfolio"
+  },
+  {
+    "id": "portfolio:architecture",
+    "title": "This portfolio — Architecture",
+    "text": "This portfolio is built from these parts:\n- app/page.tsx: the whole one-page site (curtain hero with a blinking cursor and a looping chat preview, About section, six featured projects, a More projects drop-down with popup cards, project dialogs and contact tiles) and the chat UI.\n- app/api/chat/route.ts: the project guide endpoint, with an origin check, rate limits, a daily usage budget and the Groq call.\n- lib/guide.ts: the answer pipeline (preflight, notes-only answers and Groq generation).\n- lib/guardrails.ts: the input screen, answer check, system prompt and JSON schema.\n- lib/retrieval.ts: BM25 retrieval, project hints and payload validation.\n- lib/portfolio-data.ts: the profile, featured and more projects, and skill groups.\n- knowledge/: one Markdown note per project, compiled by scripts/build-knowledge.mjs into lib/knowledge.generated.ts. Each ##  section becomes a chunk, and long sections are split at about 180 words.\n- Cloudflare D1: rate-limit counters only.\n- static-site/: a static GitHub Pages build in which the same guardrails and retrieval run in the browser in notes-only mode.",
+    "url": "https://github.com/simran-kalkeri/portfolio",
+    "tags": [
+      "This portfolio",
+      "Architecture"
+    ],
+    "projectId": "portfolio"
+  },
+  {
+    "id": "portfolio:key-design-decisions-1",
+    "title": "This portfolio — Key design decisions",
+    "text": "- This portfolio's guide uses BM25 retrieval written in TypeScript, so no embedding service is needed.\n- A relevance gate means no model is called for questions that do not match the notes well enough.\n- The model must return strict JSON that declares scope and coverage and cites its passages, and uncited answers are discarded.\n- Without a Groq key and database, the guide answers by quoting notes with source links and never pretends to be a live LLM.\n- The server route has abuse controls: an 8 KiB body cap, JSON-only requests, a same-origin check, D1-backed rate limits (12 requests per visitor per minute, 120 in total per minute) and a daily usage budget. Live model calls are limited to 4 per 15-second window and 100 per UTC day; when a limit is hit, the route returns the notes-only answer.\n- Visitors are identified only by a truncated SHA-256 hash of IP and date in expiring counters, and chat transcripts are not stored. The model receives no credentials or tools.",
+    "url": "https://github.com/simran-kalkeri/portfolio",
+    "tags": [
+      "This portfolio",
+      "Key design decisions"
+    ],
+    "projectId": "portfolio"
+  },
+  {
+    "id": "portfolio:key-design-decisions-2",
+    "title": "This portfolio — Key design decisions",
+    "text": "- Questions about confidential internship work get a fixed reply limited to the project's problem statement.\n- Fonts (Instrument Serif and DM Sans) are self-hosted, and the site supports reduced motion.",
+    "url": "https://github.com/simran-kalkeri/portfolio",
+    "tags": [
+      "This portfolio",
+      "Key design decisions"
+    ],
+    "projectId": "portfolio"
+  },
+  {
+    "id": "portfolio:results-and-evaluation",
+    "title": "This portfolio — Results and evaluation",
+    "text": "This portfolio has an automated test suite, run with the Node test runner and needing no network or API key. They cover retrieval relevance, follow-up context, unrelated questions, source attribution, missing personal information, prompt injection, task requests, the answer check and input bounds. On every push to main, a GitHub Actions workflow checks that the compiled knowledge module is up to date, runs the tests, builds the static site and publishes it to GitHub Pages.",
+    "url": "https://github.com/simran-kalkeri/portfolio",
+    "tags": [
+      "This portfolio",
+      "Results and evaluation"
+    ],
+    "projectId": "portfolio"
+  },
+  {
+    "id": "portfolio:tech-stack",
+    "title": "This portfolio — Tech stack",
+    "text": "- React 19 and TypeScript 5.9: this portfolio's frontend.\n- Hand-written CSS, Tailwind CSS 4, shadcn/ui primitives and lucide-react icons: styling and UI.\n- Next.js 16 App Router, served by Vinext on Cloudflare Workers: the chat API route.\n- Groq Chat Completions (openai/gpt-oss-20b by default): AI-written answers.\n- Cloudflare D1 (SQLite) with Drizzle ORM: rate-limit counters.\n- Vite 8, Wrangler and the Cloudflare Vite plugin: development and builds.\n- Node test runner and ESLint: tests and linting.\n- GitHub Actions and GitHub Pages: CI and the static site.",
+    "url": "https://github.com/simran-kalkeri/portfolio",
+    "tags": [
+      "This portfolio",
+      "Tech stack"
+    ],
+    "projectId": "portfolio"
+  },
+  {
+    "id": "portfolio:next-steps",
+    "title": "This portfolio — Next steps",
+    "text": "A planned addition to this portfolio is short workflow demo videos for the featured project cards, which already have a slot for them.",
+    "url": "https://github.com/simran-kalkeri/portfolio",
+    "tags": [
+      "This portfolio",
+      "Next steps"
+    ],
+    "projectId": "portfolio"
+  },
+  {
+    "id": "portfolio:links",
+    "title": "This portfolio — Links",
+    "text": "- Repository: https://github.com/simran-kalkeri/simran-kalkeri-portfolio",
+    "url": "https://github.com/simran-kalkeri/portfolio",
+    "tags": [
+      "This portfolio",
+      "Links"
+    ],
+    "projectId": "portfolio"
+  },
+  {
+    "id": "portfolio:frequently-asked-questions-1",
+    "title": "This portfolio — What is this portfolio?",
+    "text": "Simran's one-page portfolio website with a project guide chatbot that answers questions about her projects from a curated set of Markdown notes.",
+    "url": "https://github.com/simran-kalkeri/portfolio",
+    "tags": [
+      "This portfolio",
+      "faq"
+    ],
+    "projectId": "portfolio"
+  },
+  {
+    "id": "portfolio:frequently-asked-questions-2",
+    "title": "This portfolio — Where do the project guide's answers come from?",
+    "text": "Only from the Markdown notes in the portfolio's knowledge base. The guide either quotes the best passages or has a Groq model write a short answer that must cite them.",
+    "url": "https://github.com/simran-kalkeri/portfolio",
+    "tags": [
+      "This portfolio",
+      "faq"
+    ],
+    "projectId": "portfolio"
+  },
+  {
+    "id": "portfolio:frequently-asked-questions-3",
+    "title": "This portfolio — Does the project guide use embeddings?",
+    "text": "No. It uses BM25 retrieval written in TypeScript, with title and tag boosts, query aliases and project-name detection.",
+    "url": "https://github.com/simran-kalkeri/portfolio",
+    "tags": [
+      "This portfolio",
+      "faq"
+    ],
+    "projectId": "portfolio"
+  },
+  {
+    "id": "portfolio:frequently-asked-questions-4",
+    "title": "This portfolio — How does the portfolio keep the guide on topic?",
+    "text": "With four guardrail layers: an input screen, a relevance gate, strict JSON output with citations, and an answer check that rejects off-limits content.",
+    "url": "https://github.com/simran-kalkeri/portfolio",
+    "tags": [
+      "This portfolio",
+      "faq"
+    ],
+    "projectId": "portfolio"
+  },
+  {
+    "id": "portfolio:frequently-asked-questions-5",
+    "title": "This portfolio — Are chat conversations stored?",
+    "text": "No. Chat transcripts are not stored. Visitors are identified only by a truncated hash of IP and date in expiring rate-limit counters.",
+    "url": "https://github.com/simran-kalkeri/portfolio",
+    "tags": [
+      "This portfolio",
+      "faq"
+    ],
+    "projectId": "portfolio"
+  },
+  {
+    "id": "portfolio:frequently-asked-questions-6",
+    "title": "This portfolio — How is this portfolio tested?",
+    "text": "With automated tests for retrieval and guardrails, run in CI on every push before the site is built and published.",
+    "url": "https://github.com/simran-kalkeri/portfolio",
+    "tags": [
+      "This portfolio",
+      "faq"
+    ],
+    "projectId": "portfolio"
+  },
+  {
     "id": "self-healing-ml-agent:summary",
     "title": "Self-Healing ML Agent — Summary",
     "text": "The Self-Healing ML Agent is an agent that detects, diagnoses and repairs data and model failures in a machine learning pipeline, then measures how well it did on a benchmark of planted faults. It exists in two versions. Version 3 (tag v3-tabular, kept in legacy/v3) is a working LangGraph + Groq loop over a synthetic tabular dataset. Version 4, the current one, rebuilds the project around a multimodal (image + text + tabular) pipeline and is in progress: week 1 of an 8-week plan is done.",
@@ -2636,7 +3110,7 @@ export const docChunks: KnowledgeChunk[] = [
   {
     "id": "synapse-ai-tutor:summary",
     "title": "Synapse AI Tutor — Summary",
-    "text": "Synapse AI Tutor is an adaptive AI tutor for machine learning and generative AI topics, built by a team (\"Team A2\") for a Gen AI class hackathon that formed part of their end-semester evaluation, where it was assessed by the course's Gen AI teacher. A student takes a 15-question diagnostic, gets a level (Beginner, Intermediate or Advanced), and then gets explanations matched to that level, grounded in textbook passages found with GraphRAG (FAISS vector search combined with BM25 keyword search and NetworkX knowledge-graph expansion). It also has a visual animation engine that draws step-by-step frames for concepts like binary search or self-attention, a voice layer (Faster-Whisper speech-to-text, gTTS/ElevenLabs text-to-speech), streamed responses over Server-Sent Events, JWT login, and a React 19 frontend on a FastAPI backend.",
+    "text": "Synapse AI Tutor is an adaptive AI tutor for machine learning and generative AI topics, built for a Gen AI class hackathon that formed part of the end-semester evaluation, where it was assessed by the course's Gen AI teacher. A student takes a 15-question diagnostic, gets a level (Beginner, Intermediate or Advanced), and then gets explanations matched to that level, grounded in textbook passages found with GraphRAG (FAISS vector search combined with BM25 keyword search and NetworkX knowledge-graph expansion). It also has a visual animation engine that draws step-by-step frames for concepts like binary search or self-attention, a voice layer (Faster-Whisper speech-to-text, gTTS/ElevenLabs text-to-speech), streamed responses over Server-Sent Events, JWT login, and a React 19 frontend on a FastAPI backend.",
     "url": "https://github.com/simran-kalkeri/synapse-ai-tutor",
     "tags": [
       "Synapse AI Tutor",
@@ -2647,7 +3121,7 @@ export const docChunks: KnowledgeChunk[] = [
   {
     "id": "synapse-ai-tutor:why-simran-built-it",
     "title": "Synapse AI Tutor — Why Simran built it",
-    "text": "Synapse AI Tutor was built by Simran's team, Team A2, for a Gen AI class hackathon that formed part of their end-semester evaluation. The team took on the \"one size fits all\" problem in online learning, where every learner gets the same content regardless of their pace or missing prerequisites. They wanted the project to show a tutor that estimates a student's level, explains at that level with answers grounded in textbook passages through GraphRAG, and teaches visually and through voice as well as text.",
+    "text": "Simran worked on Synapse AI Tutor for a Gen AI class hackathon that formed part of the end-semester evaluation. The project took on the \"one size fits all\" problem in online learning, where every learner gets the same content regardless of their pace or missing prerequisites. It set out to show a tutor that estimates a student's level, explains at that level with answers grounded in textbook passages through GraphRAG, and teaches visually and through voice as well as text.",
     "url": "https://github.com/simran-kalkeri/synapse-ai-tutor",
     "tags": [
       "Synapse AI Tutor",
@@ -2856,7 +3330,7 @@ export const docChunks: KnowledgeChunk[] = [
   {
     "id": "synapse-ai-tutor:frequently-asked-questions-2",
     "title": "Synapse AI Tutor — Who built it?",
-    "text": "Team A2, a team that included Simran, built it for a Gen AI class hackathon that was part of their end-semester evaluation. It was assessed by the course's Gen AI teacher.",
+    "text": "Simran worked on it for a Gen AI class hackathon that was part of the end-semester evaluation. It was assessed by the course's Gen AI teacher.",
     "url": "https://github.com/simran-kalkeri/synapse-ai-tutor",
     "tags": [
       "Synapse AI Tutor",
@@ -2986,9 +3460,141 @@ export const docChunks: KnowledgeChunk[] = [
     "projectId": "synapse-ai-tutor"
   },
   {
+    "id": "task-tracker:summary",
+    "title": "Task Tracker — Summary",
+    "text": "Task Tracker is a small full-stack MERN app built by Simran. Users add tasks with a title and description, move each one through Open, In Progress and Done, and delete it when finished. It is a compact, end-to-end example of a React frontend talking to an Express and MongoDB REST API, with Docker images for both services and a GitHub Actions CI pipeline.",
+    "url": "https://github.com/simran-kalkeri/task-tracker",
+    "tags": [
+      "Task Tracker",
+      "Summary"
+    ],
+    "projectId": "task-tracker"
+  },
+  {
+    "id": "task-tracker:why-simran-built-it",
+    "title": "Task Tracker — Why Simran built it",
+    "text": "Simran built Task Tracker as a compact, end-to-end example of the full MERN workflow: a React frontend, an Express and MongoDB REST API, Docker images for both services wired together with Docker Compose, and a GitHub Actions pipeline that builds everything on every push.",
+    "url": "https://github.com/simran-kalkeri/task-tracker",
+    "tags": [
+      "Task Tracker",
+      "Why Simran built it"
+    ],
+    "projectId": "task-tracker"
+  },
+  {
+    "id": "task-tracker:how-it-works",
+    "title": "Task Tracker — How it works",
+    "text": "Task Tracker works like this:\n1. The user types a task title (required) and an optional description and clicks Add Task. The frontend sends a POST request to the /tasks API, and the list refreshes.\n2. Each task card shows its status with Next Status and Delete buttons.\n3. Next Status sends a PUT request that moves the task from Open to In Progress to Done, then back to Open.\n4. Delete sends a DELETE request and removes the task.\n5. The backend stores tasks in MongoDB through a Mongoose model with timestamps and a status field that only accepts Open, In Progress or Done.",
+    "url": "https://github.com/simran-kalkeri/task-tracker",
+    "tags": [
+      "Task Tracker",
+      "How it works"
+    ],
+    "projectId": "task-tracker"
+  },
+  {
+    "id": "task-tracker:architecture",
+    "title": "Task Tracker — Architecture",
+    "text": "Task Tracker has two services.\n- Backend (backend/src/): app.js sets up the Express app, connects to MongoDB and mounts /tasks; models/task.js defines title, description and status; routes/tasks.js holds the create, read, update and delete routes.\n- Frontend (frontend/src/): App.js lays out the page and refreshes the list after a task is added; TaskForm.js creates tasks; TaskList.js lists tasks, cycles their status and deletes them. Axios makes the API calls.\n- docker-compose.yml runs the backend on port 5000 and the frontend on port 3000. The frontend image builds the React app and serves it with serve.\n- .github/workflows/ci.yml runs on pushes and pull requests to main.",
+    "url": "https://github.com/simran-kalkeri/task-tracker",
+    "tags": [
+      "Task Tracker",
+      "Architecture"
+    ],
+    "projectId": "task-tracker"
+  },
+  {
+    "id": "task-tracker:key-design-decisions",
+    "title": "Task Tracker — Key design decisions",
+    "text": "- Task Tracker's frontend reads its API address from REACT_APP_API_URL, so it can point at a local or a hosted backend.\n- The task status is an enum checked by the Mongoose model, so only Open, In Progress or Done can be stored.\n- Each service has its own Dockerfile, and Docker Compose wires them together so the whole app starts with one command.\n- CI uses Node 20 and a MongoDB service container, installs both apps, runs the backend test step, builds the frontend and runs docker compose build.",
+    "url": "https://github.com/simran-kalkeri/task-tracker",
+    "tags": [
+      "Task Tracker",
+      "Key design decisions"
+    ],
+    "projectId": "task-tracker"
+  },
+  {
+    "id": "task-tracker:tech-stack",
+    "title": "Task Tracker — Tech stack",
+    "text": "- React 19 (Create React App) and Axios: the Task Tracker frontend.\n- Node.js 20 and Express 5: the REST API.\n- MongoDB with Mongoose 8: task storage.\n- Docker and Docker Compose: container images for the backend and frontend.\n- GitHub Actions: CI on pushes and pull requests to main.\n- Jest and Supertest: backend testing.\n- nodemon: development server.",
+    "url": "https://github.com/simran-kalkeri/task-tracker",
+    "tags": [
+      "Task Tracker",
+      "Tech stack"
+    ],
+    "projectId": "task-tracker"
+  },
+  {
+    "id": "task-tracker:links",
+    "title": "Task Tracker — Links",
+    "text": "- Repository: https://github.com/simran-kalkeri/task-tracker",
+    "url": "https://github.com/simran-kalkeri/task-tracker",
+    "tags": [
+      "Task Tracker",
+      "Links"
+    ],
+    "projectId": "task-tracker"
+  },
+  {
+    "id": "task-tracker:frequently-asked-questions-1",
+    "title": "Task Tracker — What is Task Tracker?",
+    "text": "A small MERN app by Simran for adding tasks, moving them through Open, In Progress and Done, and deleting them.",
+    "url": "https://github.com/simran-kalkeri/task-tracker",
+    "tags": [
+      "Task Tracker",
+      "faq"
+    ],
+    "projectId": "task-tracker"
+  },
+  {
+    "id": "task-tracker:frequently-asked-questions-2",
+    "title": "Task Tracker — What API does Task Tracker have?",
+    "text": "A REST API on /tasks with create (POST), list (GET), get one (GET /tasks/:id), update (PUT /tasks/:id) and delete (DELETE /tasks/:id).",
+    "url": "https://github.com/simran-kalkeri/task-tracker",
+    "tags": [
+      "Task Tracker",
+      "faq"
+    ],
+    "projectId": "task-tracker"
+  },
+  {
+    "id": "task-tracker:frequently-asked-questions-3",
+    "title": "Task Tracker — Can Task Tracker run in Docker?",
+    "text": "Yes. There are Dockerfiles for the backend and the frontend, and docker compose up --build starts both, with the backend on port 5000 and the frontend on port 3000.",
+    "url": "https://github.com/simran-kalkeri/task-tracker",
+    "tags": [
+      "Task Tracker",
+      "faq"
+    ],
+    "projectId": "task-tracker"
+  },
+  {
+    "id": "task-tracker:frequently-asked-questions-4",
+    "title": "Task Tracker — Does Task Tracker have CI?",
+    "text": "Yes. A GitHub Actions workflow installs both apps, runs the backend test step, builds the frontend and builds the Docker images on every push or pull request to main.",
+    "url": "https://github.com/simran-kalkeri/task-tracker",
+    "tags": [
+      "Task Tracker",
+      "faq"
+    ],
+    "projectId": "task-tracker"
+  },
+  {
+    "id": "task-tracker:frequently-asked-questions-5",
+    "title": "Task Tracker — What statuses can a task have?",
+    "text": "Open, In Progress and Done. The Next Status button cycles through them and returns to Open after Done.",
+    "url": "https://github.com/simran-kalkeri/task-tracker",
+    "tags": [
+      "Task Tracker",
+      "faq"
+    ],
+    "projectId": "task-tracker"
+  },
+  {
     "id": "tourist-guardian:summary",
     "title": "TouristGuardian — Summary",
-    "text": "TouristGuardian is a full-stack tourist safety and incident response system built by a team for Smart India Hackathon (SIH). Tourists register with face verification and get an on-chain ID on a local Ethereum blockchain; their movement is tracked on a live map (simulated IoT updates every 5 seconds), they can raise an SOS, and admins and police see alerts, risk zones and analytics on dashboards. It combines a React web app, a React Native mobile app, a Node/Express + MongoDB backend, a Solidity smart contract, and a small Python ML service for safety scores and anomaly detection.",
+    "text": "TouristGuardian is a full-stack tourist safety and incident response system built for Smart India Hackathon (SIH). Tourists register with face verification and get an on-chain ID on a local Ethereum blockchain; their movement is tracked on a live map (simulated IoT updates every 5 seconds), they can raise an SOS, and admins and police see alerts, risk zones and analytics on dashboards. It combines a React web app, a React Native mobile app, a Node/Express + MongoDB backend, a Solidity smart contract, and a small Python ML service for safety scores and anomaly detection.",
     "url": "https://github.com/simran-kalkeri/tourist-guardian",
     "tags": [
       "TouristGuardian",
@@ -2999,7 +3605,7 @@ export const docChunks: KnowledgeChunk[] = [
   {
     "id": "tourist-guardian:why-simran-built-it",
     "title": "TouristGuardian — Why Simran built it",
-    "text": "TouristGuardian was built by Simran's team for Smart India Hackathon 2025, under a tourism theme in which using blockchain was a requirement. The team focused on tourist safety in remote or unfamiliar areas, where authorities often lack a verified identity, a last known location and a quick way to raise and track an incident. They wanted the project to show identity, live location, geofenced risk zones, SOS handling and incident reports working together in one system, with the blockchain keeping identity and SOS records tamper-evident.",
+    "text": "Simran worked on TouristGuardian for Smart India Hackathon 2025, under a tourism theme in which using blockchain was a requirement. The project focused on tourist safety in remote or unfamiliar areas, where authorities often lack a verified identity, a last known location and a quick way to raise and track an incident. It set out to show identity, live location, geofenced risk zones, SOS handling and incident reports working together in one system, with the blockchain keeping identity and SOS records tamper-evident.",
     "url": "https://github.com/simran-kalkeri/tourist-guardian",
     "tags": [
       "TouristGuardian",
@@ -3065,7 +3671,7 @@ export const docChunks: KnowledgeChunk[] = [
   {
     "id": "tourist-guardian:results-and-evaluation",
     "title": "TouristGuardian — Results and evaluation",
-    "text": "TouristGuardian's recorded metrics are for the ML service, trained on synthetic data. The LightGBM safety score model (0-100) reached test RMSE 5.03, MAE 4.00 and R² 0.936. The anomaly detection models (Isolation Forest and One-Class SVM) were set to flag about 10% of records as outliers.\nTouristGuardian's team qualified in the Smart India Hackathon 2025.\nTouristGuardian addressed the Smart India Hackathon 2025 tourism-theme problem of smart tourist safety monitoring and incident response, where a blockchain-based digital ID for tourists was a requirement.",
+    "text": "TouristGuardian's recorded metrics are for the ML service, trained on synthetic data. The LightGBM safety score model (0-100) reached test RMSE 5.03, MAE 4.00 and R² 0.936. The anomaly detection models (Isolation Forest and One-Class SVM) were set to flag about 10% of records as outliers.\nTouristGuardian qualified in the Smart India Hackathon 2025.\nTouristGuardian addressed the Smart India Hackathon 2025 tourism-theme problem of smart tourist safety monitoring and incident response, where a blockchain-based digital ID for tourists was a requirement.",
     "url": "https://github.com/simran-kalkeri/tourist-guardian",
     "tags": [
       "TouristGuardian",
@@ -3120,7 +3726,7 @@ export const docChunks: KnowledgeChunk[] = [
   {
     "id": "tourist-guardian:frequently-asked-questions-1",
     "title": "TouristGuardian — What is TouristGuardian?",
-    "text": "A team project for Smart India Hackathon: a tourist safety system with on-chain tourist IDs, live location tracking, geofenced risk zones, SOS alerts, and admin and police dashboards.",
+    "text": "A Smart India Hackathon project: a tourist safety system with on-chain tourist IDs, live location tracking, geofenced risk zones, SOS alerts, and admin and police dashboards.",
     "url": "https://github.com/simran-kalkeri/tourist-guardian",
     "tags": [
       "TouristGuardian",
@@ -3184,15 +3790,356 @@ export const docChunks: KnowledgeChunk[] = [
     "projectId": "tourist-guardian"
   },
   {
-    "id": "tourist-guardian:frequently-asked-questions-7",
-    "title": "TouristGuardian — Was it built alone?",
-    "text": "No, it was a team project for Smart India Hackathon.",
-    "url": "https://github.com/simran-kalkeri/tourist-guardian",
+    "id": "tourist-safety:summary",
+    "title": "Tourist Safety ID — Summary",
+    "text": "Tourist Safety ID is a prototype digital ID for tourists built by Simran, issued as an ERC-721 token on an Ethereum chain. A tourist connects MetaMask and enters their Aadhaar or passport number, itinerary, emergency contact and how long the ID should last. An Express backend hashes the ID number, mints a TouristID NFT to the tourist's wallet with the trip data and an expiry, and stores a copy in MongoDB. Authorities can look up or verify an ID by token number, and tourists can raise SOS alerts.",
+    "url": "https://github.com/simran-kalkeri/tourist-safety",
     "tags": [
-      "TouristGuardian",
+      "Tourist Safety ID",
+      "Summary"
+    ],
+    "projectId": "tourist-safety"
+  },
+  {
+    "id": "tourist-safety:why-simran-built-it",
+    "title": "Tourist Safety ID — Why Simran built it",
+    "text": "Simran built Tourist Safety ID to replace paper-based tourist identity checks, which are easy to forge, with a time-limited, tamper-evident ID on a blockchain. The project shows a Solidity smart contract, a backend that signs blockchain transactions, and a browser wallet flow working together.",
+    "url": "https://github.com/simran-kalkeri/tourist-safety",
+    "tags": [
+      "Tourist Safety ID",
+      "Why Simran built it"
+    ],
+    "projectId": "tourist-safety"
+  },
+  {
+    "id": "tourist-safety:the-problem",
+    "title": "Tourist Safety ID — The problem",
+    "text": "Tourist Safety ID addresses the fact that tourist identity checks are usually paper-based and easy to forge. A time-limited, on-chain ID that only the issuing authority can mint gives police and tourism staff a quick, tamper-evident way to confirm who a visitor is and whether their permit is still valid, without storing the raw Aadhaar or passport number.",
+    "url": "https://github.com/simran-kalkeri/tourist-safety",
+    "tags": [
+      "Tourist Safety ID",
+      "The problem"
+    ],
+    "projectId": "tourist-safety"
+  },
+  {
+    "id": "tourist-safety:how-it-works-1",
+    "title": "Tourist Safety ID — How it works",
+    "text": "Tourist Safety ID works like this:\n1. The tourist opens the registration page, clicks Connect Wallet and approves in MetaMask.\n2. The tourist enters an Aadhaar or passport number, itinerary, emergency contact and validity in days, then clicks Register & Issue ID.\n3. The Express backend hashes the Aadhaar or passport number with SHA-256 so the raw number never goes on-chain.\n4. The backend signs an issueID transaction with the issuing authority's wallet. The contract mints a TouristID token to the tourist's wallet, storing the ID-number hash, itinerary, emergency contacts and a validUntil timestamp, and emits a TouristIDIssued event.\n5. The backend reads the new token ID from that event, saves the tourist record to MongoDB, and the page shows the token ID. The page also writes the issued ID to a Firebase Firestore tourists collection.\n6. Anyone with the token number can call /verify/:tokenId to check that the ID exists and has not expired, or /tourist/:tokenId for the combined on-chain data and MongoDB record.",
+    "url": "https://github.com/simran-kalkeri/tourist-safety",
+    "tags": [
+      "Tourist Safety ID",
+      "How it works"
+    ],
+    "projectId": "tourist-safety"
+  },
+  {
+    "id": "tourist-safety:how-it-works-2",
+    "title": "Tourist Safety ID — How it works",
+    "text": "7. Tourists can raise SOS alerts with a message and optional coordinates through /sos, and /alerts lists the latest alerts.\n8. Once an ID has expired, burnExpired burns the token and deletes its data.",
+    "url": "https://github.com/simran-kalkeri/tourist-safety",
+    "tags": [
+      "Tourist Safety ID",
+      "How it works"
+    ],
+    "projectId": "tourist-safety"
+  },
+  {
+    "id": "tourist-safety:architecture",
+    "title": "Tourist Safety ID — Architecture",
+    "text": "Tourist Safety ID has three parts.\n- Smart contract (contracts/TouristID.sol): an ERC-721 token named TouristID (symbol TID) built on OpenZeppelin's ERC721 and Ownable. Only the owner, the issuing authority, can call issueID. It also provides getTouristData, tokenExists, isValid and burnExpired.\n- Backend (server.js): an Express 5 API that signs transactions with a server wallet through ethers v6 and stores records in MongoDB. Endpoints: a health check, /register, /tourist/:tokenId, /verify/:tokenId, /sos and /alerts.\n- Registration page (index.html): a single-page React form loaded from CDNs with no build step, styled with Tailwind. It connects to MetaMask, has an English/Hindi language toggle and a dark/light theme, posts to /register and mirrors the issued ID to Firestore.\n- Hardhat scripts: scripts/deploy.js deploys the contract with the first Hardhat account as owner and issues a sample ID; scripts/interact.js reads a token's owner, data and validity.",
+    "url": "https://github.com/simran-kalkeri/tourist-safety",
+    "tags": [
+      "Tourist Safety ID",
+      "Architecture"
+    ],
+    "projectId": "tourist-safety"
+  },
+  {
+    "id": "tourist-safety:key-design-decisions",
+    "title": "Tourist Safety ID — Key design decisions",
+    "text": "- Tourist Safety ID stores only a SHA-256 hash of the Aadhaar or passport number on-chain, so the raw number is never written to the blockchain.\n- Only the contract owner, the issuing authority, can mint IDs, which keeps issuance under the authority's control.\n- Each ID carries a validUntil timestamp, so validity is a simple on-chain check, and expired IDs can be burned with burnExpired.\n- Records are kept both on-chain and in MongoDB, and the lookup endpoint returns both together.\n- The registration page loads React, Tailwind and ethers from CDNs, so it runs as a single HTML file with no build step.",
+    "url": "https://github.com/simran-kalkeri/tourist-safety",
+    "tags": [
+      "Tourist Safety ID",
+      "Key design decisions"
+    ],
+    "projectId": "tourist-safety"
+  },
+  {
+    "id": "tourist-safety:tech-stack",
+    "title": "Tourist Safety ID — Tech stack",
+    "text": "- Solidity 0.8.20 and OpenZeppelin Contracts 5: the Tourist Safety ID ERC-721 contract.\n- Hardhat 2 with hardhat-toolbox: compiling, deploying and running a local chain (chain ID 1337).\n- Node.js, Express 5 and ethers 6: the backend API and transaction signing.\n- crypto-js: SHA-256 hashing of the ID number.\n- MongoDB with Mongoose 8: off-chain tourist records and SOS alerts.\n- React 18 (UMD build with Babel standalone), Tailwind CSS and ethers 5: the registration page.\n- MetaMask: the tourist's wallet connection.\n- Firebase Firestore: a browser-side copy of issued IDs.",
+    "url": "https://github.com/simran-kalkeri/tourist-safety",
+    "tags": [
+      "Tourist Safety ID",
+      "Tech stack"
+    ],
+    "projectId": "tourist-safety"
+  },
+  {
+    "id": "tourist-safety:next-steps",
+    "title": "Tourist Safety ID — Next steps",
+    "text": "A future direction for Tourist Safety ID is geofenced safety zones, using the Turf.js geospatial library.",
+    "url": "https://github.com/simran-kalkeri/tourist-safety",
+    "tags": [
+      "Tourist Safety ID",
+      "Next steps"
+    ],
+    "projectId": "tourist-safety"
+  },
+  {
+    "id": "tourist-safety:links",
+    "title": "Tourist Safety ID — Links",
+    "text": "- Repository: https://github.com/simran-kalkeri/tourist-safety",
+    "url": "https://github.com/simran-kalkeri/tourist-safety",
+    "tags": [
+      "Tourist Safety ID",
+      "Links"
+    ],
+    "projectId": "tourist-safety"
+  },
+  {
+    "id": "tourist-safety:frequently-asked-questions-1",
+    "title": "Tourist Safety ID — What is Tourist Safety ID?",
+    "text": "A prototype by Simran that issues tourists a time-limited digital ID as an ERC-721 token on an Ethereum chain, with lookup, verification and SOS alerts.",
+    "url": "https://github.com/simran-kalkeri/tourist-safety",
+    "tags": [
+      "Tourist Safety ID",
       "faq"
     ],
-    "projectId": "tourist-guardian"
+    "projectId": "tourist-safety"
+  },
+  {
+    "id": "tourist-safety:frequently-asked-questions-2",
+    "title": "Tourist Safety ID — Is the Aadhaar or passport number stored on the blockchain?",
+    "text": "No. Tourist Safety ID hashes it with SHA-256 and stores only the hash on-chain.",
+    "url": "https://github.com/simran-kalkeri/tourist-safety",
+    "tags": [
+      "Tourist Safety ID",
+      "faq"
+    ],
+    "projectId": "tourist-safety"
+  },
+  {
+    "id": "tourist-safety:frequently-asked-questions-3",
+    "title": "Tourist Safety ID — Who can issue a Tourist Safety ID?",
+    "text": "Only the contract owner, the issuing authority. The backend signs the issueID transaction with that wallet.",
+    "url": "https://github.com/simran-kalkeri/tourist-safety",
+    "tags": [
+      "Tourist Safety ID",
+      "faq"
+    ],
+    "projectId": "tourist-safety"
+  },
+  {
+    "id": "tourist-safety:frequently-asked-questions-4",
+    "title": "Tourist Safety ID — How is an ID verified?",
+    "text": "The /verify/:tokenId endpoint checks that the token exists and that its validUntil time has not passed.",
+    "url": "https://github.com/simran-kalkeri/tourist-safety",
+    "tags": [
+      "Tourist Safety ID",
+      "faq"
+    ],
+    "projectId": "tourist-safety"
+  },
+  {
+    "id": "tourist-safety:frequently-asked-questions-5",
+    "title": "Tourist Safety ID — What happens when an ID expires?",
+    "text": "It stops counting as valid, and the burnExpired function can burn the token and delete its data.",
+    "url": "https://github.com/simran-kalkeri/tourist-safety",
+    "tags": [
+      "Tourist Safety ID",
+      "faq"
+    ],
+    "projectId": "tourist-safety"
+  },
+  {
+    "id": "tourist-safety:frequently-asked-questions-6",
+    "title": "Tourist Safety ID — Which blockchain does Tourist Safety ID run on?",
+    "text": "It runs on a local Hardhat Ethereum node (chain ID 1337) during development, with the tourist connecting through MetaMask.",
+    "url": "https://github.com/simran-kalkeri/tourist-safety",
+    "tags": [
+      "Tourist Safety ID",
+      "faq"
+    ],
+    "projectId": "tourist-safety"
+  },
+  {
+    "id": "verdantia:summary",
+    "title": "Verdantia — Summary",
+    "text": "Verdantia is a static website for Simran's Design and Analysis of Algorithms (DAA) course project at KLE Technological University. The project plans a fictional smart city, Verdantia, near the Malaprabha river, designs its railway network, and uses classic algorithms and data structures to solve the network's problems: supply-chain routing, fare calculation, security, route planning, train scheduling and a lost-and-found system. The site presents the city blueprint, the business cases, a budget, links to the UN Sustainable Development Goals, a complexity analysis and reflections.",
+    "url": "https://github.com/simran-kalkeri/verdantia",
+    "tags": [
+      "Verdantia",
+      "Summary"
+    ],
+    "projectId": "verdantia"
+  },
+  {
+    "id": "verdantia:why-simran-built-it",
+    "title": "Verdantia — Why Simran built it",
+    "text": "Simran built Verdantia for her Design and Analysis of Algorithms course at KLE Technological University. The course objectives it covers are algorithm analysis, optimised problem solving and practical application: the project takes classic algorithms and applies them to the planning problems of a city railway network.",
+    "url": "https://github.com/simran-kalkeri/verdantia",
+    "tags": [
+      "Verdantia",
+      "Why Simran built it"
+    ],
+    "projectId": "verdantia"
+  },
+  {
+    "id": "verdantia:the-problem",
+    "title": "Verdantia — The problem",
+    "text": "Verdantia frames its course problem around the railway network of a planned city. The project site sets out a problem statement and the causes of the railway problems, then works through six business cases: an improved supply chain network, fare calculation for passengers, enhancement of security, route planning, scheduling of trains, and a lost and found department. The cases were chosen with the Analytic Hierarchy Process (AHP), scoring each idea on impact, feasibility, cost-effectiveness and innovation.",
+    "url": "https://github.com/simran-kalkeri/verdantia",
+    "tags": [
+      "Verdantia",
+      "The problem"
+    ],
+    "projectId": "verdantia"
+  },
+  {
+    "id": "verdantia:how-it-works-1",
+    "title": "Verdantia — How it works",
+    "text": "The Verdantia website has eight pages that share a navigation bar:\n1. Home: the course objectives and course details.\n2. Course Project: the problem statement, causes of the railway problems, the AHP evaluation method, the selected cases, brainstormed ideas and reference links.\n3. Business Case Studies: the six business cases and the algorithm planned for each.\n4. SDG: links to SDG 9 (Industry, Innovation and Infrastructure), SDG 11 (Sustainable Cities) and SDG 13 (Climate Action).\n5. Budget: a city overview, jobs, population, revenue model, sustainability measures and the sector budget.\n6. Technical Aspects: the time and space complexity of each algorithm, plus scalability and performance notes.\n7. Blueprint (linked from Home): the city plan and railway network maps, and a 27 × 27 station distance matrix in kilometres, taken from a hand-drawn railway network with numbered stations and the distances between them.\n8. Reflections: theory and course-project reflections and future improvements.\n\nVerdantia's Technical Aspects page gives the complexity of each algorithm used:\n- Dijkstra's: O(V²) time with an adjacency matrix, O((V+E) log V) with a min-heap; O(V+E) space.",
+    "url": "https://github.com/simran-kalkeri/verdantia",
+    "tags": [
+      "Verdantia",
+      "How it works"
+    ],
+    "projectId": "verdantia"
+  },
+  {
+    "id": "verdantia:how-it-works-2",
+    "title": "Verdantia — How it works",
+    "text": "- Hash tables: O(1) average and O(n) worst-case time; O(n) space.\n- Kruskal's: O(E log V) time; O(E+V) space.\n- Prim's: O((V+E) log V) time; O(V+E) space.\n- Sorting: O(n log n) time; O(n) space for merge sort and O(log n) for quick sort.\n- Brute-force string search: O(nm) time; O(1) space.\n\nVerdantia's Budget page proposes a city budget of ₹78,300 crore a year, rising 2% each year, for an initial population of about 20 lakh. The largest items are residential (₹25,000 crore), education, sports, arts and culture (₹21,000 crore), health (₹10,000 crore) and public transport (₹7,000 crore).",
+    "url": "https://github.com/simran-kalkeri/verdantia",
+    "tags": [
+      "Verdantia",
+      "How it works"
+    ],
+    "projectId": "verdantia"
+  },
+  {
+    "id": "verdantia:architecture",
+    "title": "Verdantia — Architecture",
+    "text": "Verdantia is a static site with no backend or database. Each page is one HTML file with its own CSS file (for example index.html with index.css, blueprint.html with blueprint.css). A small vanilla JavaScript snippet toggles the mobile navigation menu. A GitHub Actions workflow (.github/workflows/static.yml) uploads the repository as a GitHub Pages artifact and deploys it on every push to main, and it can also be run by hand.",
+    "url": "https://github.com/simran-kalkeri/verdantia",
+    "tags": [
+      "Verdantia",
+      "Architecture"
+    ],
+    "projectId": "verdantia"
+  },
+  {
+    "id": "verdantia:key-design-decisions",
+    "title": "Verdantia — Key design decisions",
+    "text": "- Verdantia matches each railway business case to an algorithm or data structure:\n  - Improved supply chain network: Dijkstra's algorithm.\n  - Fare calculation for passengers: Dijkstra's algorithm.\n  - Enhancement of security: hash tables.\n  - Route planning: Prim's algorithm, with Kruskal's also analysed.\n  - Scheduling of trains: sorting.\n  - Lost and found department: brute-force string search and a file management system.\n- The business cases were selected with the Analytic Hierarchy Process, scoring ideas on impact, feasibility, cost-effectiveness and innovation.\n- The site is plain HTML, CSS and JavaScript with no build step, deployed automatically to GitHub Pages.",
+    "url": "https://github.com/simran-kalkeri/verdantia",
+    "tags": [
+      "Verdantia",
+      "Key design decisions"
+    ],
+    "projectId": "verdantia"
+  },
+  {
+    "id": "verdantia:tech-stack",
+    "title": "Verdantia — Tech stack",
+    "text": "- HTML5 and CSS3: the Verdantia pages, with one stylesheet per page.\n- Vanilla JavaScript: the mobile navigation toggle.\n- Typed.js: typing animation.\n- Font Awesome, Feather Icons and Google Fonts (Poppins): icons and typography.\n- GitHub Actions and GitHub Pages: automatic deployment.",
+    "url": "https://github.com/simran-kalkeri/verdantia",
+    "tags": [
+      "Verdantia",
+      "Tech stack"
+    ],
+    "projectId": "verdantia"
+  },
+  {
+    "id": "verdantia:next-steps",
+    "title": "Verdantia — Next steps",
+    "text": "Verdantia's own future-work notes point to further algorithm optimisation, machine learning for predictive modelling, and advanced data structures for faster data processing.",
+    "url": "https://github.com/simran-kalkeri/verdantia",
+    "tags": [
+      "Verdantia",
+      "Next steps"
+    ],
+    "projectId": "verdantia"
+  },
+  {
+    "id": "verdantia:links",
+    "title": "Verdantia — Links",
+    "text": "- Repository: https://github.com/simran-kalkeri/verdantia",
+    "url": "https://github.com/simran-kalkeri/verdantia",
+    "tags": [
+      "Verdantia",
+      "Links"
+    ],
+    "projectId": "verdantia"
+  },
+  {
+    "id": "verdantia:frequently-asked-questions-1",
+    "title": "Verdantia — What is Verdantia?",
+    "text": "A static website for Simran's Design and Analysis of Algorithms course project at KLE Technological University, about planning the railway network of a fictional smart city near the Malaprabha river.",
+    "url": "https://github.com/simran-kalkeri/verdantia",
+    "tags": [
+      "Verdantia",
+      "faq"
+    ],
+    "projectId": "verdantia"
+  },
+  {
+    "id": "verdantia:frequently-asked-questions-2",
+    "title": "Verdantia — Which algorithms does Verdantia use?",
+    "text": "Dijkstra's for supply-chain routing and fare calculation, hash tables for security, Prim's (with Kruskal's also analysed) for route planning, sorting for train scheduling, and brute-force string search for lost and found.",
+    "url": "https://github.com/simran-kalkeri/verdantia",
+    "tags": [
+      "Verdantia",
+      "faq"
+    ],
+    "projectId": "verdantia"
+  },
+  {
+    "id": "verdantia:frequently-asked-questions-3",
+    "title": "Verdantia — How were Verdantia's business cases chosen?",
+    "text": "With the Analytic Hierarchy Process, scoring each idea on impact, feasibility, cost-effectiveness and innovation.",
+    "url": "https://github.com/simran-kalkeri/verdantia",
+    "tags": [
+      "Verdantia",
+      "faq"
+    ],
+    "projectId": "verdantia"
+  },
+  {
+    "id": "verdantia:frequently-asked-questions-4",
+    "title": "Verdantia — Which Sustainable Development Goals does Verdantia link to?",
+    "text": "SDG 9 (Industry, Innovation and Infrastructure), SDG 11 (Sustainable Cities) and SDG 13 (Climate Action).",
+    "url": "https://github.com/simran-kalkeri/verdantia",
+    "tags": [
+      "Verdantia",
+      "faq"
+    ],
+    "projectId": "verdantia"
+  },
+  {
+    "id": "verdantia:frequently-asked-questions-5",
+    "title": "Verdantia — How big is Verdantia's railway network?",
+    "text": "The blueprint has 27 stations, with a 27 × 27 distance matrix in kilometres.",
+    "url": "https://github.com/simran-kalkeri/verdantia",
+    "tags": [
+      "Verdantia",
+      "faq"
+    ],
+    "projectId": "verdantia"
+  },
+  {
+    "id": "verdantia:frequently-asked-questions-6",
+    "title": "Verdantia — How is Verdantia deployed?",
+    "text": "As a static site on GitHub Pages, deployed by a GitHub Actions workflow on every push to main.",
+    "url": "https://github.com/simran-kalkeri/verdantia",
+    "tags": [
+      "Verdantia",
+      "faq"
+    ],
+    "projectId": "verdantia"
   },
   {
     "id": "web-vla-agent:summary",
@@ -3405,17 +4352,6 @@ export const docChunks: KnowledgeChunk[] = [
   },
   {
     "id": "web-vla-agent:frequently-asked-questions-2",
-    "title": "Web VLA Agent — Was it a team project?",
-    "text": "No, Simran built it on her own.",
-    "url": "https://github.com/simran-kalkeri/web-vla-agent",
-    "tags": [
-      "Web VLA Agent",
-      "faq"
-    ],
-    "projectId": "web-vla-agent"
-  },
-  {
-    "id": "web-vla-agent:frequently-asked-questions-3",
     "title": "Web VLA Agent — What does the model see at each step?",
     "text": "A screenshot, plus the task, URL and title, up to 2,000 characters of page structure, the last 10 actions, and up to 64 shuffled candidates like [3] BUTTON \"Search\" @(0.48,0.12).",
     "url": "https://github.com/simran-kalkeri/web-vla-agent",
@@ -3426,7 +4362,7 @@ export const docChunks: KnowledgeChunk[] = [
     "projectId": "web-vla-agent"
   },
   {
-    "id": "web-vla-agent:frequently-asked-questions-4",
+    "id": "web-vla-agent:frequently-asked-questions-3",
     "title": "Web VLA Agent — What actions can it take?",
     "text": "CLICK, TYPE (with a value), SELECT (with a value), SCROLL and STOP/DONE.",
     "url": "https://github.com/simran-kalkeri/web-vla-agent",
@@ -3437,7 +4373,7 @@ export const docChunks: KnowledgeChunk[] = [
     "projectId": "web-vla-agent"
   },
   {
-    "id": "web-vla-agent:frequently-asked-questions-5",
+    "id": "web-vla-agent:frequently-asked-questions-4",
     "title": "Web VLA Agent — How is the target element chosen?",
     "text": "The model outputs a candidate index; the agent maps it to the real DOM node. In training, the correct element is shuffled among up to 63 wrong ones.",
     "url": "https://github.com/simran-kalkeri/web-vla-agent",
@@ -3448,7 +4384,7 @@ export const docChunks: KnowledgeChunk[] = [
     "projectId": "web-vla-agent"
   },
   {
-    "id": "web-vla-agent:frequently-asked-questions-6",
+    "id": "web-vla-agent:frequently-asked-questions-5",
     "title": "Web VLA Agent — Why shuffle the candidates?",
     "text": "So the model cannot learn that the answer is usually at the top, and so training and inference match.",
     "url": "https://github.com/simran-kalkeri/web-vla-agent",
@@ -3459,7 +4395,7 @@ export const docChunks: KnowledgeChunk[] = [
     "projectId": "web-vla-agent"
   },
   {
-    "id": "web-vla-agent:frequently-asked-questions-7",
+    "id": "web-vla-agent:frequently-asked-questions-6",
     "title": "Web VLA Agent — What are the QLoRA settings?",
     "text": "4-bit NF4 with double quantization, rank 16, alpha 32, dropout 0.05, on attention and MLP projections plus the vision merger. Learning rate 2e-4 with a cosine schedule, effective batch 8.",
     "url": "https://github.com/simran-kalkeri/web-vla-agent",
@@ -3470,7 +4406,7 @@ export const docChunks: KnowledgeChunk[] = [
     "projectId": "web-vla-agent"
   },
   {
-    "id": "web-vla-agent:frequently-asked-questions-8",
+    "id": "web-vla-agent:frequently-asked-questions-7",
     "title": "Web VLA Agent — How was it trained?",
     "text": "Stage 1 on single steps (3 epochs), then Stage 2 on full trajectories with the true history (5 epochs), with loss only on the JSON answer.",
     "url": "https://github.com/simran-kalkeri/web-vla-agent",
@@ -3481,7 +4417,7 @@ export const docChunks: KnowledgeChunk[] = [
     "projectId": "web-vla-agent"
   },
   {
-    "id": "web-vla-agent:frequently-asked-questions-9",
+    "id": "web-vla-agent:frequently-asked-questions-8",
     "title": "Web VLA Agent — What augmentations are there and why?",
     "text": "DOM perturbation, visual jitter/blur/crop, text masking and a consistency loss, to reduce dependence on site-specific markup and looks, plus synthetic SCROLL samples to teach scrolling.",
     "url": "https://github.com/simran-kalkeri/web-vla-agent",
@@ -3492,7 +4428,7 @@ export const docChunks: KnowledgeChunk[] = [
     "projectId": "web-vla-agent"
   },
   {
-    "id": "web-vla-agent:frequently-asked-questions-10",
+    "id": "web-vla-agent:frequently-asked-questions-9",
     "title": "Web VLA Agent — How does the uncertainty check work?",
     "text": "If the average token log-probability is below -2.0 and the output is invalid, the agent regenerates up to twice. The uncertainty module also has a beam-disagreement check, where under 50% agreement among beams marks a step as uncertain.",
     "url": "https://github.com/simran-kalkeri/web-vla-agent",
@@ -3503,7 +4439,7 @@ export const docChunks: KnowledgeChunk[] = [
     "projectId": "web-vla-agent"
   },
   {
-    "id": "web-vla-agent:frequently-asked-questions-11",
+    "id": "web-vla-agent:frequently-asked-questions-10",
     "title": "Web VLA Agent — How does it avoid getting stuck?",
     "text": "It stops on stale pages, error pages, repeated action patterns, repeating the same action three times, or 30 steps.",
     "url": "https://github.com/simran-kalkeri/web-vla-agent",
@@ -3514,7 +4450,7 @@ export const docChunks: KnowledgeChunk[] = [
     "projectId": "web-vla-agent"
   },
   {
-    "id": "web-vla-agent:frequently-asked-questions-12",
+    "id": "web-vla-agent:frequently-asked-questions-11",
     "title": "Web VLA Agent — Can it run without a GPU?",
     "text": "Yes, with the Groq backend, or in mock mode for tests.",
     "url": "https://github.com/simran-kalkeri/web-vla-agent",

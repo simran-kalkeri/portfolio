@@ -9,10 +9,10 @@ status: complete
 # DC-SAM (Domain-Consistent SAM)
 
 ## Summary
-DC-SAM (Domain-Consistent Sharpness-Aware Minimization) is a team project on domain generalisation: training an image classifier on several visual domains so that it still works on a domain it never saw. It is built on a fork of Facebook Research's DomainBed benchmark and adds a new algorithm, `DCSAM`, that combines Sharpness-Aware Minimization with a domain-balanced loss and CORAL feature alignment. The repository README reports DC-SAM above ERM and ERM++ on PACS and VLCS with a ResNet-18 backbone.
+DC-SAM (Domain-Consistent Sharpness-Aware Minimization) is a project on domain generalisation: training an image classifier on several visual domains so that it still works on a domain it never saw. It is built on a fork of Facebook Research's DomainBed benchmark and adds a new algorithm, `DCSAM`, that combines Sharpness-Aware Minimization with a domain-balanced loss and CORAL feature alignment. The repository README reports DC-SAM above ERM and ERM++ on PACS and VLCS with a ResNet-18 backbone.
 
 ## Why Simran built it
-DC-SAM was built by Simran's team as a project on domain generalisation, starting from the reasoning that vanilla Sharpness-Aware Minimization computes one perturbation from gradients pooled over all domains, so high-loss domains dominate it. The team wanted the project to show that a focused change to the training step, giving every domain equal weight and aligning features across domains, can improve accuracy on unseen domains in a same-backbone comparison on the DomainBed benchmark.
+Simran worked on DC-SAM as a project on domain generalisation, starting from the reasoning that vanilla Sharpness-Aware Minimization computes one perturbation from gradients pooled over all domains, so high-loss domains dominate it. The project set out to show that a focused change to the training step, giving every domain equal weight and aligning features across domains, can improve accuracy on unseen domains in a same-backbone comparison on the DomainBed benchmark.
 
 ## The problem
 DC-SAM targets domain shift. A model trained on photos, cartoons and paintings often fails on sketches, because it learns features tied to the training domains. Domain generalisation methods try to learn features that carry over. Sharpness-Aware Minimization (SAM) looks for flat minima, which tend to generalise better, but vanilla SAM computes one perturbation from gradients pooled over all domains. The project's reasoning is that high-loss domains then dominate the perturbation direction and easier domains get little flatness regularisation. DC-SAM tries to make every domain count equally and also align features across domains.
@@ -87,9 +87,6 @@ The README reports PACS average 85.59% vs ERM 83.23% and ERM++ 84.11%, and VLCS 
 
 **Was the comparison fair?**
 The scripts train ERM, ERM++ and DC-SAM with the same ResNet-18 backbone, no AugMix, the same step count, and every test domain held out in turn.
-
-**Was this a solo project?**
-No, it was a team project built on top of DomainBed.
 
 **What is DomainBed?**
 An open-source PyTorch suite from Facebook Research with benchmark datasets and many domain generalisation algorithms; DC-SAM was added as one more algorithm in it.

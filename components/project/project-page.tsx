@@ -13,6 +13,7 @@ import { flows, trackStyle } from "../shared";
 import { Flow } from "../landing/project-shelf";
 import { Sprite, BUG, CAT, SLIME, PLANT } from "../landing/sprites";
 import { PetReactions } from "../landing/pets";
+import { docChunks } from "../../lib/knowledge.generated";
 import { ProjectChat } from "./project-chat";
 import { backToProjects, openProjectPage } from "./nav";
 
@@ -96,7 +97,8 @@ export default function ProjectPage({ slug }: { slug: string }) {
   if (!e) return <main className="shell pp pp-missing"><p>That project isn&rsquo;t here.</p><button className="btn btn-ink" onClick={backToProjects}>Back to projects</button></main>;
 
   const p = e.project, m = e.minor, ts = trackStyle[e.track];
-  const overview = p?.overview ?? m?.overview ?? e.short;
+  // Projects listed from GitHub have no overview in the catalog; their note's summary fills "What it is".
+  const overview = p?.overview ?? m?.overview ?? (e.notes ? docChunks.find((c) => c.id === e.slug + ":summary")?.text : undefined) ?? e.short;
   const highlights = p?.highlights ?? [];
   const stack = p?.stack ?? m?.stack ?? e.tags;
   const siblings = byTrack(e.track);

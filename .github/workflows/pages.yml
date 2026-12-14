@@ -34,6 +34,9 @@ jobs:
         run: npm test
       - name: Build static site
         run: npm run build:pages
+        env:
+          # Optional repository variable: the deployed /api/chat address. Empty means notes-only answers.
+          VITE_GUIDE_API: ${{ vars.GUIDE_API_URL }}
       - uses: actions/upload-pages-artifact@v3
         with:
           path: dist/pages

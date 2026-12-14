@@ -55,7 +55,13 @@ const projectPatterns: [string, RegExp][] = [
   ["dc-sam", /\bdc[- ]?sam\b|\bdomain generali[sz]ation\b|\bdomainbed\b/i],
   ["email-summarizer", /\bemail summari[sz]er\b|\bgmail\b/i],
   ["kintsugi-search", /\bkintsugi\b|\bknit ?space\b|\bsearch engine\b|\bmini parser\b|\bquery parser\b/i],
-  ["tourist-guardian", /\btourist ?guardian\b|\btourist safety\b|\bsmart india hackathon\b|\bsih\b/i],
+  ["tourist-guardian", /\btourist ?guardian\b|\btourist safety\b(?! id)|\bsmart india hackathon\b|\bsih\b/i],
+  ["e-commerce-website", /\be-?commerce (store|website)\b|\bmern store\b/i],
+  ["inventory-management-system", /\binventory\b/i],
+  ["task-tracker", /\btask ?tracker\b/i],
+  ["tourist-safety", /\btourist safety id\b|\berc-?721\b/i],
+  ["verdantia", /\bverdantia\b|\brailway network\b/i],
+  ["portfolio", /\bthis portfolio\b|\bportfolio (site|website)\b|\bproject guide\b/i],
 ];
 
 export function projectHints(question: string): string[] {
