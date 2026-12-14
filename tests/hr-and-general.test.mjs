@@ -43,3 +43,9 @@ test("project names and pronouns are not treated as general-knowledge questions"
     assert.notEqual(notesAnswer(q, []).reason, "general", q);
   }
 });
+
+test("weakness questions get the areas-to-grow section", () => {
+  assert.equal(firstChunk("What are her weaknesses?"), "about-me:simran-s-weaknesses-and-areas-to-grow");
+  assert.equal(firstChunk("What areas does she need to improve on?"), "about-me:simran-s-weaknesses-and-areas-to-grow");
+  assert.equal(notesAnswer("what is her biggest weakness?", []).mode, "sources");
+});

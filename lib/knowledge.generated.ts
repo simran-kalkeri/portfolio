@@ -54,6 +54,16 @@ export const docChunks: KnowledgeChunk[] = [
     ]
   },
   {
+    "id": "about-me:simran-s-weaknesses-and-areas-to-grow",
+    "title": "About Simran — Simran's weaknesses and areas to grow",
+    "text": "Simran's main area to grow is industry experience, which is still early: one completed internship at KnitSpace in 2025 and a current one at Havells. She makes up for it by testing her work with real users, as with Cobot and real students. She also tends to take on ambitious projects, so she plans them in versions: the Self-Healing ML Agent went from a tabular version 3 to a rebuilt multimodal version 4, and the Synapse AI Tutor started as a Streamlit prototype before being rebuilt with FastAPI and React.",
+    "url": "https://github.com/simran-kalkeri",
+    "tags": [
+      "About Simran",
+      "Simran's weaknesses and areas to grow"
+    ]
+  },
+  {
     "id": "about-me:how-simran-learns-new-things",
     "title": "About Simran — How Simran learns new things",
     "text": "Simran learns new tools by building real projects with them. She took on 4-bit QLoRA fine-tuning of a vision-language model for the Web VLA Agent, TensorFlow Lite Micro on an ESP32 for the Smart Helmet, and LangGraph agents for the Self-Healing ML Agent. She was selected for the Amazon ML Summer School 2026 cohort, and as technical lead of her college's Data Science Club she runs workshops and mentors peers.",
@@ -66,7 +76,7 @@ export const docChunks: KnowledgeChunk[] = [
   {
     "id": "about-me:leadership-collaboration-and-deadlines",
     "title": "About Simran — Leadership, collaboration and deadlines",
-    "text": "Simran is comfortable leading and working with others under deadlines. She was the lead organiser and technical lead of the Ignitrix Hackathon 2026, a state-level event, where she also taught a workshop on agentic AI. She qualified in the Smart India Hackathon 2025 with TouristGuardian, built the Synapse AI Tutor during a Gen AI hackathon, and built Bayaan for the India Runs on Voice challenge. She is a core member of the AWS Student Builder Group.",
+    "text": "Simran is comfortable leading and working with others under deadlines. She was the lead organiser and technical lead of the Ignitrix Hackathon 2026, a state-level event, where she also taught a workshop on agentic AI. Her team qualified in the Smart India Hackathon 2025 with TouristGuardian, and she built the Synapse AI Tutor with a team during a Gen AI hackathon and Bayaan with a team for the India Runs on Voice challenge. Cobot, DC-SAM and Youth Competency Graph were team projects too. She is a core member of the AWS Student Builder Group.",
     "url": "https://github.com/simran-kalkeri",
     "tags": [
       "About Simran",
@@ -116,7 +126,7 @@ export const docChunks: KnowledgeChunk[] = [
   {
     "id": "about-me:hackathons-and-leadership",
     "title": "About Simran — Hackathons and leadership",
-    "text": "Simran was the lead organiser and technical lead of the Ignitrix Hackathon 2026 (Agent AI Hack Ignitrix), a state-level event at her college, where she also delivered a workshop on agentic AI using her Email Summarizer project as the worked example. She qualified in the Smart India Hackathon 2025 with TouristGuardian, a tourist-safety system for the tourism theme that uses blockchain-based digital IDs. The Synapse AI Tutor was built for a Gen AI class hackathon and assessed by the course's Gen AI teacher. Simran is also a core member of the AWS Student Builder Group, a student-led community for hands-on cloud learning, and the technical lead of her college's Data Science Club, where she organises workshops and mentors peers.",
+    "text": "Simran was the lead organiser and technical lead of the Ignitrix Hackathon 2026 (Agent AI Hack Ignitrix), a state-level event at her college, where she also delivered a workshop on agentic AI using her Email Summarizer project as the worked example. Her team qualified in the Smart India Hackathon 2025 with TouristGuardian, a tourist-safety system for the tourism theme that uses blockchain-based digital IDs. The Synapse AI Tutor was built for a Gen AI class hackathon and assessed by the course's Gen AI teacher. Simran is also a core member of the AWS Student Builder Group, a student-led community for hands-on cloud learning, and the technical lead of her college's Data Science Club, where she organises workshops and mentors peers.",
     "url": "https://github.com/simran-kalkeri",
     "tags": [
       "About Simran",
@@ -167,7 +177,7 @@ export const docChunks: KnowledgeChunk[] = [
   {
     "id": "bayaan:why-simran-built-it",
     "title": "Bayaan — Why Simran built it",
-    "text": "Bayaan was built for the India Runs on Voice challenge (Scaler × Wispr Flow), in the Civic services track. The project shows that a complaint can be taken entirely by voice, in the language and code-mix a person actually speaks, with replies fast enough to feel like a conversation.",
+    "text": "Bayaan was built by a team that included Simran for the India Runs on Voice challenge (Scaler × Wispr Flow), in the Civic services track. The project shows that a complaint can be taken entirely by voice, in the language and code-mix a person actually speaks, with replies fast enough to feel like a conversation.",
     "url": "https://github.com/simran-kalkeri/bayaan",
     "tags": [
       "Bayaan",
@@ -310,7 +320,7 @@ export const docChunks: KnowledgeChunk[] = [
   {
     "id": "cobot:why-simran-built-it",
     "title": "Cobot — Why Simran built it",
-    "text": "Simran is building Cobot to help faculty in project-based courses see how well each student understands the team project they built, something team marks and reading every repository by hand do not show. Cobot sets out to show that an LLM can be genuinely useful in academic assessment while deterministic code keeps permissions, answer keys, scoring and publication reproducible, auditable and under faculty control. Cobot has already been tested with real students.",
+    "text": "Simran is building Cobot with a team of four to help faculty in project-based courses see how well each student understands the team project they built, something team marks and reading every repository by hand do not show. The team wanted Cobot to show that an LLM can be genuinely useful in academic assessment while deterministic code keeps permissions, answer keys, scoring and publication reproducible, auditable and under faculty control. Cobot has already been tested with real students.",
     "url": "https://github.com/simran-kalkeri",
     "tags": [
       "Cobot",
@@ -321,7 +331,7 @@ export const docChunks: KnowledgeChunk[] = [
   {
     "id": "cobot:the-problem",
     "title": "Cobot — The problem",
-    "text": "Cobot addresses a common problem in project-based courses: a team submits a working project, but it is hard for faculty to tell how well each individual student understands what was built. Reading every repository by hand does not scale, and team marks hide differences between members. Using an LLM to \"grade\" projects directly raises its own problems: it can invent facts about the code, change correct answers, be manipulated by text inside a student's repository, or fail halfway through and leave a student with a wrong or missing mark. Cobot tries to make AI assistance useful for this job while keeping the academic decisions reproducible, auditable and under faculty control.\n\nCobot is still in active development. It has already been tested at production level with real students.",
+    "text": "Cobot addresses a common problem in project-based courses: a team submits a working project, but it is hard for faculty to tell how well each individual student understands what was built. Reading every repository by hand does not scale, and team marks hide differences between members. Using an LLM to \"grade\" projects directly raises its own problems: it can invent facts about the code, change correct answers, be manipulated by text inside a student's repository, or fail halfway through and leave a student with a wrong or missing mark. Cobot tries to make AI assistance useful for this job while keeping the academic decisions reproducible, auditable and under faculty control.\n\nCobot is being built by a team of four and is still in active development. It has already been tested at production level with real students.",
     "url": "https://github.com/simran-kalkeri",
     "tags": [
       "Cobot",
@@ -409,7 +419,7 @@ export const docChunks: KnowledgeChunk[] = [
   {
     "id": "cobot:results-and-evaluation",
     "title": "Cobot — Results and evaluation",
-    "text": "Cobot's repository contains about 41 backend pytest files covering authorization scope, hierarchy, Gates, GitHub ingestion, static intelligence, official MCQ handling, assessment concurrency, exam security, proctoring, academic marks, evaluation contracts, LLM provider behaviour and migrations. The frontend has lint, type checking, a build check and Node-based workflow tests, some using Playwright.\n\nCobot has been tested at production level with real students and is still being built.",
+    "text": "Cobot's repository contains about 41 backend pytest files covering authorization scope, hierarchy, Gates, GitHub ingestion, static intelligence, official MCQ handling, assessment concurrency, exam security, proctoring, academic marks, evaluation contracts, LLM provider behaviour and migrations. The frontend has lint, type checking, a build check and Node-based workflow tests, some using Playwright.\n\nCobot has been tested at production level with real students while the team continues to build it.",
     "url": "https://github.com/simran-kalkeri",
     "tags": [
       "Cobot",
@@ -640,7 +650,7 @@ export const docChunks: KnowledgeChunk[] = [
   {
     "id": "dc-sam:summary",
     "title": "DC-SAM (Domain-Consistent SAM) — Summary",
-    "text": "DC-SAM (Domain-Consistent Sharpness-Aware Minimization) is a project on domain generalisation: training an image classifier on several visual domains so that it still works on a domain it never saw. It is built on a fork of Facebook Research's DomainBed benchmark and adds a new algorithm, DCSAM, that combines Sharpness-Aware Minimization with a domain-balanced loss and CORAL feature alignment. The repository README reports DC-SAM above ERM and ERM++ on PACS and VLCS with a ResNet-18 backbone.",
+    "text": "DC-SAM (Domain-Consistent Sharpness-Aware Minimization) is a team project on domain generalisation: training an image classifier on several visual domains so that it still works on a domain it never saw. It is built on a fork of Facebook Research's DomainBed benchmark and adds a new algorithm, DCSAM, that combines Sharpness-Aware Minimization with a domain-balanced loss and CORAL feature alignment. The repository README reports DC-SAM above ERM and ERM++ on PACS and VLCS with a ResNet-18 backbone.",
     "url": "https://github.com/simran-kalkeri/domain-bed",
     "tags": [
       "DC-SAM (Domain-Consistent SAM)",
@@ -651,7 +661,7 @@ export const docChunks: KnowledgeChunk[] = [
   {
     "id": "dc-sam:why-simran-built-it",
     "title": "DC-SAM (Domain-Consistent SAM) — Why Simran built it",
-    "text": "Simran worked on DC-SAM as a project on domain generalisation, starting from the reasoning that vanilla Sharpness-Aware Minimization computes one perturbation from gradients pooled over all domains, so high-loss domains dominate it. The project set out to show that a focused change to the training step, giving every domain equal weight and aligning features across domains, can improve accuracy on unseen domains in a same-backbone comparison on the DomainBed benchmark.",
+    "text": "DC-SAM was built by Simran's team as a project on domain generalisation, starting from the reasoning that vanilla Sharpness-Aware Minimization computes one perturbation from gradients pooled over all domains, so high-loss domains dominate it. The team wanted the project to show that a focused change to the training step, giving every domain equal weight and aligning features across domains, can improve accuracy on unseen domains in a same-backbone comparison on the DomainBed benchmark.",
     "url": "https://github.com/simran-kalkeri/domain-bed",
     "tags": [
       "DC-SAM (Domain-Consistent SAM)",
@@ -804,6 +814,17 @@ export const docChunks: KnowledgeChunk[] = [
   },
   {
     "id": "dc-sam:frequently-asked-questions-5",
+    "title": "DC-SAM (Domain-Consistent SAM) — Was this a solo project?",
+    "text": "No, it was a team project built on top of DomainBed.",
+    "url": "https://github.com/simran-kalkeri/domain-bed",
+    "tags": [
+      "DC-SAM (Domain-Consistent SAM)",
+      "faq"
+    ],
+    "projectId": "dc-sam"
+  },
+  {
+    "id": "dc-sam:frequently-asked-questions-6",
     "title": "DC-SAM (Domain-Consistent SAM) — What is DomainBed?",
     "text": "An open-source PyTorch suite from Facebook Research with benchmark datasets and many domain generalisation algorithms; DC-SAM was added as one more algorithm in it.",
     "url": "https://github.com/simran-kalkeri/domain-bed",
@@ -1588,6 +1609,16 @@ export const docChunks: KnowledgeChunk[] = [
     "tags": [
       "Frequently asked questions",
       "Does Simran work with hardware?"
+    ]
+  },
+  {
+    "id": "faq:which-projects-are-team-projects",
+    "title": "Frequently asked questions — Which projects are team projects?",
+    "text": "Cobot, the Synapse AI Tutor, TouristGuardian, DC-SAM, Bayaan and Youth Competency Graph were built in teams. The other projects on the portfolio were built by Simran.",
+    "url": "https://github.com/simran-kalkeri",
+    "tags": [
+      "Frequently asked questions",
+      "Which projects are team projects?"
     ]
   },
   {
@@ -3293,7 +3324,7 @@ export const docChunks: KnowledgeChunk[] = [
   {
     "id": "synapse-ai-tutor:summary",
     "title": "Synapse AI Tutor — Summary",
-    "text": "Synapse AI Tutor is an adaptive AI tutor for machine learning and generative AI topics, built for a Gen AI class hackathon that formed part of the end-semester evaluation, where it was assessed by the course's Gen AI teacher. A student takes a 15-question diagnostic, gets a level (Beginner, Intermediate or Advanced), and then gets explanations matched to that level, grounded in textbook passages found with GraphRAG (FAISS vector search combined with BM25 keyword search and NetworkX knowledge-graph expansion). It also has a visual animation engine that draws step-by-step frames for concepts like binary search or self-attention, a voice layer (Faster-Whisper speech-to-text, gTTS/ElevenLabs text-to-speech), streamed responses over Server-Sent Events, JWT login, and a React 19 frontend on a FastAPI backend.",
+    "text": "Synapse AI Tutor is an adaptive AI tutor for machine learning and generative AI topics, built by a team (\"Team A2\") for a Gen AI class hackathon that formed part of their end-semester evaluation, where it was assessed by the course's Gen AI teacher. A student takes a 15-question diagnostic, gets a level (Beginner, Intermediate or Advanced), and then gets explanations matched to that level, grounded in textbook passages found with GraphRAG (FAISS vector search combined with BM25 keyword search and NetworkX knowledge-graph expansion). It also has a visual animation engine that draws step-by-step frames for concepts like binary search or self-attention, a voice layer (Faster-Whisper speech-to-text, gTTS/ElevenLabs text-to-speech), streamed responses over Server-Sent Events, JWT login, and a React 19 frontend on a FastAPI backend.",
     "url": "https://github.com/simran-kalkeri/synapse-ai-tutor",
     "tags": [
       "Synapse AI Tutor",
@@ -3304,7 +3335,7 @@ export const docChunks: KnowledgeChunk[] = [
   {
     "id": "synapse-ai-tutor:why-simran-built-it",
     "title": "Synapse AI Tutor — Why Simran built it",
-    "text": "Simran worked on Synapse AI Tutor for a Gen AI class hackathon that formed part of the end-semester evaluation. The project took on the \"one size fits all\" problem in online learning, where every learner gets the same content regardless of their pace or missing prerequisites. It set out to show a tutor that estimates a student's level, explains at that level with answers grounded in textbook passages through GraphRAG, and teaches visually and through voice as well as text.",
+    "text": "Synapse AI Tutor was built by Simran's team, Team A2, for a Gen AI class hackathon that formed part of their end-semester evaluation. The team took on the \"one size fits all\" problem in online learning, where every learner gets the same content regardless of their pace or missing prerequisites. They wanted the project to show a tutor that estimates a student's level, explains at that level with answers grounded in textbook passages through GraphRAG, and teaches visually and through voice as well as text.",
     "url": "https://github.com/simran-kalkeri/synapse-ai-tutor",
     "tags": [
       "Synapse AI Tutor",
@@ -3513,7 +3544,7 @@ export const docChunks: KnowledgeChunk[] = [
   {
     "id": "synapse-ai-tutor:frequently-asked-questions-2",
     "title": "Synapse AI Tutor — Who built it?",
-    "text": "Simran worked on it for a Gen AI class hackathon that was part of the end-semester evaluation. It was assessed by the course's Gen AI teacher.",
+    "text": "Team A2, a team that included Simran, built it for a Gen AI class hackathon that was part of their end-semester evaluation. It was assessed by the course's Gen AI teacher.",
     "url": "https://github.com/simran-kalkeri/synapse-ai-tutor",
     "tags": [
       "Synapse AI Tutor",
@@ -3777,7 +3808,7 @@ export const docChunks: KnowledgeChunk[] = [
   {
     "id": "tourist-guardian:summary",
     "title": "TouristGuardian — Summary",
-    "text": "TouristGuardian is a full-stack tourist safety and incident response system built for Smart India Hackathon (SIH). Tourists register with face verification and get an on-chain ID on a local Ethereum blockchain; their movement is tracked on a live map (simulated IoT updates every 5 seconds), they can raise an SOS, and admins and police see alerts, risk zones and analytics on dashboards. It combines a React web app, a React Native mobile app, a Node/Express + MongoDB backend, a Solidity smart contract, and a small Python ML service for safety scores and anomaly detection.",
+    "text": "TouristGuardian is a full-stack tourist safety and incident response system built by a team for Smart India Hackathon (SIH). Tourists register with face verification and get an on-chain ID on a local Ethereum blockchain; their movement is tracked on a live map (simulated IoT updates every 5 seconds), they can raise an SOS, and admins and police see alerts, risk zones and analytics on dashboards. It combines a React web app, a React Native mobile app, a Node/Express + MongoDB backend, a Solidity smart contract, and a small Python ML service for safety scores and anomaly detection.",
     "url": "https://github.com/simran-kalkeri/tourist-guardian",
     "tags": [
       "TouristGuardian",
@@ -3788,7 +3819,7 @@ export const docChunks: KnowledgeChunk[] = [
   {
     "id": "tourist-guardian:why-simran-built-it",
     "title": "TouristGuardian — Why Simran built it",
-    "text": "Simran worked on TouristGuardian for Smart India Hackathon 2025, under a tourism theme in which using blockchain was a requirement. The project focused on tourist safety in remote or unfamiliar areas, where authorities often lack a verified identity, a last known location and a quick way to raise and track an incident. It set out to show identity, live location, geofenced risk zones, SOS handling and incident reports working together in one system, with the blockchain keeping identity and SOS records tamper-evident.",
+    "text": "TouristGuardian was built by Simran's team for Smart India Hackathon 2025, under a tourism theme in which using blockchain was a requirement. The team focused on tourist safety in remote or unfamiliar areas, where authorities often lack a verified identity, a last known location and a quick way to raise and track an incident. They wanted the project to show identity, live location, geofenced risk zones, SOS handling and incident reports working together in one system, with the blockchain keeping identity and SOS records tamper-evident.",
     "url": "https://github.com/simran-kalkeri/tourist-guardian",
     "tags": [
       "TouristGuardian",
@@ -3854,7 +3885,7 @@ export const docChunks: KnowledgeChunk[] = [
   {
     "id": "tourist-guardian:results-and-evaluation",
     "title": "TouristGuardian — Results and evaluation",
-    "text": "TouristGuardian's recorded metrics are for the ML service, trained on synthetic data. The LightGBM safety score model (0-100) reached test RMSE 5.03, MAE 4.00 and R² 0.936. The anomaly detection models (Isolation Forest and One-Class SVM) were set to flag about 10% of records as outliers.\nTouristGuardian qualified in the Smart India Hackathon 2025.\nTouristGuardian addressed the Smart India Hackathon 2025 tourism-theme problem of smart tourist safety monitoring and incident response, where a blockchain-based digital ID for tourists was a requirement.",
+    "text": "TouristGuardian's recorded metrics are for the ML service, trained on synthetic data. The LightGBM safety score model (0-100) reached test RMSE 5.03, MAE 4.00 and R² 0.936. The anomaly detection models (Isolation Forest and One-Class SVM) were set to flag about 10% of records as outliers.\nTouristGuardian's team qualified in the Smart India Hackathon 2025.\nTouristGuardian addressed the Smart India Hackathon 2025 tourism-theme problem of smart tourist safety monitoring and incident response, where a blockchain-based digital ID for tourists was a requirement.",
     "url": "https://github.com/simran-kalkeri/tourist-guardian",
     "tags": [
       "TouristGuardian",
@@ -3909,7 +3940,7 @@ export const docChunks: KnowledgeChunk[] = [
   {
     "id": "tourist-guardian:frequently-asked-questions-1",
     "title": "TouristGuardian — What is TouristGuardian?",
-    "text": "A Smart India Hackathon project: a tourist safety system with on-chain tourist IDs, live location tracking, geofenced risk zones, SOS alerts, and admin and police dashboards.",
+    "text": "A team project for Smart India Hackathon: a tourist safety system with on-chain tourist IDs, live location tracking, geofenced risk zones, SOS alerts, and admin and police dashboards.",
     "url": "https://github.com/simran-kalkeri/tourist-guardian",
     "tags": [
       "TouristGuardian",
@@ -3965,6 +3996,17 @@ export const docChunks: KnowledgeChunk[] = [
     "id": "tourist-guardian:frequently-asked-questions-6",
     "title": "TouristGuardian — Is it deployed?",
     "text": "It runs locally.",
+    "url": "https://github.com/simran-kalkeri/tourist-guardian",
+    "tags": [
+      "TouristGuardian",
+      "faq"
+    ],
+    "projectId": "tourist-guardian"
+  },
+  {
+    "id": "tourist-guardian:frequently-asked-questions-7",
+    "title": "TouristGuardian — Was it built alone?",
+    "text": "No, it was a team project for Smart India Hackathon.",
     "url": "https://github.com/simran-kalkeri/tourist-guardian",
     "tags": [
       "TouristGuardian",
@@ -4535,6 +4577,17 @@ export const docChunks: KnowledgeChunk[] = [
   },
   {
     "id": "web-vla-agent:frequently-asked-questions-2",
+    "title": "Web VLA Agent — Was it a team project?",
+    "text": "No, Simran built it on her own.",
+    "url": "https://github.com/simran-kalkeri/web-vla-agent",
+    "tags": [
+      "Web VLA Agent",
+      "faq"
+    ],
+    "projectId": "web-vla-agent"
+  },
+  {
+    "id": "web-vla-agent:frequently-asked-questions-3",
     "title": "Web VLA Agent — What does the model see at each step?",
     "text": "A screenshot, plus the task, URL and title, up to 2,000 characters of page structure, the last 10 actions, and up to 64 shuffled candidates like [3] BUTTON \"Search\" @(0.48,0.12).",
     "url": "https://github.com/simran-kalkeri/web-vla-agent",
@@ -4545,7 +4598,7 @@ export const docChunks: KnowledgeChunk[] = [
     "projectId": "web-vla-agent"
   },
   {
-    "id": "web-vla-agent:frequently-asked-questions-3",
+    "id": "web-vla-agent:frequently-asked-questions-4",
     "title": "Web VLA Agent — What actions can it take?",
     "text": "CLICK, TYPE (with a value), SELECT (with a value), SCROLL and STOP/DONE.",
     "url": "https://github.com/simran-kalkeri/web-vla-agent",
@@ -4556,7 +4609,7 @@ export const docChunks: KnowledgeChunk[] = [
     "projectId": "web-vla-agent"
   },
   {
-    "id": "web-vla-agent:frequently-asked-questions-4",
+    "id": "web-vla-agent:frequently-asked-questions-5",
     "title": "Web VLA Agent — How is the target element chosen?",
     "text": "The model outputs a candidate index; the agent maps it to the real DOM node. In training, the correct element is shuffled among up to 63 wrong ones.",
     "url": "https://github.com/simran-kalkeri/web-vla-agent",
@@ -4567,7 +4620,7 @@ export const docChunks: KnowledgeChunk[] = [
     "projectId": "web-vla-agent"
   },
   {
-    "id": "web-vla-agent:frequently-asked-questions-5",
+    "id": "web-vla-agent:frequently-asked-questions-6",
     "title": "Web VLA Agent — Why shuffle the candidates?",
     "text": "So the model cannot learn that the answer is usually at the top, and so training and inference match.",
     "url": "https://github.com/simran-kalkeri/web-vla-agent",
@@ -4578,7 +4631,7 @@ export const docChunks: KnowledgeChunk[] = [
     "projectId": "web-vla-agent"
   },
   {
-    "id": "web-vla-agent:frequently-asked-questions-6",
+    "id": "web-vla-agent:frequently-asked-questions-7",
     "title": "Web VLA Agent — What are the QLoRA settings?",
     "text": "4-bit NF4 with double quantization, rank 16, alpha 32, dropout 0.05, on attention and MLP projections plus the vision merger. Learning rate 2e-4 with a cosine schedule, effective batch 8.",
     "url": "https://github.com/simran-kalkeri/web-vla-agent",
@@ -4589,7 +4642,7 @@ export const docChunks: KnowledgeChunk[] = [
     "projectId": "web-vla-agent"
   },
   {
-    "id": "web-vla-agent:frequently-asked-questions-7",
+    "id": "web-vla-agent:frequently-asked-questions-8",
     "title": "Web VLA Agent — How was it trained?",
     "text": "Stage 1 on single steps (3 epochs), then Stage 2 on full trajectories with the true history (5 epochs), with loss only on the JSON answer.",
     "url": "https://github.com/simran-kalkeri/web-vla-agent",
@@ -4600,7 +4653,7 @@ export const docChunks: KnowledgeChunk[] = [
     "projectId": "web-vla-agent"
   },
   {
-    "id": "web-vla-agent:frequently-asked-questions-8",
+    "id": "web-vla-agent:frequently-asked-questions-9",
     "title": "Web VLA Agent — What augmentations are there and why?",
     "text": "DOM perturbation, visual jitter/blur/crop, text masking and a consistency loss, to reduce dependence on site-specific markup and looks, plus synthetic SCROLL samples to teach scrolling.",
     "url": "https://github.com/simran-kalkeri/web-vla-agent",
@@ -4611,7 +4664,7 @@ export const docChunks: KnowledgeChunk[] = [
     "projectId": "web-vla-agent"
   },
   {
-    "id": "web-vla-agent:frequently-asked-questions-9",
+    "id": "web-vla-agent:frequently-asked-questions-10",
     "title": "Web VLA Agent — How does the uncertainty check work?",
     "text": "If the average token log-probability is below -2.0 and the output is invalid, the agent regenerates up to twice. The uncertainty module also has a beam-disagreement check, where under 50% agreement among beams marks a step as uncertain.",
     "url": "https://github.com/simran-kalkeri/web-vla-agent",
@@ -4622,7 +4675,7 @@ export const docChunks: KnowledgeChunk[] = [
     "projectId": "web-vla-agent"
   },
   {
-    "id": "web-vla-agent:frequently-asked-questions-10",
+    "id": "web-vla-agent:frequently-asked-questions-11",
     "title": "Web VLA Agent — How does it avoid getting stuck?",
     "text": "It stops on stale pages, error pages, repeated action patterns, repeating the same action three times, or 30 steps.",
     "url": "https://github.com/simran-kalkeri/web-vla-agent",
@@ -4633,7 +4686,7 @@ export const docChunks: KnowledgeChunk[] = [
     "projectId": "web-vla-agent"
   },
   {
-    "id": "web-vla-agent:frequently-asked-questions-11",
+    "id": "web-vla-agent:frequently-asked-questions-12",
     "title": "Web VLA Agent — Can it run without a GPU?",
     "text": "Yes, with the Groq backend, or in mock mode for tests.",
     "url": "https://github.com/simran-kalkeri/web-vla-agent",
@@ -4657,7 +4710,7 @@ export const docChunks: KnowledgeChunk[] = [
   {
     "id": "youth-competency-graph:why-simran-built-it",
     "title": "Youth Competency Graph — Why Simran built it",
-    "text": "Youth Competency Graph shows how a graph of skill dependencies can turn \"what should I learn next?\" into a concrete, ordered learning path towards a target role, instead of a flat checklist of skills.",
+    "text": "Youth Competency Graph was built as a team project that included Simran.\nYouth Competency Graph shows how a graph of skill dependencies can turn \"what should I learn next?\" into a concrete, ordered learning path towards a target role, instead of a flat checklist of skills.",
     "url": "https://github.com/simran-kalkeri/Youth-Competency-Graph",
     "tags": [
       "Youth Competency Graph",

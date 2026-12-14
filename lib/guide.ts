@@ -29,6 +29,7 @@ export type Preflight = { reply: GuideReply } | { chunks: KnowledgeChunk[]; fall
 /** Interview-style questions about how Simran works, and the About section that answers each. */
 const HR_QUESTIONS: [RegExp, string][] = [
   [/\b(stuck|blocked|hard problems?|difficult problems?|challenges?|obstacles?|problem[- ]solving|solves? problems|handles? (problems|failure|setbacks)|when (things|something) (go|goes) wrong|debug)\b/i, "about-me:how-simran-handles-problems-and-getting-stuck"],
+  [/\b(weakness(es)?|weak (points?|spots?|areas?)|areas? (to|of|for) (grow|growth|improve|improvement)|improve on|needs? to improve|shortcomings?|flaws?)\b/i, "about-me:simran-s-weaknesses-and-areas-to-grow"],
   [/\b(strengths?|strong points?|good at|best at|stand out|why (should|would) (we|i|you|someone) hire|why hire|what makes (her|simran)|what (does she|would she|can she) bring|unique)\b/i, "about-me:simran-s-strengths"],
   [/\b(how (does|do|did) (she|simran|you) learn|learns? (new|quickly|fast|things)|learning (new|style|process|curve)|keep(s)? learning|(fast|quick) learner|picks? up|new (tools?|technolog(y|ies)|skills?)|upskill\w*|self[- ]taught|curious|curiosity|growth)\b/i, "about-me:how-simran-learns-new-things"],
   [/\b(lead|leads|leader|leadership|collaborat\w*|work(s|ing)? with (others|people)|teamwork|team player|deadlines?|pressure|time management|organi[sz](e|es|ed|ing|er|ers)|mentor\w*)\b/i, "about-me:leadership-collaboration-and-deadlines"],
@@ -183,8 +184,6 @@ export async function generate(
     const cited = new Set(parsed.citations.filter((id): id is string => typeof id === "string"));
     const verified = chunks.filter((chunk) => cited.has(chunk.id));
     if (!verified.length || !checkAnswer(parsed.answer).ok) return notCoveredFor(message);
-    // The site never talks about teams; such an answer is replaced by the notes-only fallback.
-    if (/\bteam(s|mates?|work)?\b/i.test(parsed.answer.replace(/international teams/gi, ""))) return null;
     return { answer: trimAnswer(parsed.answer), sources: publicSources(verified), mode: "ai" };
   } catch {
     return null;

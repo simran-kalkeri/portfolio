@@ -152,6 +152,9 @@ These are common questions about the Web VLA Agent, answered from the facts abov
 **Q: What is the Web VLA Agent?**
 A: A Qwen2-VL-2B model fine-tuned with 4-bit QLoRA on Multimodal-Mind2Web that reads a page's screenshot and a numbered element list and outputs one JSON action at a time, run in a real browser by Playwright.
 
+**Q: Was it a team project?**
+A: No, Simran built it on her own.
+
 **Q: What does the model see at each step?**
 A: A screenshot, plus the task, URL and title, up to 2,000 characters of page structure, the last 10 actions, and up to 64 shuffled candidates like `[3] BUTTON "Search" @(0.48,0.12)`.
 

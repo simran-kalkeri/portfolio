@@ -12,6 +12,7 @@ status: complete
 Youth Competency Graph (Youth Competency Intelligence Graph) is a MERN career development platform that aims to bridge the gap between education and employability. It models skill dependencies as a directed acyclic graph (DAG) and uses it to give each user a personalised learning path, a readiness percentage for their target role and resource recommendations based on their skill gaps. It also includes a psychometric test suite for cognitive aptitude.
 
 ## Why Simran built it
+Youth Competency Graph was built as a team project that included Simran.
 Youth Competency Graph shows how a graph of skill dependencies can turn "what should I learn next?" into a concrete, ordered learning path towards a target role, instead of a flat checklist of skills.
 
 ## The problem

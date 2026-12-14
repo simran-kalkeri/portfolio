@@ -13,7 +13,7 @@ status: complete
 Bayaan is a voice-first assistant that helps people in India file a police complaint by speaking. A person talks in Kannada, Hindi or English, or a mix of them, without choosing a language: Bayaan detects the language from their voice and replies the same way they talk. It asks a few short spoken questions, writes a formal complaint with suggested BNS sections from a verified list, reads it back for spoken corrections, tells the person what to say at the station under BNSS Section 173, files it on a simulated e-FIR portal and sends status updates on Telegram. Its tagline is "Aap boliye. Bayaan hum likhenge." ("You speak. We write the statement.")
 
 ## Why Simran built it
-Bayaan was built for the India Runs on Voice challenge (Scaler × Wispr Flow), in the Civic services track. The project shows that a complaint can be taken entirely by voice, in the language and code-mix a person actually speaks, with replies fast enough to feel like a conversation.
+Bayaan was built by a team that included Simran for the India Runs on Voice challenge (Scaler × Wispr Flow), in the Civic services track. The project shows that a complaint can be taken entirely by voice, in the language and code-mix a person actually speaks, with replies fast enough to feel like a conversation.
 
 ## The problem
 Bayaan addresses how hard it can be to write a formal police complaint: the person has to know what details to include, which legal sections apply and how to phrase it, often in a language they do not write comfortably. Bayaan lets them simply speak, in Kannada, Hindi, English or a mix, and turns the conversation into a formal complaint in English and in their own language.

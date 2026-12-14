@@ -11,12 +11,12 @@ status: in-progress
 Cobot (Collaborative Project Assessment Bot) is a platform that lets faculty assess student team projects and check each student's own understanding of the project they built. It reviews the team's documentation and GitHub repository as evidence, prepares a fixed mixed paper of multiple-choice and descriptive questions grounded in that project, scores the multiple-choice part with fixed rules, uses a local LLM to help mark descriptive answers, and sends everything to faculty for review and publication. The interesting part is the strict split of responsibility: deterministic code owns permissions, workflow state, answer keys, scoring and publication, while the LLM only helps inside tightly validated limits.
 
 ## Why Simran built it
-Simran is building Cobot to help faculty in project-based courses see how well each student understands the team project they built, something team marks and reading every repository by hand do not show. Cobot sets out to show that an LLM can be genuinely useful in academic assessment while deterministic code keeps permissions, answer keys, scoring and publication reproducible, auditable and under faculty control. Cobot has already been tested with real students.
+Simran is building Cobot with a team of four to help faculty in project-based courses see how well each student understands the team project they built, something team marks and reading every repository by hand do not show. The team wanted Cobot to show that an LLM can be genuinely useful in academic assessment while deterministic code keeps permissions, answer keys, scoring and publication reproducible, auditable and under faculty control. Cobot has already been tested with real students.
 
 ## The problem
 Cobot addresses a common problem in project-based courses: a team submits a working project, but it is hard for faculty to tell how well each individual student understands what was built. Reading every repository by hand does not scale, and team marks hide differences between members. Using an LLM to "grade" projects directly raises its own problems: it can invent facts about the code, change correct answers, be manipulated by text inside a student's repository, or fail halfway through and leave a student with a wrong or missing mark. Cobot tries to make AI assistance useful for this job while keeping the academic decisions reproducible, auditable and under faculty control.
 
-Cobot is still in active development. It has already been tested at production level with real students.
+Cobot is being built by a team of four and is still in active development. It has already been tested at production level with real students.
 
 ## How it works
 Cobot follows a staged flow from institutional setup to a published result:
@@ -57,7 +57,7 @@ Cobot's design is built around keeping the LLM away from anything that must be c
 ## Results and evaluation
 Cobot's repository contains about 41 backend pytest files covering authorization scope, hierarchy, Gates, GitHub ingestion, static intelligence, official MCQ handling, assessment concurrency, exam security, proctoring, academic marks, evaluation contracts, LLM provider behaviour and migrations. The frontend has lint, type checking, a build check and Node-based workflow tests, some using Playwright.
 
-Cobot has been tested at production level with real students and is still being built.
+Cobot has been tested at production level with real students while the team continues to build it.
 
 ## Tech stack
 Cobot uses the following technologies:
