@@ -11,7 +11,8 @@ import { initPixelTheme, setThemeMode, currentMode } from "../../lib/pixel-theme
 import { ALL, bySlug, byTrack, hasNotes, type Entry } from "../../lib/project-catalog";
 import { flows, trackStyle } from "../shared";
 import { Flow } from "../landing/project-shelf";
-import { Sprite, BUG } from "../landing/sprites";
+import { Sprite, BUG, CAT, SLIME, PLANT } from "../landing/sprites";
+import { PetReactions } from "../landing/pets";
 import { ProjectChat } from "./project-chat";
 import { backToProjects, openProjectPage } from "./nav";
 
@@ -66,10 +67,20 @@ function ProjectFile({ e, stack, wide }: { e: Entry; stack: string[]; wide?: boo
         <div><dt>Demo</dt><dd>{e.live ? <a className="text-link" href={e.live} target="_blank" rel="noreferrer">Live ↗</a> : "Video coming soon"}</dd></div>
         <div><dt>Code</dt><dd>{e.repo ? <a className="text-link" href={e.repo} target="_blank" rel="noreferrer">GitHub ↗</a> : "Private"}</dd></div>
       </dl>
-      {stack.length > 0 && <div className="pp-file-stack">
-        <h2 className="pp-file-h">Built with</h2>
-        <div className="card-stack pp-stack">{stack.map((s) => <span key={s}>{s}</span>)}</div>
-      </div>}
+      <div className="pp-file-stack">
+        {stack.length > 0 && <>
+          <h2 className="pp-file-h">Built with</h2>
+          <div className="card-stack pp-stack">{stack.map((s) => <span key={s}>{s}</span>)}</div>
+        </>}
+        {/* A small pet corner, like the landing page. Decorative; the pets react when clicked. */}
+        <div className="pp-pets" aria-hidden="true">
+          <span className="pp-pets-dots" />
+          <Sprite frames={BUG} className="pp-bug" scale={3} />
+          <Sprite frames={PLANT} className="pp-plant" scale={3} />
+          <Sprite frames={SLIME} className="pp-slime" scale={3} />
+          <Sprite frames={CAT} className="pp-cat" scale={4} />
+        </div>
+      </div>
     </div>
   </aside>;
 }
@@ -170,6 +181,7 @@ export default function ProjectPage({ slug }: { slug: string }) {
         </nav>}
       </div>
     </main>
+    <PetReactions />
     <footer className="shell footer"><span>Simran Kalkeri, {new Date().getFullYear()}</span></footer>
   </>;
 }
