@@ -1,0 +1,20 @@
+# Render Blueprint: Render dashboard -> New -> Blueprint -> pick this repository.
+# One free web service serves the site and the project guide's /api/chat.
+# After the first deploy, add GROQ_API_KEY under the service's Environment for AI-written answers;
+# without it the guide answers from the notes.
+services:
+  - type: web
+    name: simran-kalkeri-portfolio
+    runtime: node
+    plan: free
+    buildCommand: npm ci --no-audit --no-fund && npm test && npm run build:render
+    startCommand: npm run start:render
+    healthCheckPath: /healthz
+    autoDeploy: true
+    envVars:
+      - key: NODE_VERSION
+        value: "24"
+      - key: GROQ_API_KEY
+        sync: false
+      - key: GROQ_MODEL
+        sync: false
