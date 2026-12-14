@@ -143,6 +143,7 @@ export const projects: Project[] = [
     repository: "synapse-ai-tutor",
     stat: { value: "15", label: "question adaptive diagnostic per learner" },
     visual: "synapse",
+    video: "videos/synapse-ai-tutor.mp4",
     context: "Gen AI class hackathon",
   },
 ];
