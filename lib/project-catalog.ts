@@ -11,6 +11,8 @@ export type Entry = {
   project?: Project; minor?: MinorProject;
   /** Has its own note in knowledge/, so the project page shows the guide. */
   notes?: boolean;
+  /** Demo video for projects listed here rather than in portfolio-data.ts (relative path, like videos/x.mp4). */
+  video?: string;
 };
 const GH = "https://github.com/simran-kalkeri/";
 
@@ -24,7 +26,7 @@ const fromGitHub: Draft[] = [
   { key: "inventory-management-system", notes: true, title: "Inventory Management", track: "Software", short: "MERN inventory app with admin and user roles, JWT cookie auth, stock-status badges, purchases and invoices.", tags: ["MERN", "Express", "JWT", "MongoDB"], repo: GH + "inventory-management-system" },
   { key: "task-tracker", notes: true, title: "Task Tracker", track: "Software", short: "MERN task tracker with an Express REST API, a Docker Compose setup and GitHub Actions CI.", tags: ["MERN", "Express", "Docker", "GitHub Actions"], repo: GH + "task-tracker" },
   { key: "tourist-safety", notes: true, title: "Tourist Safety ID", track: "Software", short: "Prototype blockchain tourist ID: an ERC-721 with expiry, an Express and ethers backend, and MetaMask registration.", tags: ["Solidity", "ERC-721", "Hardhat", "Express"], repo: GH + "tourist-safety" },
-  { key: "bayaan", notes: true, title: "Bayaan", track: "AI / ML", short: "Voice-first police complaints for India: speak in Kannada, Hindi or English and get a formal complaint drafted.", tags: ["Speech AI", "Groq", "Sarvam", "Next.js"], repo: GH + "bayaan", live: "https://bayaan-v46e.onrender.com" },
+  { key: "bayaan", notes: true, title: "Bayaan", track: "AI / ML", short: "Voice-first police complaints for India: speak in Kannada, Hindi or English and get a formal complaint drafted.", tags: ["Speech AI", "Groq", "Sarvam", "Next.js"], repo: GH + "bayaan", live: "https://bayaan-v46e.onrender.com", video: "videos/bayaan.mp4" },
   { key: "youth-competency-graph", notes: true, title: "Youth Competency Graph", track: "Software", short: "MERN career platform that maps skill dependencies as a graph for learning paths, role readiness and aptitude tests.", tags: ["MERN", "React Flow", "Redux", "Graphs"], repo: GH + "Youth-Competency-Graph" },
   { key: "verdantia", notes: true, title: "Verdantia", track: "Software", short: "Course project site: railway network optimisation for a planned city using Dijkstra, Prim, hashing and sorting.", tags: ["Graph algorithms", "DAA", "HTML/CSS"], repo: GH + "verdantia", live: "https://simran-kalkeri.github.io/verdantia/" },
   { key: "portfolio", notes: true, title: "This portfolio", track: "Software", short: "This site: a pixel-art portfolio with a project explorer and a chatbot that answers from my project notes.", tags: ["React", "RAG", "Guardrails", "Cloudflare Workers"], repo: GH + "portfolio", live: "https://simran-kalkeri.github.io/portfolio/" },

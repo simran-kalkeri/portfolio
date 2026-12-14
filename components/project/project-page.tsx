@@ -19,14 +19,15 @@ import { backToProjects, openProjectPage } from "./nav";
 
 function VideoSlot({ e }: { e: Entry }) {
   const p = e.project;
+  const video = p?.video ?? e.video;
   const chapters = p ? flows[p.visual] : [];
   const [reduce] = useState(() => matchMedia("(prefers-reduced-motion: reduce)").matches);
   return <section className="pp-video" aria-labelledby="pp-video-title">
     <h2 id="pp-video-title" className="pp-video-label">▶ Demo video</h2>
     <div className={"pp-tv tone-" + trackStyle[e.track].tone}>
       <div className="pp-tv-screen">
-        {p?.video
-          ? <video src={p.video} controls playsInline muted autoPlay={!reduce} loop aria-label={"Demo of " + e.title} />
+        {video
+          ? <video src={video} controls playsInline muted autoPlay={!reduce} loop aria-label={"Demo of " + e.title} />
           : <div className="pp-tv-empty">
             <span className="pp-play" aria-hidden="true"><Play size={34} /></span>
             <p><strong>Demo video coming soon</strong></p>
@@ -34,7 +35,7 @@ function VideoSlot({ e }: { e: Entry }) {
             <Sprite frames={BUG} className="pp-tv-bug" scale={3} />
           </div>}
       </div>
-      <div className="pp-tv-bar" aria-hidden="true"><span className="wk-led" /> {p?.video ? "PLAYING" : "NO SIGNAL"} · {e.title.toUpperCase()}</div>
+      <div className="pp-tv-bar" aria-hidden="true"><span className="wk-led" /> {video ? "PLAYING" : "NO SIGNAL"} · {e.title.toUpperCase()}</div>
     </div>
     {chapters.length > 0 && <ol className="pp-chapters" aria-label="What the video walks through">
       {chapters.map((c, i) => <li key={c}><b>{String(i + 1).padStart(2, "0")}</b>{c}</li>)}
