@@ -12,7 +12,7 @@ export type Project = {
   live?: string;
   stat?: { value: string; label: string };
   visual: "cobot" | "echolens" | "webvla" | "reconciliation" | "helmet" | "synapse";
-  /** Path to a short workflow demo video under /public. Empty until recorded. */
+  /** Short demo video under /public, as a relative path (videos/x.mp4) so it works under any base path. Empty until recorded. */
   video?: string;
   context?: string;
 };
@@ -74,6 +74,7 @@ export const projects: Project[] = [
     live: "https://simran-kalkeri.github.io/echolens/",
     stat: { value: "207,552", label: "feedback items processed in the live dataset" },
     visual: "echolens",
+    video: "videos/echolens.mp4",
   },
   {
     id: "web-vla-agent",
