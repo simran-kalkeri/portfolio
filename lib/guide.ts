@@ -26,6 +26,58 @@ const notCoveredFor = (message: string): GuideReply => guard(CONFIDENTIAL.test(m
 
 export type Preflight = { reply: GuideReply } | { chunks: KnowledgeChunk[]; fallback: GuideReply };
 
+/** Interview-style questions about how Simran works, and the About section that answers each. */
+const HR_QUESTIONS: [RegExp, string][] = [
+  [/\b(stuck|blocked|hard problems?|difficult problems?|challenges?|obstacles?|problem[- ]solving|solves? problems|handles? (problems|failure|setbacks)|when (things|something) (go|goes) wrong|debug)\b/i, "about-me:how-simran-handles-problems-and-getting-stuck"],
+  [/\b(strengths?|strong points?|good at|best at|stand out|why (should|would) (we|i|you|someone) hire|why hire|what makes (her|simran)|what (does she|would she|can she) bring|unique)\b/i, "about-me:simran-s-strengths"],
+  [/\b(how (does|do|did) (she|simran|you) learn|learns? (new|quickly|fast|things)|learning (new|style|process|curve)|keep(s)? learning|(fast|quick) learner|picks? up|new (tools?|technolog(y|ies)|skills?)|upskill\w*|self[- ]taught|curious|curiosity|growth)\b/i, "about-me:how-simran-learns-new-things"],
+  [/\b(lead|leads|leader|leadership|collaborat\w*|work(s|ing)? with (others|people)|teamwork|team player|deadlines?|pressure|time management|organi[sz](e|es|ed|ing|er|ers)|mentor\w*)\b/i, "about-me:leadership-collaboration-and-deadlines"],
+  [/\b(how does she work|how (do|does) (you|she|simran) work|work(ing)? style|approach to (work|projects)|how (she|simran) (works|approaches))\b/i, "about-me:how-simran-likes-to-work"],
+];
+
+/** The About section an interview-style question is asking for, when it is about Simran rather than one project. */
+function hrChunk(message: string): KnowledgeChunk | undefined {
+  if (projectHints(message).length) return undefined;
+  const hit = HR_QUESTIONS.find(([pattern]) => pattern.test(message));
+  return hit ? docChunks.find((c) => c.id === hit[1]) : undefined;
+}
+
+// General-knowledge questions ("what is machine learning?") get a friendly "I only know Simran" reply,
+// pointing at her projects that use the topic when there are any.
+const CONCEPT = /^\s*(?:so\s+|and\s+|but\s+)?(?:what(?:'s| is| are| does)|whats|define|definition of|meaning of|explain|what do you mean by|how (?:does|do))\s+(?:an?\s+|the\s+)?(.{2,60}?)(?:\s+(?:mean|work|works))?\s*[?.!]*\s*$/i;
+const PRONOUN = /^(it|that|this|these|those|they|them|he|she|her|his|you|your|yours|simran|which|who)\b/i;
+
+function generalTopic(message: string): string | undefined {
+  const m = CONCEPT.exec(message.normalize("NFKC"));
+  if (!m || PRONOUN.test(m[1]) || mentionsPortfolio(message) || projectHints(message).length) return undefined;
+  return m[1].trim();
+}
+
+function generalReply(topic: string): GuideReply {
+  const titles: string[] = [];
+  const sources: GuideReply["sources"] = [];
+  // The whole topic phrase must appear in the passage, so "machine learning" doesn't match "learning paths".
+  const phrase = new RegExp("\\b" + topic.replace(/[.*+?^${}()|[\]\\]/g, "\\$&").replace(/\s+/g, "[\\s-]+") + "(s|es)?\\b", "i");
+  // Only sentences about work she did count, not plans ("next steps include reinforcement learning").
+  const usedIn = (text: string) => text.split(/(?<=[.!?])\s+/).some((s) => phrase.test(s) && !/\b(next steps?|future|plans?|roadmap|would like)\b/i.test(s));
+  let elsewhere = false;
+  for (const { chunk } of retrieveScored(topic, [], 12).filter((item) => item.score >= MIN_RELEVANCE)) {
+    if (!usedIn(chunk.text)) continue;
+    if (!chunk.projectId) { elsewhere ||= chunk.id.startsWith("about-me:"); continue; }
+    const title = chunk.title.split(" — ")[0];
+    if (titles.includes(title)) continue;
+    titles.push(title);
+    sources.push(...publicSources([chunk]));
+    if (titles.length === 2) break;
+  }
+  const answer = titles.length
+    ? `I only know about Simran, so I'll leave textbook definitions to others! She has worked with ${topic} though: ask me how she used it in ${titles.join(" or ")}.`
+    : elsewhere
+      ? `I only know about Simran, so I'll leave textbook definitions to others! She has worked with ${topic} though: ask me about her work on it.`
+      : "I only know about Simran, so I'll leave general questions to others! Ask me about her projects, skills or how she works.";
+  return { answer, sources, mode: "guard", reason: "general" };
+}
+
 /**
  * Layers 1 and 2: input screen and relevance gate. Either a final reply, or the passages to answer from
  * plus the reply to use if the model is unavailable.
@@ -33,6 +85,10 @@ export type Preflight = { reply: GuideReply } | { chunks: KnowledgeChunk[]; fall
 export function preflight(message: string, history: string[]): Preflight {
   const screen = screenInput(message);
   if (screen.action === "reply") return { reply: guard(screen.reason) };
+  const topic = generalTopic(message);
+  if (topic) return { reply: generalReply(topic) };
+  const hr = hrChunk(message);
+  if (hr) return { chunks: [hr], fallback: { answer: sourceAnswer([hr], message), sources: publicSources([hr]), mode: "sources" } };
   const chunks = retrieveScored(message, history)
     .filter((item) => item.score >= MIN_RELEVANCE)
     .map((item) => item.chunk)
@@ -127,6 +183,8 @@ export async function generate(
     const cited = new Set(parsed.citations.filter((id): id is string => typeof id === "string"));
     const verified = chunks.filter((chunk) => cited.has(chunk.id));
     if (!verified.length || !checkAnswer(parsed.answer).ok) return notCoveredFor(message);
+    // The site never talks about teams; such an answer is replaced by the notes-only fallback.
+    if (/\bteam(s|mates?|work)?\b/i.test(parsed.answer.replace(/international teams/gi, ""))) return null;
     return { answer: trimAnswer(parsed.answer), sources: publicSources(verified), mode: "ai" };
   } catch {
     return null;
