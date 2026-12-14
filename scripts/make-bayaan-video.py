@@ -11,7 +11,7 @@ def s_title(d, t):
     d.rectangle([W // 2 - 220, y + 52, W // 2 - 220 + int(440 * prog(t, 0.5, 0.6)), y + 58], fill=RED)
     text(d, (W // 2, y + 110), typed("“Aap boliye. Bayaan hum likhenge.”", t, 0.9, 40), VT(46), ACC(), "mm")
     text(d, (W // 2, y + 160), "You speak. We write the statement.", VT(34), mix(INK, NOTE, prog(t, 1.9, 0.5)), "mm")
-    chips(d, ["Kannada", "Hindi", "English", "or a mix"], y + 220, t, 2.3, size=32, filled=True)
+    chips(d, ["Kannada", "Hindi", "English", "or a mix"], y + 220, t, 2.3, size=32, filled=True, colors=[SKY, MINT, YELLOW, BLUSH])
     text(d, (W // 2, y + 320), "A voice-first way to file a police complaint", VT(32), mix(INK, GREY, prog(t, 2.9, 0.4)), "mm")
 
 def s_problem(d, t):
@@ -30,7 +30,7 @@ def s_problem(d, t):
         box(d, 64, 440, W - 128, 110, fill=mix(INK, PANEL, k), outline=mix(INK, CREAM, k))
         text(d, (W // 2, 478), "With Bayaan you just talk.", VT(44), mix(INK, CREAM, k), "mm")
         text(d, (W // 2, 520), "It asks a few short spoken questions and writes the complaint.", VT(32), mix(INK, NOTE, k), "mm")
-    text(d, (64, 620), typed("No language picker: it hears which language you speak.", t, 3.2, 55), VT(32), ACC())
+    text(d, (64, 620), typed("No language picker: it hears which language you speak.", t, 3.2, 55), VT(32), MINT)
 
 STAGES = [(0.0, "You speak", "transcribed at each pause, while you talk"),
           (0.8, "Instant “okay”", "language voted; Sari / Theek hai / Okay"),
@@ -55,6 +55,7 @@ def s_turn(d, t):
         yy = 300 + i * 88
         x = x0 + i * 60
         box(d, x, yy, 300, 70, fill=mix(INK, ACC(), k), outline=INK)
+        d.rectangle([x + 3, yy + 3, x + 12, yy + 67], fill=[SKY, MINT, YELLOW, RED][i])
         text(d, (x + 18, yy + 35), name, PIX(15), INK, "lm")
         text(d, (x + 324, yy + 35), desc, VT(30), mix(INK, CREAM, k), "lm")
 
@@ -69,7 +70,7 @@ def s_results(d, t):
         col, row = i % 2, i // 2
         x = 64 + col * 584; y = 190 + row * 190
         box(d, x, y, 552, 160, fill=mix(INK, ACC(), k) if i == 0 else mix(INK, FRAME, k), outline=INK if i == 0 else mix(INK, CREAM, k))
-        text(d, (x + 28, y + 52), big, PIX(36), INK if i == 0 else mix(INK, ACC(), k), "lm")
+        text(d, (x + 28, y + 52), big, PIX(36), INK if i == 0 else mix(INK, [None, SKY, MINT, YELLOW][i], k), "lm")
         text(d, (x + 28, y + 118), small, VT(30), FRAME if i == 0 else mix(INK, CREAM, k), "lm")
     text(d, (64, 620), "Measured on the production build, with language auto-detection on", VT(30), GREY)
 
@@ -85,7 +86,7 @@ def s_after(d, t):
         col, row = i % 2, i // 2
         x = 64 + col * 584; y = 190 + row * 116
         box(d, x, y, 552, 90, fill=mix(INK, FRAME, k), outline=mix(INK, CREAM, k))
-        d.rectangle([x + 18, y + 30, x + 48, y + 60], fill=mix(INK, ACC(), k))
+        d.rectangle([x + 18, y + 30, x + 48, y + 60], fill=mix(INK, [SKY, MINT, YELLOW, BLUSH, SKY, MINT][i], k))
         text(d, (x + 33, y + 45), str(i + 1), PIX(12), INK, "mm")
         text(d, (x + 68, y + 45), s, VT(31), mix(INK, CREAM, k), "lm")
     text(d, (64, 580), "Every service has a fallback: one job, one provider, one fallback.", VT(30), NOTE)

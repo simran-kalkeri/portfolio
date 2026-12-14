@@ -31,7 +31,7 @@ def s_problem(d, t):
     if k > 0:
         box(d, 64, 470, W - 128, 90, fill=mix(INK, PANEL, k), outline=mix(INK, RED, k))
         text(d, (W // 2, 515), "...but everyone gets the same page.", VT(40), mix(INK, CREAM, k), "mm")
-    text(d, (64, 620), typed("Synapse finds your level first, then teaches to it.", t, 3.0, 55), VT(34), ACC())
+    text(d, (64, 620), typed("Synapse finds your level first, then teaches to it.", t, 3.0, 55), VT(34), MINT)
 
 def s_diagnostic(d, t):
     header(d, TITLE, "1  DIAGNOSTIC", t)
@@ -47,7 +47,7 @@ def s_diagnostic(d, t):
         for q in range(5):
             d.rectangle([x + 230 + q * 22, y + 68, x + 246 + q * 22, y + 84], fill=mix(ACC(), INK, prog(t, 0.6 + i * 0.3 + q * 0.06, 0.2)))
     text(d, (64, 360), "Score out of 30", VT(34), NOTE)
-    bands = [("Beginner", 0, 12, mix(FRAME, BLUSH, 0.45)), ("Intermediate", 13, 22, mix(FRAME, BLUSH, 0.72)), ("Advanced", 23, 30, BLUSH)]
+    bands = [("Beginner", 0, 12, SKY), ("Intermediate", 13, 22, BLUSH), ("Advanced", 23, 30, MINT)]
     x0, x1, y = 64, W - 64, 410; scale = (x1 - x0) / 30
     for i, (name, lo, hi, col) in enumerate(bands):
         k = prog(t, 1.6 + i * 0.4, 0.4)
@@ -63,7 +63,7 @@ def s_diagnostic(d, t):
 def s_graphrag(d, t):
     header(d, TITLE, "2  GRAPHRAG", t)
     text(d, (64, 120), "Answers are grounded in textbook passages", VT(40), ACC())
-    nodes = [("Your question", 200, 330, ACC()), ("Concept", 470, 230, CREAM), ("Prerequisites", 470, 430, CREAM), ("Related topics", 740, 330, CREAM)]
+    nodes = [("Your question", 200, 330, ACC()), ("Concept", 470, 230, SKY), ("Prerequisites", 470, 430, MINT), ("Related topics", 740, 330, YELLOW)]
     edges = [(0, 1), (0, 2), (1, 3), (2, 3)]
     for i, (a, b) in enumerate(edges):
         k = prog(t, 0.6 + i * 0.25, 0.3)
@@ -100,7 +100,7 @@ def s_answer(d, t):
         if k <= 0: continue
         y = 190 + i * 86
         box(d, 64, y, 470, 66, fill=mix(INK, ACC(), k), outline=INK)
-        d.rectangle([80, y + 20, 104, y + 44], fill=INK)
+        d.rectangle([80, y + 20, 104, y + 44], fill=[SKY, MINT, YELLOW, RED][i], outline=INK, width=2)
         text(d, (124, y + 33), p, PIX(16), INK, "lm")
     text(d, (64, 560), typed("Streamed as it's written, with sources.", t, 1.8, 50), VT(32), NOTE)
     text(d, (64, 600), typed("It can read answers aloud, too.", t, 2.6, 50), VT(32), NOTE)
@@ -126,7 +126,7 @@ def s_answer(d, t):
             text(d, (x, y0 + 236 + row * 22), label, PIX(14), ACC() if label == "M" else CREAM, "mm")
     done = step == len(SEARCH) - 1 and t > 1.0 + 3 * 0.8 + 0.3
     caption = "Found 13!" if done else f"Check the middle: {ARRAY[mid]}"
-    text(d, (x0 + 308, y0 + 320), caption, VT(36), ACC() if done else CREAM, "mm")
+    text(d, (x0 + 308, y0 + 320), caption, VT(36), MINT if done else CREAM, "mm")
 
 def s_end(d, t):
     k = prog(t, 0.1, 0.5)

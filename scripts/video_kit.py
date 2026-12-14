@@ -8,6 +8,9 @@ W, H, FPS, DUR = 1280, 720, 30, 30.0
 INK = (13, 12, 10); FRAME = (48, 47, 43); CREAM = (241, 230, 210); YELLOW = (240, 217, 135)
 RED = (191, 45, 12); GREY = (150, 146, 134); NOTE = (206, 200, 182); GREEN = (120, 200, 120); PANEL = (22, 21, 18)
 BLUSH = (242, 213, 207)
+# Supporting colours for small touches; the area's accent stays the main colour.
+SKY = (150, 185, 222)
+MINT = (140, 205, 150)
 # Each area's accent, matching its colour on the site in light mode (Data butter yellow, AI / ML pale pink,
 # Software cream, Hardware the board red, since its own dark grey would vanish on the dark video).
 TONES = {"Data": YELLOW, "AI / ML": BLUSH, "Software": CREAM, "Hardware": RED}
@@ -45,14 +48,15 @@ def header(d, title, label, t):
     text(d, (W - 64, 48), label, PIX(14), mix(INK, GREY, k), "ra")
     d.rectangle([64, 76, 64 + int((W - 128) * k), 79], fill=FRAME)
 
-def chips(d, labels, y, t, start, size=30, center=True, x0=64, filled=False):
+def chips(d, labels, y, t, start, size=30, center=True, x0=64, filled=False, colors=None):
     widths = [len(c) * size // 2 + 40 for c in labels]
     x = W // 2 - (sum(widths) + 16 * (len(labels) - 1)) // 2 if center else x0
     for i, (c, w) in enumerate(zip(labels, widths)):
         k = prog(t, start + i * 0.12, 0.3)
         if k > 0:
             yy = y + int(20 * (1 - k))
-            box(d, x, yy, w, 44, fill=mix(INK, ACC() if filled else FRAME, k), outline=INK if filled else mix(INK, CREAM, k), shadow=filled, border=2)
+            fillc = colors[i] if colors else ACC()
+            box(d, x, yy, w, 44, fill=mix(INK, fillc if filled else FRAME, k), outline=INK if filled else mix(INK, CREAM, k), shadow=filled, border=2)
             text(d, (x + w // 2, yy + 22), c, VT(size), INK if filled else mix(INK, CREAM, k), "mm")
         x += w + 16
 
