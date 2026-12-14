@@ -150,3 +150,9 @@ html[data-palette="matrix"] .pp-pets .px-sprite { filter: drop-shadow(0 0 4px rg
 .pp-block .wf-steps li:not(:last-of-type)::after { right: -36px; width: 30px; }
 .pp-block .wf-steps li span { padding: 10px 16px; font-size: 21px; }
 .pp-block .wf-log { font-size: 20px; }
+
+/* Wide screens: the guide never grows taller than the window, and stays in view while the story
+   scrolls past, so the question box and the answers are always on screen together. */
+@media (min-width: 1000px) {
+  html.theme-pixel .pp-chat { position: sticky; top: 92px; max-height: calc(100vh - 116px); max-height: calc(100dvh - 116px); }
+}
