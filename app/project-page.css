@@ -141,3 +141,12 @@ html[data-palette="matrix"] .pp-pets .px-sprite { filter: drop-shadow(0 0 4px rg
 .pp-next .wk-cart { width: 170px; height: 150px; }
 
 @media (prefers-reduced-motion: reduce) { .pp-tv-bug, .px-wipe i, .pp-pets .px-sprite { animation: none !important; } }
+
+/* ---------- How it works: the workflow fills the wide box on a project page ---------- */
+.pp-block .wf-log { max-width: none; }
+.pp-block .wf { min-height: 0; }
+.pp-block .wf-stage { gap: 30px; padding: 56px 28px 34px; }
+.pp-block .wf-steps { gap: 26px 40px; }
+.pp-block .wf-steps li:not(:last-of-type)::after { right: -36px; width: 30px; }
+.pp-block .wf-steps li span { padding: 10px 16px; font-size: 21px; }
+.pp-block .wf-log { font-size: 20px; }
