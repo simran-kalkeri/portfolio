@@ -106,12 +106,32 @@ html.theme-pixel :is(.about-copy > p, .dialog-overview, .highlights li) { font-s
 /* ---------- Colour modes ---------- */
 html.theme-pixel { --card: #fff; --hero-text: #d9efe9; --contact-text: #f6d3dc; --line: #d9cccc; --online: #4ade80; }
 
-/* Forest Quest: an RPG overworld on parchment. */
+/* Light mode: a tomato-red grid board with cream paper notes pinned on it, dark ink and a yellow highlighter.
+   --paper stays cream because it is also the colour of light surfaces and of text on dark bands;
+   the red lives in --board (the page) and --teal (header and hero). */
 html.theme-pixel[data-palette="forest"] {
-  --ink: #1b1a10; --paper: #f6efd9; --card: #fffaea; --teal: #2d5a3d; --teal-deep: #1b3a26;
-  --crimson: #8c2f1b; --mustard: #d9a441; --pink: #e8886a; --muted: #5e5a42;
-  --hero-text: #d7e8c4; --contact-text: #f3d6c8; --line: #d8cba5; --online: #8fd16a;
+  /* Sampled from the reference: red #bf2d0c, grid #c13515, note #cec8b6, cream #f1e6d2, ink #0d0c0a,
+     frame #302f2b, label grey #555349, highlighter #f0d987, blush #f2d5cf. */
+  --ink: #0d0c0a; --paper: #f1e6d2; --card: #cec8b6; --teal: #bf2d0c; --teal-deep: #0d0c0a;
+  --crimson: #302f2b; --mustard: #f0d987; --pink: #f2d5cf; --muted: #555349;
+  --hero-text: #f1e6d2; --contact-text: #f1e6d2; --line: #a8a290; --online: #f0d987;
+  --board: #bf2d0c; --on-board: #f1e6d2;
 }
+html.theme-pixel[data-palette="forest"] body {
+  background-color: var(--board);
+  background-image: linear-gradient(#c13515 1px, transparent 1px), linear-gradient(90deg, #c13515 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+/* Header and hero sit on the same red board; the wave under the hero is no longer needed. */
+html.theme-pixel[data-palette="forest"] :is(.site-header, .hero) { background: transparent; }
+html.theme-pixel[data-palette="forest"] .site-header { background: var(--board); border-bottom-color: var(--ink); }
+html.theme-pixel[data-palette="forest"] .hero-edge { display: none; }
+html.theme-pixel[data-palette="forest"] .hero h1 { color: var(--on-board); text-shadow: var(--px) var(--px) 0 var(--teal-deep); }
+/* Text written straight onto the board is cream; anything on a paper card keeps the dark ink. */
+html.theme-pixel[data-palette="forest"] :is(.work > header, .work h2, .work-sub, .wk-shelf-note, .wk-shelf-note a, .footer, .pp-body > section > h2, .pp-block > p, .pp-story h2, .pp-next h2, .pp-missing) { color: var(--on-board); }
+html.theme-pixel[data-palette="forest"] .footer { border-color: #c13515; }
+/* The tool marquee look: highlighted words get a yellow marker. */
+html.theme-pixel[data-palette="forest"] ::selection { background: var(--mustard); color: var(--ink); }
 
 /* Matrix: bright phosphor green on black, with faint binary rain behind the whole site.
    A dark palette, so text and borders are green and surfaces are near-black. Big sections are
@@ -181,3 +201,44 @@ html[data-mode="dark"] .mode-toggle .icon-sun { display: block; }
   html.theme-pixel .site-header .header-inner > .header-ask { font-size: 0; gap: 0; padding: 8px 10px; }
   html.theme-pixel .header-ask svg { width: 18px; height: 18px; }
 }
+
+/* Light mode: the hero terminal, the project guide and the TV use the reference's ink and frame
+   colours instead of dark green; links and the prompt use the highlighter yellow and blush. */
+html[data-palette="forest"] .hd-scene, html[data-palette="forest"] .rm-layer { --ln: #f1e6d2; --shade: rgba(13, 12, 10, .45); --pink: #f2d5cf; --yellow: #f0d987; --teal: #f0d987; --pet: #f0d987; --pet2: #f2d5cf; }
+html[data-palette="forest"] .hb-term { background: #0d0c0a; color: #f1e6d2; }
+html[data-palette="forest"] .hb-link:hover, html[data-palette="forest"] .hb-link:focus-visible { color: #0d0c0a; }
+html.theme-pixel[data-palette="forest"] .pp-chat { background: #0d0c0a; color: #f1e6d2; }
+html.theme-pixel[data-palette="forest"] .pp-chat .thread { scrollbar-color: #555349 #0d0c0a; }
+html.theme-pixel[data-palette="forest"] .pp-chat :is(.bubble.assistant, .chips button) { background: #302f2b; color: #f1e6d2; box-shadow: 0 0 0 3px #555349; }
+html.theme-pixel[data-palette="forest"] .pp-chat .bubble.user { box-shadow: 0 0 0 3px #f1e6d2; }
+html.theme-pixel[data-palette="forest"] .pp-chat .bubble .sources a { color: #f0d987; background: #0d0c0a; box-shadow: 0 0 0 2px #555349; }
+html.theme-pixel[data-palette="forest"] .pp-chat :is(.bubble small, .composer textarea::placeholder) { color: #cec8b6; }
+html.theme-pixel[data-palette="forest"] .pp-chat .bubble.typing i { background: #f1e6d2; }
+html.theme-pixel[data-palette="forest"] .pp-chat .composer { background: #302f2b; border-top-color: #555349; }
+html.theme-pixel[data-palette="forest"] .pp-chat .composer:focus-within { background: #302f2b; }
+html.theme-pixel[data-palette="forest"] .pp-chat .composer textarea { color: #f1e6d2; caret-color: #f0d987; }
+html.theme-pixel[data-palette="forest"] .pp-chat .chat-head .status-dot { background: #f0d987; }
+html[data-palette="forest"] .pp-tv { background: #302f2b; }
+html[data-palette="forest"] .pp-tv-screen { background: #0d0c0a; }
+html[data-palette="forest"] .pp-tv-empty { color: #f1e6d2; }
+
+/* Light mode contrast: on a red board, nothing else may be red. Software takes the frame grey,
+   the header is an ink strip, cartridges get ink shells with a cream outline, and the hero ends
+   on a thick ink line so the board reads as separate sections. */
+html.theme-pixel[data-palette="forest"] .tone-teal { --tone: #f1e6d2; --on-tone: #0d0c0a; }
+html.theme-pixel[data-palette="forest"] .site-header { background: #0d0c0a; color: #f1e6d2; border-bottom: 4px solid #f0d987; }
+html.theme-pixel[data-palette="forest"] .hero { border-bottom: 8px solid #0d0c0a; }
+html.theme-pixel[data-palette="forest"] .wk-cart { background: #0d0c0a; box-shadow: 0 0 0 3px #f1e6d2; }
+html.theme-pixel[data-palette="forest"] .wk-cart-label { box-shadow: inset 0 0 0 3px #0d0c0a; }
+html.theme-pixel[data-palette="forest"] .wk-cart[aria-selected="true"] { box-shadow: 0 0 0 4px #f0d987; }
+html.theme-pixel[data-palette="forest"] .wk-cart[aria-selected="true"]::after { color: #f0d987; }
+html.theme-pixel[data-palette="forest"] .wk-cart-pins { background-image: linear-gradient(90deg, #f0d987 6px, transparent 6px); }
+html.theme-pixel[data-palette="forest"] .wk-screen { background: var(--card); }
+/* Light text on the board gets a hard ink drop shadow so it lifts off the red. */
+html.theme-pixel[data-palette="forest"] :is(.work h2, .pp-body > section > h2, .pp-story h2, .pp-next h2, .contact h2) { text-shadow: 3px 3px 0 #0d0c0a; }
+/* Project page footer: a full-width ink band (the home page footer stays on the red) with a yellow top edge. The footer is a centred column, so the
+   band is painted past its sides with a shadow and clipped to the page width. */
+html.theme-pixel[data-palette="forest"] .pp-footer { position: relative; color: #f1e6d2; background: #0d0c0a;
+  border-top: 4px solid; border-image: linear-gradient(#f0d987, #f0d987) 1 / 4px 0 0 / 0 100vmax;
+  box-shadow: 0 0 0 100vmax #0d0c0a; clip-path: inset(-4px -100vmax -100vmax); }
+html.theme-pixel[data-palette="forest"] .pp-footer a { color: #f0d987; }

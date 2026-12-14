@@ -8,7 +8,7 @@
 import { useEffect, useState } from "react";
 import { ArrowLeft, ArrowUpRight, Moon, Sun, Play, Lock } from "lucide-react";
 import { initPixelTheme, setThemeMode, currentMode } from "../../lib/pixel-theme";
-import { ALL, bySlug, byTrack, hasNotes, type Entry } from "../../lib/project-catalog";
+import { bySlug, byTrack, hasNotes, type Entry } from "../../lib/project-catalog";
 import { flows, trackStyle } from "../shared";
 import { Flow } from "../landing/project-shelf";
 import { Sprite, BUG, CAT, SLIME, PLANT } from "../landing/sprites";
@@ -174,7 +174,7 @@ export default function ProjectPage({ slug }: { slug: string }) {
           <div className="pp-next-row">
             <button type="button" className={"wk-cart tone-" + trackStyle[prev.track].tone} onClick={() => openProjectPage(prev.slug)}>
               <span className="wk-cart-label"><small>← Previous</small>{prev.title}</span><span className="wk-cart-pins" aria-hidden="true" /></button>
-            <button type="button" className="btn btn-light" onClick={backToProjects}>Back to all {ALL.length} projects</button>
+            <button type="button" className="btn btn-light" onClick={backToProjects}>Back to all projects</button>
             <button type="button" className={"wk-cart tone-" + trackStyle[next.track].tone} onClick={() => openProjectPage(next.slug)}>
               <span className="wk-cart-label"><small>Next →</small>{next.title}</span><span className="wk-cart-pins" aria-hidden="true" /></button>
           </div>
@@ -182,6 +182,6 @@ export default function ProjectPage({ slug }: { slug: string }) {
       </div>
     </main>
     <PetReactions />
-    <footer className="shell footer"><span>Simran Kalkeri, {new Date().getFullYear()}</span></footer>
+    <footer className="shell footer pp-footer"><span>Simran Kalkeri, {new Date().getFullYear()}</span></footer>
   </>;
 }

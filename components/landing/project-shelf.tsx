@@ -2,7 +2,7 @@
 // "Things I've built": area tabs over a shelf of pixel cartridges. Picking a cartridge loads it into
 // the console above, which plays the project's workflow (or its README line) and opens the project's page.
 import { useEffect, useRef, useState } from "react";
-import { ALL, TOP, byTrack, type Entry, type Track } from "../../lib/project-catalog";
+import { TOP, byTrack, type Entry, type Track } from "../../lib/project-catalog";
 import type { Project } from "../../lib/portfolio-data";
 import { openProjectPage } from "../project/nav";
 
@@ -112,6 +112,6 @@ export function ProjectShelf({ flows, trackStyle: ts, github }: Props) {
         <span className="wk-cart-pins" aria-hidden="true" />
       </button>)}
     </div>
-    <p className="wk-shelf-note">{ALL.length} projects in all. Everything else is on <a className="text-link" href={github} target="_blank" rel="noreferrer">my GitHub ↗</a></p>
+    <p className="wk-shelf-note">More projects on <a className="text-link" href={github} target="_blank" rel="noreferrer">GitHub ↗</a></p>
   </div>;
 }
