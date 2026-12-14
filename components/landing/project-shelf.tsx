@@ -94,7 +94,8 @@ export function ProjectShelf({ flows, trackStyle: ts, open, github }: Props) {
 
     <div className="wk-shelf" role="listbox" aria-label="Choose a project">
       {list.map((q, i) => <button key={q.key} role="option" aria-selected={q === e} className={"wk-cart tone-" + ts[q.track].tone} onClick={() => setSel(i)}>
-        <span className="wk-cart-label"><small>{ts[q.track].label}{q.confidential ? " · 🔒" : ""}</small>{q.title}</span>
+        {q.confidential && <span className="wk-cart-lock" title="Confidential">🔒</span>}
+        <span className="wk-cart-label"><small>{ts[q.track].label}{q.confidential && <span className="sr-only"> (confidential)</span>}</small>{q.title}</span>
         <span className="wk-cart-pins" aria-hidden="true" />
       </button>)}
     </div>
