@@ -246,3 +246,6 @@ html.theme-pixel[data-palette="forest"] .pp-footer a { color: #f0d987; }
 html.theme-pixel[data-palette="matrix"] .pp-footer { position: relative; color: #00ff41; background: rgba(0, 59, 16, .45);
   border-top: 3px solid; border-image: linear-gradient(#00ff41, #00ff41) 1 / 3px 0 0 / 0 100vmax;
   box-shadow: 0 0 0 100vmax rgba(0, 59, 16, .45); clip-path: inset(-3px -100vmax -100vmax); }
+/* Home page guide: never taller than the visible window, even when a phone's address bar takes
+   part of the screen (dvh), and never up under the header. */
+.panel { max-height: min(620px, calc(100vh - 108px)); max-height: min(620px, calc(100dvh - 108px)); }
