@@ -61,6 +61,8 @@ const projectPatterns: [string, RegExp][] = [
   ["task-tracker", /\btask ?tracker\b/i],
   ["tourist-safety", /\btourist safety id\b|\berc-?721\b/i],
   ["verdantia", /\bverdantia\b|\brailway network\b/i],
+  ["bayaan", /\bbayaan\b|\bpolice complaint\b|\be-?fir\b/i],
+  ["youth-competency-graph", /\byouth competency\b|\bcompetency graph\b|\bskill graph\b/i],
   ["portfolio", /\bthis portfolio\b|\bportfolio (site|website)\b|\bproject guide\b/i],
 ];
 

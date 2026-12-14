@@ -114,6 +114,149 @@ export const docChunks: KnowledgeChunk[] = [
     ]
   },
   {
+    "id": "bayaan:summary",
+    "title": "Bayaan — Summary",
+    "text": "Bayaan is a voice-first assistant that helps people in India file a police complaint by speaking. A person talks in Kannada, Hindi or English, or a mix of them, without choosing a language: Bayaan detects the language from their voice and replies the same way they talk. It asks a few short spoken questions, writes a formal complaint with suggested BNS sections from a verified list, reads it back for spoken corrections, tells the person what to say at the station under BNSS Section 173, files it on a simulated e-FIR portal and sends status updates on Telegram. Its tagline is \"Aap boliye. Bayaan hum likhenge.\" (\"You speak. We write the statement.\")",
+    "url": "https://github.com/simran-kalkeri/bayaan",
+    "tags": [
+      "Bayaan",
+      "Summary"
+    ],
+    "projectId": "bayaan"
+  },
+  {
+    "id": "bayaan:why-simran-built-it",
+    "title": "Bayaan — Why Simran built it",
+    "text": "Bayaan was built for the India Runs on Voice challenge (Scaler × Wispr Flow), in the Civic services track. The project shows that a complaint can be taken entirely by voice, in the language and code-mix a person actually speaks, with replies fast enough to feel like a conversation.",
+    "url": "https://github.com/simran-kalkeri/bayaan",
+    "tags": [
+      "Bayaan",
+      "Why Simran built it"
+    ],
+    "projectId": "bayaan"
+  },
+  {
+    "id": "bayaan:the-problem",
+    "title": "Bayaan — The problem",
+    "text": "Bayaan addresses how hard it can be to write a formal police complaint: the person has to know what details to include, which legal sections apply and how to phrase it, often in a language they do not write comfortably. Bayaan lets them simply speak, in Kannada, Hindi, English or a mix, and turns the conversation into a formal complaint in English and in their own language.",
+    "url": "https://github.com/simran-kalkeri/bayaan",
+    "tags": [
+      "Bayaan",
+      "The problem"
+    ],
+    "projectId": "bayaan"
+  },
+  {
+    "id": "bayaan:how-it-works-1",
+    "title": "Bayaan — How it works",
+    "text": "A Bayaan conversation turn is designed to stay under 3 seconds:\n1. While the person speaks, the browser cuts the audio at natural pauses and transcribes each piece right away (/api/stt), so only the last second or two is left when they stop. Each piece also reports its language.\n2. /api/turn-stream, a server-sent events stream, decides the language by a vote over the pieces and immediately plays a cached acknowledgement in that language (\"ಸರಿ\", \"ठीक है\" or \"Okay\").\n3. The LLM streams its reply in a fixed META / SAY / DATA format in the person's language and style. As soon as the spoken question (SAY) is complete, text-to-speech starts while the structured facts (DATA) are still streaming.\n4. Drafting the complaint starts while the last line is still being spoken.",
+    "url": "https://github.com/simran-kalkeri/bayaan",
+    "tags": [
+      "Bayaan",
+      "How it works"
+    ],
+    "projectId": "bayaan"
+  },
+  {
+    "id": "bayaan:how-it-works-2",
+    "title": "Bayaan — How it works",
+    "text": "After the conversation, Bayaan shows the complaint for read-back and voice correction, the letter in two languages, the person's rights, filing on the simulated e-FIR portal, a Telegram QR code for updates and a PDF. A /track page shows complaint status and a /pipeline dashboard shows every stage of the last turn with its timing against the 3-second target.",
+    "url": "https://github.com/simran-kalkeri/bayaan",
+    "tags": [
+      "Bayaan",
+      "How it works"
+    ],
+    "projectId": "bayaan"
+  },
+  {
+    "id": "bayaan:architecture",
+    "title": "Bayaan — Architecture",
+    "text": "Bayaan follows \"one job, one provider, one fallback\":\n- Hearing (speech to text, language auto-detected, code-mix kept): Sarvam Saaras v4, with Groq Whisper large-v3 as the fallback.\n- Thinking (questions and facts): Groq openai/gpt-oss-120b, streamed, falling back to gpt-oss-20b and then Sarvam-105B.\n- Speaking (text to voice, following the reply's script): Sarvam Bulbul v4-flash, falling back to the phone's built-in voice.\n- Translating the letter: Sarvam Translate, with the LLM as the fallback.\n- Storing cases: Upstash Redis on hosts without a disk, or a local file.\n- Status updates: a Telegram bot, with the /track page as the fallback.\n\nLanguage detection lives only in lib/language.ts; the streamed turn is in lib/turnStream.ts, pause-cut recording in lib/client/recorder.ts, the verified legal sections in lib/legal.ts and the pipeline dashboard in lib/trace.ts.",
+    "url": "https://github.com/simran-kalkeri/bayaan",
+    "tags": [
+      "Bayaan",
+      "Architecture"
+    ],
+    "projectId": "bayaan"
+  },
+  {
+    "id": "bayaan:key-design-decisions",
+    "title": "Bayaan — Key design decisions",
+    "text": "- Bayaan has no language picker: the language is detected from the voice and the reply matches the person's own mix of languages.\n- Legal sections are suggested only from a verified list of BNS sections, not generated freely.\n- Every service has a fallback, so either Sarvam or Groq alone is enough for a working conversation.\n- The e-FIR portal and officer desk are a clearly labelled simulation showing how the integration would work.\n- Security: no public endpoint lists complaints, what callers said is visible only to the officer desk, AI and speech endpoints are rate-limited per IP with a daily cap for the whole server, and complaint IDs are cryptographically random.",
+    "url": "https://github.com/simran-kalkeri/bayaan",
+    "tags": [
+      "Bayaan",
+      "Key design decisions"
+    ],
+    "projectId": "bayaan"
+  },
+  {
+    "id": "bayaan:results-and-evaluation",
+    "title": "Bayaan — Results and evaluation",
+    "text": "Bayaan was measured on the production build with real Kannada, Hindi and English speech over 18 turns with language auto-detection on: the median time until the reply's voice was ready was 1.8 seconds, the slowest was 2.6 seconds, all 18 turns were under 3 seconds, and the language was detected correctly in 18 of 18 turns.",
+    "url": "https://github.com/simran-kalkeri/bayaan",
+    "tags": [
+      "Bayaan",
+      "Results and evaluation"
+    ],
+    "projectId": "bayaan"
+  },
+  {
+    "id": "bayaan:tech-stack",
+    "title": "Bayaan — Tech stack",
+    "text": "Bayaan is a Next.js app using Sarvam (Saaras v4 speech-to-text, Bulbul v4-flash text-to-speech, Sarvam Translate), Groq (gpt-oss models and Whisper large-v3), server-sent events, Upstash Redis, a Telegram bot, Docker Compose and Render.",
+    "url": "https://github.com/simran-kalkeri/bayaan",
+    "tags": [
+      "Bayaan",
+      "Tech stack"
+    ],
+    "projectId": "bayaan"
+  },
+  {
+    "id": "bayaan:links",
+    "title": "Bayaan — Links",
+    "text": "- Repository: https://github.com/simran-kalkeri/bayaan\n- Live demo: https://bayaan-v46e.onrender.com (the first load after idle can take about 50 seconds)",
+    "url": "https://github.com/simran-kalkeri/bayaan",
+    "tags": [
+      "Bayaan",
+      "Links"
+    ],
+    "projectId": "bayaan"
+  },
+  {
+    "id": "bayaan:frequently-asked-questions-1",
+    "title": "Bayaan — What languages does Bayaan understand?",
+    "text": "Kannada, Hindi and English, including a mix of them in the same sentence. Bayaan detects the language from the voice and replies the same way.",
+    "url": "https://github.com/simran-kalkeri/bayaan",
+    "tags": [
+      "Bayaan",
+      "faq"
+    ],
+    "projectId": "bayaan"
+  },
+  {
+    "id": "bayaan:frequently-asked-questions-2",
+    "title": "Bayaan — How fast does Bayaan reply?",
+    "text": "In a measured run of 18 turns, the median time until the reply's voice was ready was 1.8 seconds, and every turn was under 3 seconds.",
+    "url": "https://github.com/simran-kalkeri/bayaan",
+    "tags": [
+      "Bayaan",
+      "faq"
+    ],
+    "projectId": "bayaan"
+  },
+  {
+    "id": "bayaan:frequently-asked-questions-3",
+    "title": "Bayaan — Does Bayaan file real police complaints?",
+    "text": "No. Bayaan writes the complaint; the e-FIR portal it files on is a clearly labelled simulation. It is not legal advice.",
+    "url": "https://github.com/simran-kalkeri/bayaan",
+    "tags": [
+      "Bayaan",
+      "faq"
+    ],
+    "projectId": "bayaan"
+  },
+  {
     "id": "cobot:summary",
     "title": "Cobot — Summary",
     "text": "Cobot (Collaborative Project Assessment Bot) is a platform that lets faculty assess student team projects and check each student's own understanding of the project they built. It reviews the team's documentation and GitHub repository as evidence, prepares a fixed mixed paper of multiple-choice and descriptive questions grounded in that project, scores the multiple-choice part with fixed rules, uses a local LLM to help mark descriptive answers, and sends everything to faculty for review and publication. The interesting part is the strict split of responsibility: deterministic code owns permissions, workflow state, answer keys, scoring and publication, while the LLM only helps inside tightly validated limits.",
@@ -4459,5 +4602,115 @@ export const docChunks: KnowledgeChunk[] = [
       "faq"
     ],
     "projectId": "web-vla-agent"
+  },
+  {
+    "id": "youth-competency-graph:summary",
+    "title": "Youth Competency Graph — Summary",
+    "text": "Youth Competency Graph (Youth Competency Intelligence Graph) is a MERN career development platform that aims to bridge the gap between education and employability. It models skill dependencies as a directed acyclic graph (DAG) and uses it to give each user a personalised learning path, a readiness percentage for their target role and resource recommendations based on their skill gaps. It also includes a psychometric test suite for cognitive aptitude.",
+    "url": "https://github.com/simran-kalkeri/Youth-Competency-Graph",
+    "tags": [
+      "Youth Competency Graph",
+      "Summary"
+    ],
+    "projectId": "youth-competency-graph"
+  },
+  {
+    "id": "youth-competency-graph:why-simran-built-it",
+    "title": "Youth Competency Graph — Why Simran built it",
+    "text": "Youth Competency Graph shows how a graph of skill dependencies can turn \"what should I learn next?\" into a concrete, ordered learning path towards a target role, instead of a flat checklist of skills.",
+    "url": "https://github.com/simran-kalkeri/Youth-Competency-Graph",
+    "tags": [
+      "Youth Competency Graph",
+      "Why Simran built it"
+    ],
+    "projectId": "youth-competency-graph"
+  },
+  {
+    "id": "youth-competency-graph:the-problem",
+    "title": "Youth Competency Graph — The problem",
+    "text": "Youth Competency Graph addresses the gap between what students learn and what roles need. A plain list of skills does not show which skills depend on others or how close someone is to being ready for a role. Mapping skills to target roles as a dependency graph makes both visible.",
+    "url": "https://github.com/simran-kalkeri/Youth-Competency-Graph",
+    "tags": [
+      "Youth Competency Graph",
+      "The problem"
+    ],
+    "projectId": "youth-competency-graph"
+  },
+  {
+    "id": "youth-competency-graph:how-it-works",
+    "title": "Youth Competency Graph — How it works",
+    "text": "Youth Competency Graph works like this:\n- Intelligent skill mapping: skill dependencies are stored as a directed graph (DAG), and a topological sort produces the order of the learning path.\n- Role readiness tracker: the platform shows a live percentage of readiness for the user's target role based on the skills they have acquired.\n- Interactive dashboard: analytics showing aptitude scores, skill progress and career insights, with the skill graph drawn as an interactive diagram.\n- Psychometric assessment: a cognitive test module (numerical, verbal, abstract and more) with immediate graphical feedback.\n- Smart recommendations: algorithmic suggestions for learning resources based on each user's skill gaps.\n- Authentication: sign-up and login with JWT, bcrypt password hashing and email OTP verification.",
+    "url": "https://github.com/simran-kalkeri/Youth-Competency-Graph",
+    "tags": [
+      "Youth Competency Graph",
+      "How it works"
+    ],
+    "projectId": "youth-competency-graph"
+  },
+  {
+    "id": "youth-competency-graph:architecture",
+    "title": "Youth Competency Graph — Architecture",
+    "text": "Youth Competency Graph has two parts:\n- client/: a React app built with Vite, with pages for the dashboard, skills and learning path, Redux slices for authentication and data, and an API service layer.\n- server/: a Node.js and Express API with controllers for authentication, skills and recommendations, Mongoose models for users, skills, OTPs and roles, and helpers for sending email, generating OTPs and running the graph algorithms. A seed script loads starter data.",
+    "url": "https://github.com/simran-kalkeri/Youth-Competency-Graph",
+    "tags": [
+      "Youth Competency Graph",
+      "Architecture"
+    ],
+    "projectId": "youth-competency-graph"
+  },
+  {
+    "id": "youth-competency-graph:tech-stack",
+    "title": "Youth Competency Graph — Tech stack",
+    "text": "Youth Competency Graph uses React with Vite, Redux Toolkit, Tailwind CSS, React Flow and Dagre.js for auto-laid-out graphs, Lucide icons and Axios on the frontend, and Node.js, Express, MongoDB with Mongoose, JWT, NodeMailer for OTP email, bcrypt.js and CORS on the backend.",
+    "url": "https://github.com/simran-kalkeri/Youth-Competency-Graph",
+    "tags": [
+      "Youth Competency Graph",
+      "Tech stack"
+    ],
+    "projectId": "youth-competency-graph"
+  },
+  {
+    "id": "youth-competency-graph:links",
+    "title": "Youth Competency Graph — Links",
+    "text": "- Repository: https://github.com/simran-kalkeri/Youth-Competency-Graph",
+    "url": "https://github.com/simran-kalkeri/Youth-Competency-Graph",
+    "tags": [
+      "Youth Competency Graph",
+      "Links"
+    ],
+    "projectId": "youth-competency-graph"
+  },
+  {
+    "id": "youth-competency-graph:frequently-asked-questions-1",
+    "title": "Youth Competency Graph — How does Youth Competency Graph decide the learning path?",
+    "text": "It stores skill dependencies as a directed acyclic graph and topologically sorts it, so prerequisite skills always come before the skills that depend on them.",
+    "url": "https://github.com/simran-kalkeri/Youth-Competency-Graph",
+    "tags": [
+      "Youth Competency Graph",
+      "faq"
+    ],
+    "projectId": "youth-competency-graph"
+  },
+  {
+    "id": "youth-competency-graph:frequently-asked-questions-2",
+    "title": "Youth Competency Graph — What is the role readiness tracker?",
+    "text": "A live percentage showing how ready a user is for their target role, based on the skills they have acquired.",
+    "url": "https://github.com/simran-kalkeri/Youth-Competency-Graph",
+    "tags": [
+      "Youth Competency Graph",
+      "faq"
+    ],
+    "projectId": "youth-competency-graph"
+  },
+  {
+    "id": "youth-competency-graph:frequently-asked-questions-3",
+    "title": "Youth Competency Graph — How is the skill graph shown?",
+    "text": "As an interactive diagram drawn with React Flow and laid out automatically with Dagre.js.",
+    "url": "https://github.com/simran-kalkeri/Youth-Competency-Graph",
+    "tags": [
+      "Youth Competency Graph",
+      "faq"
+    ],
+    "projectId": "youth-competency-graph"
   }
 ];
