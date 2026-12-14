@@ -1,15 +1,16 @@
 "use client";
 // "Things I've built": area tabs over a shelf of pixel cartridges. Picking a cartridge loads it into
-// the console above, which plays the project's workflow (or its README line) and links onwards.
+// the console above, which plays the project's workflow (or its README line) and opens the project's page.
 import { useEffect, useRef, useState } from "react";
 import { ALL, TOP, byTrack, type Entry, type Track } from "../../lib/project-catalog";
-import type { MinorProject, Project } from "../../lib/portfolio-data";
+import type { Project } from "../../lib/portfolio-data";
+import { openProjectPage } from "../project/nav";
 
 type TrackStyle = Record<Track, { tone: string; label: string }>;
-type Props = { flows: Record<Project["visual"], string[]>; trackStyle: TrackStyle; open: (p: Project | MinorProject) => void; github: string };
+type Props = { flows: Record<Project["visual"], string[]>; trackStyle: TrackStyle; github: string };
 
 /** The project's workflow, played step by step: a packet hops along and each step lights up. */
-function Flow({ p, flows }: { p: Project; flows: Props["flows"] }) {
+export function Flow({ p, flows }: { p: Project; flows: Props["flows"] }) {
   const steps = flows[p.visual];
   const [i, setI] = useState(0);
   const box = useRef<HTMLOListElement>(null);
@@ -56,12 +57,26 @@ function RepoScreen({ e }: { e: Entry }) {
 const TABS = [["top", "Top"], ["Data", "Data"], ["AI / ML", "AI / ML"], ["Software", "Software"], ["IoT", "Hardware"]] as const;
 type Tab = (typeof TABS)[number][0];
 
-export function ProjectShelf({ flows, trackStyle: ts, open, github }: Props) {
-  const [tab, setTab] = useState<Tab>("top");
-  const [sel, setSel] = useState(0);
+const SAVED = "shelf";
+/** Set by backToProjects, so only a return from a project page restores the shelf (a plain reload starts on Top). */
+export const SHELF_RETURN = "shelf-return";
+function savedShelf(): { tab: Tab; sel: number } | null {
+  try {
+    if (typeof sessionStorage === "undefined" || !sessionStorage.getItem(SHELF_RETURN)) return null;
+    const s = JSON.parse(sessionStorage.getItem(SAVED) ?? "null") as { tab: Tab; sel: number } | null;
+    return s && TABS.some(([k]) => k === s.tab) ? s : null;
+  } catch { return null; }
+}
+
+export function ProjectShelf({ flows, trackStyle: ts, github }: Props) {
+  // Coming back from a project page puts the visitor on the same tab and cartridge.
+  const [tab, setTab] = useState<Tab>(() => savedShelf()?.tab ?? "top");
+  const [sel, setSel] = useState(() => savedShelf()?.sel ?? 0);
+  useEffect(() => { try { sessionStorage.removeItem(SHELF_RETURN); } catch { /* storage off */ } }, []);
+  useEffect(() => { try { sessionStorage.setItem(SAVED, JSON.stringify({ tab, sel })); } catch { /* storage off */ } }, [tab, sel]);
   const list = tab === "top" ? TOP : byTrack(tab);
   const e = list[Math.min(sel, list.length - 1)];
-  const details = e.project ?? e.minor;
+  const open = () => openProjectPage(e.slug);
   const pick = (t: Tab) => { setTab(t); setSel(0); };
   const screen = e.project ? <Flow p={e.project} flows={flows} /> : <RepoScreen e={e} />;
 
@@ -73,9 +88,7 @@ export function ProjectShelf({ flows, trackStyle: ts, open, github }: Props) {
 
     <div className={"wk-console tone-" + ts[e.track].tone}>
       <div className="wk-screen" key={tab + e.key}>
-        {details
-          ? <button type="button" className="wk-screen-open" onClick={() => open(details)} aria-label={"Open details for " + e.title}>{screen}<span className="wk-screen-hint" aria-hidden="true">▶ open</span></button>
-          : screen}
+        <button type="button" className="wk-screen-open" onClick={open} aria-label={"Open the page for " + e.title}>{screen}<span className="wk-screen-hint" aria-hidden="true">▶ open</span></button>
         <div className="wk-console-copy">
           <span className="card-kind"><i aria-hidden="true" />{ts[e.track].label}{e.tag && <em>{e.tag}</em>}</span>
           {e.live && <span className="wk-badges"><span className="wk-badge is-live">● Live</span></span>}
@@ -83,9 +96,9 @@ export function ProjectShelf({ flows, trackStyle: ts, open, github }: Props) {
           <p className="feature-short">{e.short}</p>
           {e.project?.stat && <p className="stat"><strong>{e.project.stat.value}</strong><span>{e.project.stat.label}</span></p>}
           <div className="project-actions">
-            {details && <button className="btn btn-ink" onClick={() => open(details)}>{e.confidential ? "Read the brief" : "See how it works"}</button>}
+            <button className="btn btn-ink" onClick={open}>{e.confidential ? "Read the brief →" : "Open project →"}</button>
             {e.live && <a className="text-link" href={e.live} target="_blank" rel="noreferrer">Live demo ↗</a>}
-            {e.repo && <a className={details ? "text-link" : "btn btn-ink"} href={e.repo} target="_blank" rel="noreferrer">{details ? "Code ↗" : "View the code ↗"}</a>}
+            {e.repo && <a className="text-link" href={e.repo} target="_blank" rel="noreferrer">Code ↗</a>}
           </div>
         </div>
       </div>

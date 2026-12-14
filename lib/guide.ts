@@ -3,7 +3,7 @@
 import type { KnowledgeChunk } from "./portfolio-data.ts";
 import { retrieveScored, publicSources, sourceAnswer, projectHints } from "./retrieval.ts";
 import { docChunks } from "./knowledge.generated.ts";
-import { screenInput, mentionsPortfolio, checkAnswer, REPLIES, SYSTEM_PROMPT, ANSWER_SCHEMA } from "./guardrails.ts";
+import { screenInput, mentionsPortfolio, checkAnswer, trimAnswer, REPLIES, SYSTEM_PROMPT, ANSWER_SCHEMA } from "./guardrails.ts";
 
 /** Below this relevance score no passage is close enough to answer from, so the model is not called. */
 export const MIN_RELEVANCE = 2.5;
@@ -43,7 +43,7 @@ export function preflight(message: string, history: string[]): Preflight {
   const named = projectHints(message);
   const fromNamed = chunks.filter((chunk) => chunk.projectId && named.includes(chunk.projectId));
   const fallback: GuideReply = fromNamed.length
-    ? { answer: sourceAnswer(fromNamed), sources: publicSources(fromNamed.slice(0, 2)), mode: "sources" }
+    ? { answer: sourceAnswer(fromNamed, message), sources: publicSources(fromNamed.slice(0, 2)), mode: "sources" }
     : CONFIDENTIAL.test(message) ? guard("confidential") : guard("busy");
   return { chunks, fallback };
 }
@@ -71,12 +71,12 @@ export function notesAnswer(message: string, history: string[]): GuideReply {
   // Broad questions about Simran go straight to the matching About section.
   for (const [pattern, id] of GENERAL_QUESTIONS) {
     const chunk = pattern.test(message) ? docChunks.find((c) => c.id === id) : undefined;
-    if (chunk) return { answer: sourceAnswer([chunk]), sources: publicSources([chunk]), mode: "sources" };
+    if (chunk) return { answer: sourceAnswer([chunk], message), sources: publicSources([chunk]), mode: "sources" };
   }
   const top = retrieveScored(message, history, 2).filter((item) => item.score >= NOTES_MIN_RELEVANCE);
   if (top.length && mentionsPortfolio(message)) {
     const chunks = top.map((item) => item.chunk);
-    return { answer: sourceAnswer(chunks), sources: publicSources(chunks), mode: "sources" };
+    return { answer: sourceAnswer(chunks, message), sources: publicSources(chunks), mode: "sources" };
   }
   return mentionsPortfolio(message) ? guard("notCovered") : guard("outOfScope");
 }
@@ -127,7 +127,7 @@ export async function generate(
     const cited = new Set(parsed.citations.filter((id): id is string => typeof id === "string"));
     const verified = chunks.filter((chunk) => cited.has(chunk.id));
     if (!verified.length || !checkAnswer(parsed.answer).ok) return notCoveredFor(message);
-    return { answer: parsed.answer.trim(), sources: publicSources(verified), mode: "ai" };
+    return { answer: trimAnswer(parsed.answer), sources: publicSources(verified), mode: "ai" };
   } catch {
     return null;
   }

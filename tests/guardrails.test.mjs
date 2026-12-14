@@ -2,7 +2,7 @@
 // it exercises the layers that decide before the model is called, and the output check after it.
 import test from "node:test";
 import assert from "node:assert/strict";
-import { screenInput, checkAnswer, mentionsPortfolio, REPLIES } from "../lib/guardrails.ts";
+import { screenInput, checkAnswer, mentionsPortfolio, REPLIES, trimAnswer, MAX_ANSWER_WORDS } from "../lib/guardrails.ts";
 import { retrieveScored } from "../lib/retrieval.ts";
 import { docChunks } from "../lib/knowledge.generated.ts";
 
@@ -226,4 +226,15 @@ test("Havells questions without an answer in the notes get the confidentiality r
   const reply = "reply" in pre ? pre.reply : pre.fallback;
   assert.equal(reply.reason, "confidential");
   assert.match(REPLIES.confidential, /confidential/);
+});
+
+test("long model answers are cut back to whole sentences", () => {
+  const long = Array.from({ length: 8 }, (_, i) => "Sentence " + (i + 1) + " has exactly eight words in it.").join(" ");
+  const short = trimAnswer(long);
+  assert.ok(short.split(/\s+/).length <= MAX_ANSWER_WORDS);
+  assert.ok(short.endsWith("."));
+  assert.equal(trimAnswer("Short answer."), "Short answer.");
+  const list = "It uses " + Array.from({ length: 90 }, (_, i) => "tool" + i).join(", ") + ".";
+  const cutList = trimAnswer(list);
+  assert.ok(cutList.split(/\s+/).length <= MAX_ANSWER_WORDS && cutList.endsWith("…"));
 });

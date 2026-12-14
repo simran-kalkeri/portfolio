@@ -6,17 +6,18 @@ import { projects, moreProjects, type Project, type MinorProject } from "./portf
 
 export type Track = Project["track"];
 export type Entry = {
-  key: string; title: string; track: Track; short: string; tags: string[];
+  key: string; slug: string; title: string; track: Track; short: string; tags: string[];
   repo?: string; live?: string; tag?: string; confidential?: boolean;
   project?: Project; minor?: MinorProject;
 };
 const GH = "https://github.com/simran-kalkeri/";
 
-const featured: Entry[] = projects.map((p) => ({ key: p.id, title: p.title, track: p.track, short: p.short, tags: p.stack.slice(0, 4),
+type Draft = Omit<Entry, "slug">;
+const featured: Draft[] = projects.map((p) => ({ key: p.id, title: p.title, track: p.track, short: p.short, tags: p.stack.slice(0, 4),
   repo: p.repository && GH + p.repository, live: p.live, tag: p.context, project: p }));
-const minor: Entry[] = moreProjects.map((m) => ({ key: m.title, title: m.title, track: m.track, short: m.note, tags: (m.stack ?? []).slice(0, 4),
+const minor: Draft[] = moreProjects.map((m) => ({ key: m.title, title: m.title, track: m.track, short: m.note, tags: (m.stack ?? []).slice(0, 4),
   repo: m.repository && GH + m.repository, tag: m.tag, confidential: !!m.confidential, minor: m }));
-const fromGitHub: Entry[] = [
+const fromGitHub: Draft[] = [
   { key: "e-commerce-website", title: "E-commerce Store", track: "Software", short: "MERN store with cart, orders, product variants, live updates over Socket.IO and an admin analytics dashboard.", tags: ["MERN", "MongoDB", "Socket.IO", "Recharts"], repo: GH + "e-commerce-website" },
   { key: "inventory-management-system", title: "Inventory Management", track: "Software", short: "MERN inventory app with admin and user roles, JWT cookie auth, stock-status badges, purchases and invoices.", tags: ["MERN", "Express", "JWT", "MongoDB"], repo: GH + "inventory-management-system" },
   { key: "task-tracker", title: "Task Tracker", track: "Software", short: "MERN task tracker with an Express REST API, a Docker Compose setup and GitHub Actions CI.", tags: ["MERN", "Express", "Docker", "GitHub Actions"], repo: GH + "task-tracker" },
@@ -25,6 +26,10 @@ const fromGitHub: Entry[] = [
   { key: "portfolio", title: "This portfolio", track: "Software", short: "This site: a pixel-art portfolio with a project explorer and a chatbot that answers from my project notes.", tags: ["React", "RAG", "Guardrails", "Cloudflare Workers"], repo: GH + "portfolio", live: "https://simran-kalkeri.github.io/portfolio/" },
 ];
 
-export const ALL: Entry[] = [...featured, ...minor, ...fromGitHub];
-export const TOP: Entry[] = featured;
+const slugify = (s: string) => s.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+export const ALL: Entry[] = [...featured, ...minor, ...fromGitHub].map((e) => ({ ...e, slug: slugify(e.key) }));
+export const TOP: Entry[] = ALL.filter((e) => e.project);
+export const bySlug = (slug: string) => ALL.find((e) => e.slug === slug);
+/** Projects the guide's notes cover: the featured ones and the smaller ones, except confidential work. */
+export const hasNotes = (e: Entry) => !!e.project || (!!e.minor && !e.confidential);
 export const byTrack = (t: Track) => ALL.filter((e) => e.track === t);

@@ -57,3 +57,18 @@ test("the notes fallback quotes passages, not titles or IDs", () => {
   assert.ok(answer.length > 40);
   assert.ok(!answer.includes("smart-helmet:"));
 });
+
+test("the notes fallback stays short and picks sentences that match the question", () => {
+  const question = "How does the smart helmet detect a crash?";
+  const answer = sourceAnswer(retrieve(question), question);
+  assert.ok(answer.split(/\s+/).length <= 75, answer);
+  assert.match(answer, /crash|impact|accelerat|fall/i);
+});
+
+test("the notes fallback does not repeat the same point twice", () => {
+  const question = "How does Modernizer Agent work?";
+  const answer = sourceAnswer(retrieve(question), question);
+  const sentences = answer.split(/(?<=[.!?])\s+/);
+  const firstWords = sentences.map((s) => s.split(/\s+/).slice(2, 9).join(" "));
+  assert.equal(new Set(firstWords).size, firstWords.length, answer);
+});

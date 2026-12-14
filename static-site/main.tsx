@@ -5,6 +5,7 @@ import { createRoot } from "react-dom/client";
 import "../app/globals.css";
 import "../app/pixel-theme.css";
 import "../app/landing.css";
+import "../app/project-page.css";
 import Page from "../app/page.tsx";
 import { notesAnswer } from "../lib/guide.ts";
 import { validateChatPayload } from "../lib/retrieval.ts";

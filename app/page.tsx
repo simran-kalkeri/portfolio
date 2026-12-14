@@ -1,32 +1,14 @@
 "use client";
-import { useEffect, useRef, useState } from "react";
-import { ArrowUpRight, BookOpen, Check, Moon, Sun, CodeXml, Copy, Mail, Cpu, Database, BrainCircuit, LayoutGrid, MessageCircle, Play, Send, X } from "lucide-react";
+import { useEffect, useRef, useState, useSyncExternalStore } from "react";
+import { ArrowUpRight, Check, Moon, Sun, CodeXml, Copy, Mail, MessageCircle, Play, Send, X } from "lucide-react";
+import { trackStyle, flows, Thread, type ChatResponse, type Message } from "../components/shared";
 import { HeroScene, HeroCritters } from "../components/landing/hero-scene";
 import { ProjectShelf } from "../components/landing/project-shelf";
+import ProjectPage from "../components/project/project-page";
+import { currentProjectSlug } from "../components/project/nav";
 import { initPixelTheme, setThemeMode, currentMode, type ThemeMode } from "../lib/pixel-theme";
 import { profile, skillGroups, repositoryUrl, sourceUrl, type MinorProject, type Project } from "../lib/portfolio-data";
 
-type Source = { id: string; title: string; url: string };
-type ChatResponse = { answer: string; error?: string; sources?: Source[]; mode?: string; notice?: string };
-type Message = { id: string; role: "user" | "assistant"; text: string; sources?: Source[]; mode?: string; notice?: string };
-type Track = Project["track"];
-
-/* One colour per kind of work, taken from the illustration's paint streaks. */
-const trackStyle: Record<Track, { tone: string; label: string; Icon: typeof Cpu }> = {
-  "Data": { tone: "mustard", label: "Data", Icon: Database },
-  "AI / ML": { tone: "pink", label: "AI / ML", Icon: BrainCircuit },
-  "Software": { tone: "teal", label: "Software", Icon: LayoutGrid },
-  "IoT": { tone: "crimson", label: "Hardware", Icon: Cpu },
-};
-
-const flows: Record<Project["visual"], string[]> = {
-  cobot: ["Read repo", "Understand", "Question", "Evaluate", "Faculty review"],
-  echolens: ["Ingest", "Enrich", "Find themes", "Spot spikes", "Ask analyst"],
-  webvla: ["See page", "Ground element", "Act", "Next step"],
-  reconciliation: ["Ingest", "Match", "Review", "Report"],
-  helmet: ["Sense", "MQTT", "Alert", "Dashboard"],
-  synapse: ["Diagnose", "Retrieve", "Explain", "Animate"],
-};
 
 const suggestions = ["What do you build?", "Show me AI projects", "How does the smart helmet work?", "What's your tech stack?"];
 const sectionTeasers = {
@@ -60,20 +42,20 @@ function DemoFrame({ project }: { project: Project }) {
   </div>;
 }
 
-function Thread({ messages, loading, endRef }: { messages: Message[]; loading: boolean; endRef: React.RefObject<HTMLDivElement | null> }) {
-  return <div className="thread" aria-live="polite" aria-relevant="additions">
-    {messages.map(m => <div className={"bubble " + m.role} key={m.id}>
-      <span className="sr-only">{m.role === "user" ? "You: " : "Guide: "}</span>
-      <p>{m.text}</p>
-      {m.sources && m.sources.length > 0 && <div className="sources">{m.sources.map(s => <a href={s.url} target="_blank" rel="noreferrer" key={s.id}><BookOpen size={13} />{s.title}</a>)}</div>}
-      {m.notice && <small>{m.notice}</small>}
-    </div>)}
-    {loading && <div className="bubble assistant typing" role="status"><span className="sr-only">Looking through the project notes</span><i /><i /><i /></div>}
-    <div ref={endRef} />
-  </div>;
+
+function onAddressChange(notify: () => void) {
+  addEventListener("popstate", notify); addEventListener("app-navigate", notify);
+  return () => { removeEventListener("popstate", notify); removeEventListener("app-navigate", notify); };
 }
 
+/** Shows a project's page when the address has ?project=<slug>, the home page otherwise. */
 export default function Portfolio() {
+  // The server has no address to read, so it renders the home page; the client switches on hydration.
+  const slug = useSyncExternalStore(onAddressChange, currentProjectSlug, () => null);
+  return slug ? <ProjectPage key={slug} slug={slug} /> : <Home />;
+}
+
+function Home() {
   const [selected, setSelected] = useState<Project | MinorProject | null>(null);
   const [panelOpen, setPanelOpen] = useState(false);
   const [greeted, setGreeted] = useState(false);
@@ -216,7 +198,7 @@ export default function Portfolio() {
           <p className="work-sub">Start with my top six, or browse everything by area. Pick a cartridge to load it.</p>
         </div>
 
-        <ProjectShelf flows={flows} trackStyle={trackStyle} open={p => setSelected(p)} github={profile.github} />
+        <ProjectShelf flows={flows} trackStyle={trackStyle} github={profile.github} />
       </section>
 
       <section className="contact" id="contact" aria-labelledby="contact-title">

@@ -118,8 +118,48 @@ export function publicSources(chunks: KnowledgeChunk[]) {
 }
 
 /** Used when the language model is unavailable: quote the best passage directly. */
-export function sourceAnswer(chunks: KnowledgeChunk[]): string {
-  return chunks.slice(0, 2).map((chunk) => chunk.text).join("\n\n");
+/** Longest notes-only answer, in words. Keeps quoted answers short enough to read in a chat bubble. */
+export const SOURCE_ANSWER_WORDS = 60;
+
+/**
+ * Notes-only answer: a few sentences from the best passages, capped at about SOURCE_ANSWER_WORDS words.
+ * Sentences are ranked by the question words they share, ignoring words found in most sentences
+ * (such as the project's name), with a small lift for a passage's opening sentence and for higher-ranked
+ * passages. Broad questions ("how does it work?") start from the project summary when it was retrieved.
+ * The picked sentences are returned in their original order.
+ */
+/** Question words too generic to pick a sentence by ("how does it work?" is a broad question). */
+const GENERIC_ASK = new Set(["work", "works", "working", "use", "uses", "used", "build", "built", "made", "make", "tell", "explain", "project", "simran"]);
+
+export function sourceAnswer(chunks: KnowledgeChunk[], question = ""): string {
+  const top = chunks.slice(0, 3);
+  const sentences = top.flatMap((chunk, c) => chunk.text
+    .split(/\n+|(?<=[.!?])\s+(?=["“(]?[A-Z0-9])/)
+    .map((s) => s.replace(/^[-*•]\s*/, "").trim())
+    .filter((s) => s.split(/\s+/).length >= 4)
+    .map((text, i) => ({ text, c, i, words: new Set(tokenize(text)) })));
+  if (!sentences.length) return top[0]?.text ?? "";
+  const common = (t: string) => sentences.filter((s) => s.words.has(t)).length > sentences.length / 2;
+  const asked = [...new Set(tokenize(question))].filter((t) => !GENERIC_ASK.has(t) && !common(t) && !projectHints(t).length);
+  const summary = top.findIndex((chunk) => chunk.id.endsWith(":summary"));
+  const score = (s: (typeof sentences)[number]) => asked.length
+    ? asked.filter((t) => s.words.has(t)).length + (s.i === 0 ? 0.5 : 0) + (2 - s.c) * 0.2
+    : (s.c === Math.max(summary, 0) ? 10 - s.i : -s.c * 10 - s.i);
+  const ranked = [...sentences].sort((x, y) => score(y) - score(x));
+  const picked: typeof sentences = [];
+  let words = 0;
+  // Notes often restate a point in two passages; a sentence sharing most of its words with one already picked is skipped.
+  const repeats = (s: (typeof sentences)[number]) => picked.some((p) => {
+    const shared = [...s.words].filter((w) => p.words.has(w)).length;
+    return shared / Math.min(s.words.size, p.words.size) > 0.6;
+  });
+  for (const s of ranked) {
+    const n = s.text.split(/\s+/).length;
+    if (picked.length && (words + n > SOURCE_ANSWER_WORDS || repeats(s))) continue;
+    picked.push(s); words += n;
+    if (words >= SOURCE_ANSWER_WORDS * 0.6 || picked.length === 3) break;
+  }
+  return picked.sort((x, y) => x.c - y.c || x.i - y.i).map((s) => s.text).join(" ");
 }
 
 export function validateChatPayload(value: unknown): { message: string; history: string[] } | null {
