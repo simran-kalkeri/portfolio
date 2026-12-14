@@ -242,3 +242,7 @@ html.theme-pixel[data-palette="forest"] .pp-footer { position: relative; color: 
   border-top: 4px solid; border-image: linear-gradient(#f0d987, #f0d987) 1 / 4px 0 0 / 0 100vmax;
   box-shadow: 0 0 0 100vmax #0d0c0a; clip-path: inset(-4px -100vmax -100vmax); }
 html.theme-pixel[data-palette="forest"] .pp-footer a { color: #f0d987; }
+/* Dark mode project page footer: a see-through green band with a bright top edge, so the rain still shows through. */
+html.theme-pixel[data-palette="matrix"] .pp-footer { position: relative; color: #00ff41; background: rgba(0, 59, 16, .45);
+  border-top: 3px solid; border-image: linear-gradient(#00ff41, #00ff41) 1 / 3px 0 0 / 0 100vmax;
+  box-shadow: 0 0 0 100vmax rgba(0, 59, 16, .45); clip-path: inset(-3px -100vmax -100vmax); }
