@@ -7,6 +7,13 @@ import imageio_ffmpeg
 W, H, FPS, DUR = 1280, 720, 30, 30.0
 INK = (13, 12, 10); FRAME = (48, 47, 43); CREAM = (241, 230, 210); YELLOW = (240, 217, 135)
 RED = (191, 45, 12); GREY = (150, 146, 134); NOTE = (206, 200, 182); GREEN = (120, 200, 120); PANEL = (22, 21, 18)
+BLUSH = (242, 213, 207)
+# Each area's accent, matching its colour on the site in light mode (Data butter yellow, AI / ML pale pink,
+# Software cream, Hardware the board red, since its own dark grey would vanish on the dark video).
+TONES = {"Data": YELLOW, "AI / ML": BLUSH, "Software": CREAM, "Hardware": RED}
+_accent = [YELLOW]
+def set_tone(track): _accent[0] = TONES[track]
+def ACC(): return _accent[0]
 
 FONTS = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "node_modules", "@fontsource")
 def _font(family, size): return ImageFont.truetype(os.path.join(FONTS, family, "files", f"{family}-latin-400-normal.woff"), size)
@@ -34,19 +41,19 @@ def background(d, t):
 
 def header(d, title, label, t):
     k = prog(t, 0, 0.4)
-    text(d, (64, 48), title.upper(), PIX(14), mix(INK, YELLOW, k))
+    text(d, (64, 48), title.upper(), PIX(14), mix(INK, ACC(), k))
     text(d, (W - 64, 48), label, PIX(14), mix(INK, GREY, k), "ra")
     d.rectangle([64, 76, 64 + int((W - 128) * k), 79], fill=FRAME)
 
-def chips(d, labels, y, t, start, size=30, center=True, x0=64):
+def chips(d, labels, y, t, start, size=30, center=True, x0=64, filled=False):
     widths = [len(c) * size // 2 + 40 for c in labels]
     x = W // 2 - (sum(widths) + 16 * (len(labels) - 1)) // 2 if center else x0
     for i, (c, w) in enumerate(zip(labels, widths)):
         k = prog(t, start + i * 0.12, 0.3)
         if k > 0:
             yy = y + int(20 * (1 - k))
-            box(d, x, yy, w, 44, fill=mix(INK, FRAME, k), outline=mix(INK, CREAM, k), shadow=False, border=2)
-            text(d, (x + w // 2, yy + 22), c, VT(size), mix(INK, CREAM, k), "mm")
+            box(d, x, yy, w, 44, fill=mix(INK, ACC() if filled else FRAME, k), outline=INK if filled else mix(INK, CREAM, k), shadow=filled, border=2)
+            text(d, (x + w // 2, yy + 22), c, VT(size), INK if filled else mix(INK, CREAM, k), "mm")
         x += w + 16
 
 def render(scenes, out, sample_frames_dir=None):
