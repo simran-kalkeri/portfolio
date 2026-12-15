@@ -110,6 +110,7 @@ export const projects: Project[] = [
     repository: "payment-reconciliation-engine",
     stat: { value: "12,248 / 12,260", label: "true pairs matched on the benchmark, with zero false links" },
     visual: "reconciliation",
+    video: "videos/payment-reconciliation.mp4",
   },
   {
     id: "smart-helmet",
