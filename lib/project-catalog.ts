@@ -20,7 +20,7 @@ type Draft = Omit<Entry, "slug">;
 const featured: Draft[] = projects.map((p) => ({ key: p.id, title: p.title, track: p.track, short: p.short, tags: p.stack.slice(0, 4),
   repo: p.repository && GH + p.repository, live: p.live, tag: p.context, project: p }));
 const minor: Draft[] = moreProjects.map((m) => ({ key: m.title, title: m.title, track: m.track, short: m.note, tags: (m.stack ?? []).slice(0, 4),
-  repo: m.repository && GH + m.repository, tag: m.tag, confidential: !!m.confidential, minor: m }));
+  repo: m.repository && GH + m.repository, tag: m.tag, confidential: !!m.confidential, minor: m, video: m.video }));
 const fromGitHub: Draft[] = [
   { key: "e-commerce-website", notes: true, title: "E-commerce Store", track: "Software", short: "MERN store with cart, orders, product variants, live updates over Socket.IO and an admin analytics dashboard.", tags: ["MERN", "MongoDB", "Socket.IO", "Recharts"], repo: GH + "e-commerce-website" },
   { key: "inventory-management-system", notes: true, title: "Inventory Management", track: "Software", short: "MERN inventory app with admin and user roles, JWT cookie auth, stock-status badges, purchases and invoices.", tags: ["MERN", "Express", "JWT", "MongoDB"], repo: GH + "inventory-management-system" },

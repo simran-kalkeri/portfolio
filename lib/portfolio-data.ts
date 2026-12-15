@@ -25,6 +25,8 @@ export type MinorProject = {
   /** Confidential work shows only its problem statement and objectives. */
   confidential?: boolean;
   objectives?: string[];
+  /** Demo video under public/, as a relative path like videos/x.mp4. */
+  video?: string;
 };
 
 export const profile = {
@@ -173,7 +175,7 @@ export const moreProjects: MinorProject[] = [
   { title: "Kintsugi Search Engine", note: "E-commerce search and recommendations with fuzzy matching, ranking and a query parser.", track: "Data", tag: "KnitSpace internship", repository: "search-engine",
     overview: "E-commerce search and information-retrieval work from an internship: a structured query parser for exact phrases, filters and numeric comparisons, and a search engine with inverted indexing, fuzzy matching, ranking and recommendations.",
     stack: ["Python", "Flask", "Streamlit", "Pandas"] },
-  { title: "TouristGuardian", note: "Tourist safety, SOS handling and on-chain identity.", track: "Software", tag: "SIH 2025", repository: "tourist-guardian",
+  { title: "TouristGuardian", note: "Tourist safety, SOS handling and on-chain identity.", track: "Software", tag: "SIH 2025", repository: "tourist-guardian", video: "videos/tourist-guardian.mp4",
     overview: "A tourist safety and incident-response system: every tourist gets a tamper-proof on-chain ID, a live map tracks movement through an IoT simulation, and SOS alerts reach responders.",
     stack: ["React", "Node.js", "Express", "MongoDB", "Solidity", "Leaflet"] },
 ];
