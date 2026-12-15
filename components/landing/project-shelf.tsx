@@ -42,7 +42,7 @@ function VideoScreen({ e, src }: { e: Entry; src: string }) {
   const [reduce] = useState(() => matchMedia("(prefers-reduced-motion: reduce)").matches);
   return <div className="wf wk-video">
     <div className="frame-bar" aria-hidden="true"><i /><i /><i /><span>{e.title}</span></div>
-    <video src={src} muted playsInline loop autoPlay={!reduce} preload="metadata" aria-label={"Demo of " + e.title} />
+    <div className="wk-video-box"><video src={src} muted playsInline loop autoPlay={!reduce} preload="metadata" aria-label={"Demo of " + e.title} /></div>
   </div>;
 }
 
