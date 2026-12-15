@@ -37,6 +37,15 @@ export function Flow({ p, flows }: { p: Project; flows: Props["flows"] }) {
   </div>;
 }
 
+/** The project's demo video, playing muted in the window (still, with controls, for reduced motion). */
+function VideoScreen({ e, src }: { e: Entry; src: string }) {
+  const [reduce] = useState(() => matchMedia("(prefers-reduced-motion: reduce)").matches);
+  return <div className="wf wk-video">
+    <div className="frame-bar" aria-hidden="true"><i /><i /><i /><span>{e.title}</span></div>
+    <video src={src} muted playsInline loop autoPlay={!reduce} preload="metadata" aria-label={"Demo of " + e.title} />
+  </div>;
+}
+
 /** For projects without a workflow: their README line and topics, or a lock for confidential work. */
 function RepoScreen({ e }: { e: Entry }) {
   return <div className="wf wk-repo">
@@ -78,7 +87,8 @@ export function ProjectShelf({ flows, trackStyle: ts, github }: Props) {
   const e = list[Math.min(sel, list.length - 1)];
   const open = () => openProjectPage(e.slug);
   const pick = (t: Tab) => { setTab(t); setSel(0); };
-  const screen = e.project ? <Flow p={e.project} flows={flows} /> : <RepoScreen e={e} />;
+  const video = e.confidential ? undefined : e.project?.video ?? e.video;
+  const screen = video ? <VideoScreen e={e} src={video} /> : e.project ? <Flow p={e.project} flows={flows} /> : <RepoScreen e={e} />;
 
   return <div className="wk-carts">
     <div className="wk-tabs" role="tablist" aria-label="Project areas">
