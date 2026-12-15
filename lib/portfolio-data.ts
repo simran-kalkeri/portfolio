@@ -54,6 +54,7 @@ export const projects: Project[] = [
     stack: ["FastAPI", "Next.js", "React", "TypeScript", "SQLAlchemy", "Alembic", "SQLite", "Ollama", "GitPython"],
     stat: { value: "7", label: "subject engines, from data structures to networks" },
     visual: "cobot",
+    video: "videos/cobot.mp4",
     context: "In development",
   },
   {
