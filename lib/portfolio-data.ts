@@ -130,6 +130,7 @@ export const projects: Project[] = [
     stack: ["ESP32", "C++", "MQTT", "React Native", "Node.js", "Next.js", "MongoDB", "TensorFlow Lite"],
     repository: "smart-helmet-system",
     visual: "helmet",
+    video: "videos/smart-helmet.mp4",
   },
   {
     id: "synapse-ai-tutor",
