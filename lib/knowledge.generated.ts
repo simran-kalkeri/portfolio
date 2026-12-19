@@ -1672,6 +1672,182 @@ export const docChunks: KnowledgeChunk[] = [
     ]
   },
   {
+    "id": "kairos:summary",
+    "title": "Kairos — Summary",
+    "text": "Kairos is a planner, built by Simran, that learns how long your work really takes. You give it tasks with your own time estimates, deadlines and dependencies, plus the hours you are free each week. It times your work, learns how far off your estimates usually are for each kind of task, plans the corrected work into your free time, and shows which deadlines are at risk. It is a MERN app that uses no LLM: every number comes from statistics and scheduling formulas that can be checked. A live demo runs the whole app in the browser on a sample student's week.",
+    "url": "https://github.com/simran-kalkeri/kairos",
+    "tags": [
+      "Kairos",
+      "Summary"
+    ],
+    "projectId": "kairos"
+  },
+  {
+    "id": "kairos:why-simran-built-it",
+    "title": "Kairos — Why Simran built it",
+    "text": "Kairos started as Simran's basic MERN task tracker, called Task Tracker, and was rebuilt as Kairos in December 2026. The rebuild turned a simple to-do list into a planner that answers a harder question: given how long your work really takes, will it fit into your free time before the deadlines?",
+    "url": "https://github.com/simran-kalkeri/kairos",
+    "tags": [
+      "Kairos",
+      "Why Simran built it"
+    ],
+    "projectId": "kairos"
+  },
+  {
+    "id": "kairos:the-problem",
+    "title": "Kairos — The problem",
+    "text": "Kairos addresses the gap between how long people think work will take and how long it does take. A plan made from raw estimates can look safe while a deadline is already at risk. In the Kairos sample week, a student's open work adds up to 8 h 10 min at their own estimates and finishes on Friday evening. At the pace learned from their 28 finished tasks, the same work is 10 h 14 min and runs until Saturday.",
+    "url": "https://github.com/simran-kalkeri/kairos",
+    "tags": [
+      "Kairos",
+      "The problem"
+    ],
+    "projectId": "kairos"
+  },
+  {
+    "id": "kairos:how-it-works-1",
+    "title": "Kairos — How it works",
+    "text": "Kairos works like this:\n1. The user adds tasks with a category (such as assignment, reading, coding or lab), an estimate, an optional deadline and any tasks it depends on, and sets their weekly free-time windows.\n2. A built-in timer records the time spent, or time is logged by hand. Tasks move through Open, In Progress and Done, and a task can't be started or finished while something it depends on is unfinished.\n3. Kairos learns a correction factor for each category from finished tasks. In the sample data, assignments take 1.43 times the estimate, coding 1.25 times and reading 1.20 times.\n4. It plans the corrected work into the free-time windows in the user's timezone, with prerequisites first and the most urgent deadlines next, and draws the plan as a weekly timetable.\n5. It simulates 2,000 possible weeks and reports, for each task with a deadline, the chance of missing it and the time by which it is done in 9 runs out of 10.",
+    "url": "https://github.com/simran-kalkeri/kairos",
+    "tags": [
+      "Kairos",
+      "How it works"
+    ],
+    "projectId": "kairos"
+  },
+  {
+    "id": "kairos:how-it-works-2",
+    "title": "Kairos — How it works",
+    "text": "6. The user can commit to a plan, and Kairos later lists every task that now finishes later than committed, and by how much.",
+    "url": "https://github.com/simran-kalkeri/kairos",
+    "tags": [
+      "Kairos",
+      "How it works"
+    ],
+    "projectId": "kairos"
+  },
+  {
+    "id": "kairos:architecture",
+    "title": "Kairos — Architecture",
+    "text": "Kairos has a planning engine, an API and a web app.\n- Engine (backend/src/engine/): plain JavaScript with no database or framework code. It covers estimation, free-time windows and timezones, the dependency graph, scheduling and deadline risk.\n- Backend: an Express 5 API with Mongoose models for tasks, work sessions, settings and plan snapshots, and routes for tasks, the timer, the plan, insights and settings.\n- Frontend: React 19 with Vite, with Plan, Tasks, Insights and Settings views, light and dark themes and hand-built SVG charts.\n- Demo mode: the same frontend, with the API calls answered in the browser by the same planning engine. Data stays in the browser's local storage.\n- GitHub Actions runs the tests, checks that the evaluation results reproduce, builds the Docker images, and publishes the project site and demo.",
+    "url": "https://github.com/simran-kalkeri/kairos",
+    "tags": [
+      "Kairos",
+      "Architecture"
+    ],
+    "projectId": "kairos"
+  },
+  {
+    "id": "kairos:key-design-decisions",
+    "title": "Kairos — Key design decisions",
+    "text": "- Kairos uses statistics and scheduling algorithms instead of an LLM, so every number can be traced to a formula and tested.\n- Estimation bias is learned per category from the log of actual over estimated time. Each category is pulled towards the user's overall pace, so one odd task can't swing the multiplier and a new category starts from the overall pace.\n- Planning starts from earliest-deadline-first with modified deadlines: a task must finish early enough for the tasks waiting on it to finish too. A local search then moves single tasks and keeps only strict improvements, so the result is never worse than the starting order.\n- Deadline risk comes from a Monte Carlo simulation with a seeded random generator, so the same tasks always give the same numbers.\n- The engine is separate from the database and the framework, which is what lets the demo run the real planner in the browser.",
+    "url": "https://github.com/simran-kalkeri/kairos",
+    "tags": [
+      "Kairos",
+      "Key design decisions"
+    ],
+    "projectId": "kairos"
+  },
+  {
+    "id": "kairos:results-and-evaluation",
+    "title": "Kairos — Results and evaluation",
+    "text": "Kairos's scheduler is checked against brute force on random instances of 2 to 6 tasks. On maximum lateness with no minimum block length it matched the best possible order on all 500 instances. On the full comparison, earliest-deadline-first with local search matched the best order in 99.7% of instances, against 91.9% for earliest-deadline-first alone (91.3% with a 25-minute minimum block).\n\nKairos's estimates and risk forecasts were measured on simulated users, not real people: 300 users with 60 tasks each, with biases that differ by category and drift over time. Over 18,000 predictions, 42.2% of Kairos's corrected estimates were within 25% of the actual time, against 30.6% for raw estimates, and the median error fell from a factor of 1.49 to 1.31. Over 4,800 deadline forecasts, Kairos had a Brier score of 0.140, against 0.419 for a plain plan from raw estimates (lower is better).\n\nKairos has 37 engine tests, 22 API tests and 20 frontend tests.",
+    "url": "https://github.com/simran-kalkeri/kairos",
+    "tags": [
+      "Kairos",
+      "Results and evaluation"
+    ],
+    "projectId": "kairos"
+  },
+  {
+    "id": "kairos:tech-stack",
+    "title": "Kairos — Tech stack",
+    "text": "- React 19 and Vite: the Kairos frontend, with plain CSS and hand-built SVG charts.\n- Node.js 24 and Express 5: the API.\n- MongoDB with Mongoose 8: tasks, work sessions, settings and plan snapshots.\n- Plain JavaScript with no dependencies: the planning engine.\n- Vitest, Supertest, mongodb-memory-server and Testing Library: tests.\n- Docker, Docker Compose and GitHub Actions: containers, CI and publishing the demo.",
+    "url": "https://github.com/simran-kalkeri/kairos",
+    "tags": [
+      "Kairos",
+      "Tech stack"
+    ],
+    "projectId": "kairos"
+  },
+  {
+    "id": "kairos:next-steps",
+    "title": "Kairos — Next steps",
+    "text": "Next steps for Kairos, from its README roadmap, are collecting real usage data and reporting the same metrics on it, optional accounts, calendar import to subtract meetings and classes from free time, and giving recent tasks more weight so the model adapts faster.",
+    "url": "https://github.com/simran-kalkeri/kairos",
+    "tags": [
+      "Kairos",
+      "Next steps"
+    ],
+    "projectId": "kairos"
+  },
+  {
+    "id": "kairos:links",
+    "title": "Kairos — Links",
+    "text": "- Repository: https://github.com/simran-kalkeri/kairos\n- Project site: https://simran-kalkeri.github.io/kairos/\n- Live demo: https://simran-kalkeri.github.io/kairos/app/",
+    "url": "https://github.com/simran-kalkeri/kairos",
+    "tags": [
+      "Kairos",
+      "Links"
+    ],
+    "projectId": "kairos"
+  },
+  {
+    "id": "kairos:frequently-asked-questions-1",
+    "title": "Kairos — What is Kairos?",
+    "text": "A planner by Simran that learns how long your work really takes, fits it into your free time and flags deadlines at risk.",
+    "url": "https://github.com/simran-kalkeri/kairos",
+    "tags": [
+      "Kairos",
+      "faq"
+    ],
+    "projectId": "kairos"
+  },
+  {
+    "id": "kairos:frequently-asked-questions-2",
+    "title": "Kairos — What happened to Task Tracker?",
+    "text": "Task Tracker was rebuilt and renamed Kairos in December 2026. The first version was a basic MERN task tracker.",
+    "url": "https://github.com/simran-kalkeri/kairos",
+    "tags": [
+      "Kairos",
+      "faq"
+    ],
+    "projectId": "kairos"
+  },
+  {
+    "id": "kairos:frequently-asked-questions-3",
+    "title": "Kairos — Does Kairos use AI?",
+    "text": "Kairos uses no LLM. It learns from the user's own history with statistics and plans with scheduling algorithms.",
+    "url": "https://github.com/simran-kalkeri/kairos",
+    "tags": [
+      "Kairos",
+      "faq"
+    ],
+    "projectId": "kairos"
+  },
+  {
+    "id": "kairos:frequently-asked-questions-4",
+    "title": "Kairos — Can I try Kairos?",
+    "text": "Yes. The live demo at https://simran-kalkeri.github.io/kairos/app/ runs the whole app in the browser on a sample week, and nothing typed there leaves the device.",
+    "url": "https://github.com/simran-kalkeri/kairos",
+    "tags": [
+      "Kairos",
+      "faq"
+    ],
+    "projectId": "kairos"
+  },
+  {
+    "id": "kairos:frequently-asked-questions-5",
+    "title": "Kairos — How does Kairos know a deadline is at risk?",
+    "text": "It simulates the planned work 2,000 times using the user's own variability and reports the share of runs in which the task finishes late.",
+    "url": "https://github.com/simran-kalkeri/kairos",
+    "tags": [
+      "Kairos",
+      "faq"
+    ],
+    "projectId": "kairos"
+  },
+  {
     "id": "kintsugi-search:summary",
     "title": "Kintsugi Search Engine and Mini Parser — Summary",
     "text": "The Kintsugi Search Engine is an e-commerce product search and recommendation system built in Python during Simran's 2025 internship at KnitSpace, together with a smaller companion tool called Mini Parser. Mini Parser filters product data with structured queries such as brand:\"Sony\" or price<5000. The Kintsugi engine takes the idea of kintsugi (repairing broken pottery with gold) and applies it to search: misspelled, partial or incomplete queries are repaired and used, not thrown away. It combines an inverted index, fuzzy matching, semantic vector search, graph-based ranking and click-based recommendations behind a command-line tool and a Flask web UI.",
@@ -3518,138 +3694,6 @@ export const docChunks: KnowledgeChunk[] = [
       "faq"
     ],
     "projectId": "synapse-ai-tutor"
-  },
-  {
-    "id": "task-tracker:summary",
-    "title": "Task Tracker — Summary",
-    "text": "Task Tracker is a small full-stack MERN app built by Simran. Users add tasks with a title and description, move each one through Open, In Progress and Done, and delete it when finished. It is a compact, end-to-end example of a React frontend talking to an Express and MongoDB REST API, with Docker images for both services and a GitHub Actions CI pipeline.",
-    "url": "https://github.com/simran-kalkeri/task-tracker",
-    "tags": [
-      "Task Tracker",
-      "Summary"
-    ],
-    "projectId": "task-tracker"
-  },
-  {
-    "id": "task-tracker:why-simran-built-it",
-    "title": "Task Tracker — Why Simran built it",
-    "text": "Simran built Task Tracker as a compact, end-to-end example of the full MERN workflow: a React frontend, an Express and MongoDB REST API, Docker images for both services wired together with Docker Compose, and a GitHub Actions pipeline that builds everything on every push.",
-    "url": "https://github.com/simran-kalkeri/task-tracker",
-    "tags": [
-      "Task Tracker",
-      "Why Simran built it"
-    ],
-    "projectId": "task-tracker"
-  },
-  {
-    "id": "task-tracker:how-it-works",
-    "title": "Task Tracker — How it works",
-    "text": "Task Tracker works like this:\n1. The user types a task title (required) and an optional description and clicks Add Task. The frontend sends a POST request to the /tasks API, and the list refreshes.\n2. Each task card shows its status with Next Status and Delete buttons.\n3. Next Status sends a PUT request that moves the task from Open to In Progress to Done, then back to Open.\n4. Delete sends a DELETE request and removes the task.\n5. The backend stores tasks in MongoDB through a Mongoose model with timestamps and a status field that only accepts Open, In Progress or Done.",
-    "url": "https://github.com/simran-kalkeri/task-tracker",
-    "tags": [
-      "Task Tracker",
-      "How it works"
-    ],
-    "projectId": "task-tracker"
-  },
-  {
-    "id": "task-tracker:architecture",
-    "title": "Task Tracker — Architecture",
-    "text": "Task Tracker has two services.\n- Backend (backend/src/): app.js sets up the Express app, connects to MongoDB and mounts /tasks; models/task.js defines title, description and status; routes/tasks.js holds the create, read, update and delete routes.\n- Frontend (frontend/src/): App.js lays out the page and refreshes the list after a task is added; TaskForm.js creates tasks; TaskList.js lists tasks, cycles their status and deletes them. Axios makes the API calls.\n- docker-compose.yml runs the backend on port 5000 and the frontend on port 3000. The frontend image builds the React app and serves it with serve.\n- .github/workflows/ci.yml runs on pushes and pull requests to main.",
-    "url": "https://github.com/simran-kalkeri/task-tracker",
-    "tags": [
-      "Task Tracker",
-      "Architecture"
-    ],
-    "projectId": "task-tracker"
-  },
-  {
-    "id": "task-tracker:key-design-decisions",
-    "title": "Task Tracker — Key design decisions",
-    "text": "- Task Tracker's frontend reads its API address from REACT_APP_API_URL, so it can point at a local or a hosted backend.\n- The task status is an enum checked by the Mongoose model, so only Open, In Progress or Done can be stored.\n- Each service has its own Dockerfile, and Docker Compose wires them together so the whole app starts with one command.\n- CI uses Node 20 and a MongoDB service container, installs both apps, runs the backend test step, builds the frontend and runs docker compose build.",
-    "url": "https://github.com/simran-kalkeri/task-tracker",
-    "tags": [
-      "Task Tracker",
-      "Key design decisions"
-    ],
-    "projectId": "task-tracker"
-  },
-  {
-    "id": "task-tracker:tech-stack",
-    "title": "Task Tracker — Tech stack",
-    "text": "- React 19 (Create React App) and Axios: the Task Tracker frontend.\n- Node.js 20 and Express 5: the REST API.\n- MongoDB with Mongoose 8: task storage.\n- Docker and Docker Compose: container images for the backend and frontend.\n- GitHub Actions: CI on pushes and pull requests to main.\n- Jest and Supertest: backend testing.\n- nodemon: development server.",
-    "url": "https://github.com/simran-kalkeri/task-tracker",
-    "tags": [
-      "Task Tracker",
-      "Tech stack"
-    ],
-    "projectId": "task-tracker"
-  },
-  {
-    "id": "task-tracker:links",
-    "title": "Task Tracker — Links",
-    "text": "- Repository: https://github.com/simran-kalkeri/task-tracker",
-    "url": "https://github.com/simran-kalkeri/task-tracker",
-    "tags": [
-      "Task Tracker",
-      "Links"
-    ],
-    "projectId": "task-tracker"
-  },
-  {
-    "id": "task-tracker:frequently-asked-questions-1",
-    "title": "Task Tracker — What is Task Tracker?",
-    "text": "A small MERN app by Simran for adding tasks, moving them through Open, In Progress and Done, and deleting them.",
-    "url": "https://github.com/simran-kalkeri/task-tracker",
-    "tags": [
-      "Task Tracker",
-      "faq"
-    ],
-    "projectId": "task-tracker"
-  },
-  {
-    "id": "task-tracker:frequently-asked-questions-2",
-    "title": "Task Tracker — What API does Task Tracker have?",
-    "text": "A REST API on /tasks with create (POST), list (GET), get one (GET /tasks/:id), update (PUT /tasks/:id) and delete (DELETE /tasks/:id).",
-    "url": "https://github.com/simran-kalkeri/task-tracker",
-    "tags": [
-      "Task Tracker",
-      "faq"
-    ],
-    "projectId": "task-tracker"
-  },
-  {
-    "id": "task-tracker:frequently-asked-questions-3",
-    "title": "Task Tracker — Can Task Tracker run in Docker?",
-    "text": "Yes. There are Dockerfiles for the backend and the frontend, and docker compose up --build starts both, with the backend on port 5000 and the frontend on port 3000.",
-    "url": "https://github.com/simran-kalkeri/task-tracker",
-    "tags": [
-      "Task Tracker",
-      "faq"
-    ],
-    "projectId": "task-tracker"
-  },
-  {
-    "id": "task-tracker:frequently-asked-questions-4",
-    "title": "Task Tracker — Does Task Tracker have CI?",
-    "text": "Yes. A GitHub Actions workflow installs both apps, runs the backend test step, builds the frontend and builds the Docker images on every push or pull request to main.",
-    "url": "https://github.com/simran-kalkeri/task-tracker",
-    "tags": [
-      "Task Tracker",
-      "faq"
-    ],
-    "projectId": "task-tracker"
-  },
-  {
-    "id": "task-tracker:frequently-asked-questions-5",
-    "title": "Task Tracker — What statuses can a task have?",
-    "text": "Open, In Progress and Done. The Next Status button cycles through them and returns to Open after Done.",
-    "url": "https://github.com/simran-kalkeri/task-tracker",
-    "tags": [
-      "Task Tracker",
-      "faq"
-    ],
-    "projectId": "task-tracker"
   },
   {
     "id": "tourist-guardian:summary",

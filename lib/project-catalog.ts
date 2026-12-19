@@ -23,7 +23,7 @@ const minor: Draft[] = moreProjects.map((m) => ({ key: m.title, title: m.title, 
   repo: m.repository && GH + m.repository, tag: m.tag, confidential: !!m.confidential, minor: m, video: m.video }));
 const fromGitHub: Draft[] = [
   { key: "e-commerce-website", notes: true, title: "E-commerce Store", track: "Software", short: "MERN store with cart, orders, product variants, live updates over Socket.IO and an admin analytics dashboard.", tags: ["MERN", "MongoDB", "Socket.IO", "Recharts"], repo: GH + "e-commerce-website" },
-  { key: "task-tracker", notes: true, title: "Task Tracker", track: "Software", short: "MERN task tracker with an Express REST API, a Docker Compose setup and GitHub Actions CI.", tags: ["MERN", "Express", "Docker", "GitHub Actions"], repo: GH + "task-tracker" },
+  { key: "kairos", notes: true, title: "Kairos", track: "Software", short: "A planner that learns how long your work really takes, fits it into your free time and flags deadlines at risk.", tags: ["MERN", "Scheduling", "Monte Carlo", "Docker"], repo: GH + "kairos", live: "https://simran-kalkeri.github.io/kairos/app/", video: "videos/kairos.mp4" },
   { key: "bayaan", notes: true, title: "Bayaan", track: "AI / ML", short: "Voice-first police complaints for India: speak in Kannada, Hindi or English and get a formal complaint drafted.", tags: ["Speech AI", "Groq", "Sarvam", "Next.js"], repo: GH + "bayaan", live: "https://bayaan-v46e.onrender.com", video: "videos/bayaan.mp4" },
   { key: "youth-competency-graph", notes: true, title: "Youth Competency Graph", track: "Software", short: "MERN career platform that maps skill dependencies as a graph for learning paths, role readiness and aptitude tests.", tags: ["MERN", "React Flow", "Redux", "Graphs"], repo: GH + "Youth-Competency-Graph", video: "videos/youth-competency-graph.mp4" },
   { key: "verdantia", notes: true, title: "Verdantia", track: "Software", short: "Course project site: railway network optimisation for a planned city using Dijkstra, Prim, hashing and sorting.", tags: ["Graph algorithms", "DAA", "HTML/CSS"], repo: GH + "verdantia", live: "https://simran-kalkeri.github.io/verdantia/" },
@@ -32,7 +32,9 @@ const fromGitHub: Draft[] = [
 const slugify = (s: string) => s.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
 export const ALL: Entry[] = [...featured, ...minor, ...fromGitHub].map((e) => ({ ...e, slug: slugify(e.key) }));
 export const TOP: Entry[] = ALL.filter((e) => e.project);
-export const bySlug = (slug: string) => ALL.find((e) => e.slug === slug);
+/** Old slugs of renamed projects, so shared links keep working. */
+const RENAMED: Record<string, string> = { "task-tracker": "kairos" };
+export const bySlug = (slug: string) => ALL.find((e) => e.slug === (RENAMED[slug] ?? slug));
 /** Projects the guide's notes cover: every one with a note in knowledge/, never confidential work. */
 export const hasNotes = (e: Entry) => !e.confidential && (!!e.project || !!e.minor || !!e.notes);
 export const byTrack = (t: Track) => ALL.filter((e) => e.track === t);

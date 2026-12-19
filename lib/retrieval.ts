@@ -57,7 +57,7 @@ const projectPatterns: [string, RegExp][] = [
   ["kintsugi-search", /\bkintsugi\b|\bknit ?space\b|\bsearch engine\b|\bmini parser\b|\bquery parser\b/i],
   ["tourist-guardian", /\btourist ?guardian\b|\btourist safety\b|\bsmart india hackathon\b|\bsih\b/i],
   ["e-commerce-website", /\be-?commerce (store|website)\b|\bmern store\b|\binventory\b/i],
-  ["task-tracker", /\btask ?tracker\b/i],
+  ["kairos", /\bkairos\b|\btask ?tracker\b/i],
   ["verdantia", /\bverdantia\b|\brailway network\b/i],
   ["bayaan", /\bbayaan\b|\bpolice complaint\b|\be-?fir\b/i],
   ["youth-competency-graph", /\byouth competency\b|\bcompetency graph\b|\bskill graph\b/i],
