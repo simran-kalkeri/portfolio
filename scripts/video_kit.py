@@ -26,7 +26,10 @@ def VT(s): return _font("vt323", s)
 def clamp(x, a=0.0, b=1.0): return max(a, min(b, x))
 def ease(x): x = clamp(x); return 1 - (1 - x) ** 3
 def prog(t, start, dur): return ease((t - start) / dur)
-def mix(c1, c2, k): return tuple(int(a + (b - a) * k) for a, b in zip(c1, c2))
+def mix(c1, c2, k):
+    # Things appearing out of the background pop on in one step: slow fades from black look like the video blurring.
+    if c1 == INK: return c2 if k >= 0.3 else INK
+    return tuple(int(a + (b - a) * k) for a, b in zip(c1, c2))
 def typed(s, t, start, cps=40): return s[: int(max(0, t - start) * cps)]
 def text(d, xy, s, f, fill, anchor="la"): d.text(xy, s, font=f, fill=fill, anchor=anchor)
 
@@ -43,7 +46,7 @@ def background(d, t):
         d.rectangle([x, y, x + 6, y + 6], fill=(36, 34, 30))
 
 def header(d, title, label, t):
-    k = prog(t, 0, 0.4)
+    k = 1  # the header stays put from scene to scene
     text(d, (64, 48), title.upper(), PIX(14), mix(INK, ACC(), k))
     text(d, (W - 64, 48), label, PIX(14), mix(INK, GREY, k), "ra")
     d.rectangle([64, 76, 64 + int((W - 128) * k), 79], fill=FRAME)
@@ -60,6 +63,15 @@ def chips(d, labels, y, t, start, size=30, center=True, x0=64, filled=False, col
             text(d, (x + w // 2, yy + 22), c, VT(size), INK if filled else mix(INK, CREAM, k), "mm")
         x += w + 16
 
+WIPE = 0.4  # seconds
+def wipe(new, old, p):
+    """Pixel wipe: 80px tiles of the old scene flip to the new one from left to right. Nothing is dimmed or blended."""
+    for ty in range(0, H, 80):
+        for tx in range(0, W, 80):
+            if 0.7 * tx / W + 0.3 * ((tx * 7 + ty * 13) // 80 % 10) / 10 > p:
+                new.paste(old.crop((tx, ty, tx + 80, ty + 80)), (tx, ty))
+    return new
+
 def render(scenes, out, sample_frames_dir=None):
     def frame(t):
         img = Image.new("RGB", (W, H)); d = ImageDraw.Draw(img)
@@ -67,9 +79,10 @@ def render(scenes, out, sample_frames_dir=None):
         for i, (start, end, fn) in enumerate(scenes):
             if start <= t < end:
                 fn(d, t - start)
-                last = i == len(scenes) - 1
-                fade = clamp((t - start) / 0.25) if last else min(clamp((t - start) / 0.25), clamp((end - t) / 0.25))
-                if fade < 1: img = Image.blend(Image.new("RGB", (W, H), INK), img, fade)
+                if i > 0 and t - start < WIPE:
+                    old = Image.new("RGB", (W, H)); od = ImageDraw.Draw(old); background(od, t)
+                    scenes[i - 1][2](od, start - scenes[i - 1][0])
+                    img = wipe(img, old, (t - start) / WIPE)
                 break
         ImageDraw.Draw(img).rectangle([0, H - 6, int(W * t / DUR), H], fill=RED)
         return img
@@ -80,7 +93,7 @@ def render(scenes, out, sample_frames_dir=None):
             frame(t).save(os.path.join(sample_frames_dir, f"t{t:04.1f}.png"))
         return
     proc = subprocess.Popen([imageio_ffmpeg.get_ffmpeg_exe(), "-y", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "rgb24",
-                             "-s", f"{W}x{H}", "-r", str(FPS), "-i", "-", "-c:v", "libx264", "-preset", "slow", "-crf", "26",
+                             "-s", f"{W}x{H}", "-r", str(FPS), "-i", "-", "-c:v", "libx264", "-preset", "slow", "-crf", "20",
                              "-pix_fmt", "yuv420p", "-movflags", "+faststart", out], stdin=subprocess.PIPE)
     for i in range(int(DUR * FPS)): proc.stdin.write(frame(i / FPS).tobytes())
     proc.stdin.close(); proc.wait()

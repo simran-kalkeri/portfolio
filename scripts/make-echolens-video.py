@@ -2,6 +2,7 @@
 # Usage (needs Pillow and imageio-ffmpeg): python scripts/make-echolens-video.py node_modules/@fontsource public/videos/echolens.mp4 [--frames dir]
 import math, subprocess, sys, os
 from PIL import Image, ImageDraw, ImageFont
+from video_kit import wipe, WIPE
 import imageio_ffmpeg
 
 FONTS, OUT = sys.argv[1], sys.argv[2]
@@ -18,7 +19,10 @@ VT = lambda s: font("vt323-latin-400-normal.woff", s)
 def clamp(x, a=0.0, b=1.0): return max(a, min(b, x))
 def ease(x): x = clamp(x); return 1 - (1 - x) ** 3
 def prog(t, start, dur): return ease((t - start) / dur)
-def mix(c1, c2, k): return tuple(int(a + (b - a) * k) for a, b in zip(c1, c2))
+def mix(c1, c2, k):
+    # Things appearing out of the background pop on in one step: slow fades from black look like the video blurring.
+    if c1 == INK: return c2 if k >= 0.3 else INK
+    return tuple(int(a + (b - a) * k) for a, b in zip(c1, c2))
 
 def background(d, t):
     d.rectangle([0, 0, W, H], fill=INK)
@@ -39,7 +43,7 @@ def box(d, x, y, w, h, fill=FRAME, outline=CREAM, shadow=True, border=3):
     d.rectangle([x, y, x + w, y + h], fill=fill, outline=outline, width=border)
 
 def header(d, label, t, start=0.0):
-    k = prog(t, start, 0.4)
+    k = 1  # the header stays put from scene to scene
     text(d, (64, 48), "ECHOLENS", PIX(14), mix(INK, YELLOW, k))
     text(d, (W - 64, 48), label, PIX(14), mix(INK, GREY, k), "ra")
     d.rectangle([64, 76, 64 + int((W - 128) * k), 79], fill=FRAME)
@@ -165,12 +169,13 @@ SCENES = [(0.0, 4.0, s_title), (4.0, 9.0, s_problem), (9.0, 17.0, s_pipeline), (
 def frame(t):
     img = Image.new("RGB", (W, H)); d = ImageDraw.Draw(img)
     background(d, t)
-    for start, end, fn in SCENES:
+    for i, (start, end, fn) in enumerate(SCENES):
         if start <= t < end:
             fn(d, t - start)
-            # Pixel wipe between scenes: fade in the first 0.25s and out the last 0.25s.
-            fade = min(clamp((t - start) / 0.25), clamp((end - t) / 0.25)) if fn is not s_end else clamp((t - start) / 0.25)
-            if fade < 1: img = Image.blend(Image.new("RGB", (W, H), INK), img, fade)
+            if i > 0 and t - start < WIPE:
+                old = Image.new("RGB", (W, H)); od = ImageDraw.Draw(old); background(od, t)
+                SCENES[i - 1][2](od, start - SCENES[i - 1][0])
+                img = wipe(img, old, (t - start) / WIPE)
             break
     # Progress bar along the bottom, like the TV's status bar.
     ImageDraw.Draw(img).rectangle([0, H - 6, int(W * t / DUR), H], fill=RED)
@@ -184,7 +189,7 @@ if FRAMES_DIR:
 
 ff = imageio_ffmpeg.get_ffmpeg_exe()
 proc = subprocess.Popen([ff, "-y", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}", "-r", str(FPS), "-i", "-",
-                         "-c:v", "libx264", "-preset", "slow", "-crf", "26", "-pix_fmt", "yuv420p", "-movflags", "+faststart", OUT], stdin=subprocess.PIPE)
+                         "-c:v", "libx264", "-preset", "slow", "-crf", "20", "-pix_fmt", "yuv420p", "-movflags", "+faststart", OUT], stdin=subprocess.PIPE)
 for i in range(int(DUR * FPS)):
     proc.stdin.write(frame(i / FPS).tobytes())
 proc.stdin.close(); proc.wait()
