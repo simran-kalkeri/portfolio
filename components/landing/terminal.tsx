@@ -1,5 +1,5 @@
 "use client";
-// The About terminal: types a short intro, then takes commands. "ls -a" reveals a few hidden ones
+// The hero terminal: types a short intro, then takes commands. "ls -a" reveals a few hidden ones
 // that talk to the pets around it.
 import { useEffect, useRef, useState } from "react";
 import { projects, profile, type Project } from "../../lib/portfolio-data";
@@ -20,13 +20,15 @@ export function Terminal({ openProject, askGuide }: { openProject: (p: Project) 
     // Hidden commands. "ls -a" hints at them; help only says some exist.
     const later = (fn: () => void, ms: number) => setTimeout(fn, ms);
     switch (whole) {
-      case "ls -a": case "ls -la": return [{ kind: "out", text: ".  ..  .hire  .pet-cat  .coffee  .theme  projects/" },
-        { kind: "out", text: "hint: hire simran · pet cat · pet slime · coffee · theme" }];
+      case "ls -a": case "ls -la": return [{ kind: "out", text: ".  ..  .hire  .pet-cat  .feed-bug  .coffee  .theme  projects/" },
+        { kind: "out", text: "hint: hire simran · pet cat · pet slime · feed bug · coffee · theme" }];
       case "hire simran": return [{ kind: "out", text: "hire: permission denied. maybe try sudo?" }];
       case "sudo hire simran": case "sudo hire": later(() => document.getElementById("contact")?.scrollIntoView({ behavior: "smooth" }), 1400);
         return [{ kind: "out", text: "[sudo] password for recruiter: ********" }, { kind: "out", text: "access granted ✓ taking you to the contact section…" }];
       case "pet cat": petReact("cat", "purr ♥"); return [{ kind: "out", text: "the cat purrs and pretends it didn't." }];
       case "pet slime": petReact("slime", "boing!"); return [{ kind: "out", text: "the slime wobbles happily." }];
+      case "pet bug": case "feed bug": case "feed pacman": petReact("bug", "snacks!"); window.dispatchEvent(new Event("roamer-feed"));
+        return [{ kind: "out", text: "you scatter a few extra dots. the bug is thrilled." }];
       case "coffee": case "chai": case "tea": petReact("gear", "whirr!");
         return [{ kind: "out", text: "brewing ☕ ……… done." }, { kind: "out", text: "the gears are spinning a little faster now." }];
       case "theme": case "dark": case "light": later(() => (document.querySelector(".mode-toggle") as HTMLElement | null)?.click(), 300);

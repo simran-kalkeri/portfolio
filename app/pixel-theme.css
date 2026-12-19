@@ -1,20 +1,29 @@
-/* Pixel theme. Light mode = the valley by day, dark mode = Matrix (lib/pixel-theme.ts switches them).
+/* Pixel theme. Light mode = Forest Quest, dark mode = Matrix (lib/pixel-theme.ts switches them).
    Every rule is scoped to html.theme-pixel, which a small script in <head> sets before the page draws. */
 
-/* The pixel font ships with the site, so it loads even where Google Fonts is blocked. */
-@import "@fontsource/jersey-15";
+/* The two pixel fonts ship with the site, so they load even where Google Fonts is blocked. */
+@import "@fontsource/vt323";
+@import "@fontsource/press-start-2p";
+
+/* Fallbacks scaled to the pixel fonts' width (measured), so text keeps its size while the fonts
+   load or if they ever fail. VT323 is ~73% as wide as Consolas; Press Start 2P ~182%. */
+@font-face { font-family: "VT323 Fallback"; src: local("Consolas"), local("Menlo"), local("DejaVu Sans Mono"); size-adjust: 73%; }
+@font-face { font-family: "VT323 Fallback Courier"; src: local("Courier New"), local("Courier"); size-adjust: 67%; }
+@font-face { font-family: "Press Start 2P Fallback"; src: local("Consolas"), local("Menlo"), local("DejaVu Sans Mono"); size-adjust: 182%; }
 
 html.theme-pixel {
-  --display: "Jersey 15", ui-monospace, monospace;
-  --sans: "DM Sans", system-ui, sans-serif;
-  --hand: "DM Sans", system-ui, sans-serif;
-  --px: 3px;
+  --display: "Press Start 2P", "Press Start 2P Fallback", "VT323", monospace;
+  --sans: "VT323", "VT323 Fallback", "VT323 Fallback Courier", ui-monospace, monospace;
+  --hand: "VT323", "VT323 Fallback", "VT323 Fallback Courier", monospace;
+  --px: 4px;
   /* 8-bit notched border: four hard edges, corners left empty. */
   --px-border: 0 calc(-1 * var(--px)) 0 0 var(--ink), 0 var(--px) 0 0 var(--ink), calc(-1 * var(--px)) 0 0 0 var(--ink), var(--px) 0 0 0 var(--ink);
   --shadow: var(--px-border), calc(var(--px) * 2) calc(var(--px) * 2) 0 0 var(--ink);
   --shadow-sm: var(--px-border), var(--px) var(--px) 0 0 var(--ink);
+  -webkit-font-smoothing: none;
+  font-smooth: never;
 }
-html.theme-pixel body { font-size: 17px; line-height: 1.55; letter-spacing: 0;
+html.theme-pixel body { font-size: 21px; line-height: 1.35; letter-spacing: .01em;
   background-color: var(--paper);
   background-image: linear-gradient(rgba(35,21,25,.045) 1px, transparent 1px), linear-gradient(90deg, rgba(35,21,25,.045) 1px, transparent 1px);
   background-size: 8px 8px; }
@@ -40,58 +49,88 @@ html.theme-pixel :is(.btn, .header-ask, .launcher, .contact-tile, .more-toggle, 
 html.theme-pixel * { transition-timing-function: steps(3, end) !important; }
 
 /* Type: blocky display face, terminal body. */
-html.theme-pixel .hero h1 { font-family: var(--display); font-weight: 700; font-stretch: normal; letter-spacing: -.01em; line-height: 1; font-size: clamp(68px, 13.8vw, 149px); text-shadow: var(--px) var(--px) 0 var(--teal-deep); }
+html.theme-pixel .hero h1 { font-family: var(--display); font-weight: 700; font-stretch: normal; letter-spacing: -.01em; line-height: 1; font-size: clamp(44px, 8.5vw, 96px); text-shadow: var(--px) var(--px) 0 var(--teal-deep); }
 html.theme-pixel h2 { font-family: var(--display); font-weight: 700; font-stretch: normal; letter-spacing: 0; }
 html.theme-pixel :is(.feature h3, .card h3, .more-heading, .tile-text strong, .launcher-text strong, .toolbox h3, .dialog-body h3, .wordmark, .stat strong) { font-family: var(--display); font-stretch: normal; letter-spacing: 0; }
-html.theme-pixel .wordmark { font-weight: 700; font-size: 34px; }
-html.theme-pixel .lede { font-size: clamp(18px, 1.6vw, 21px); }
-html.theme-pixel :is(.chat-head, .btn, .header-ask, .chips button, .chips.preview span, .card-kind, .more-hint, .frame-note, .frame-flow li span) { font-family: var(--sans); font-size: 16px; letter-spacing: .02em; }
-html.theme-pixel .bubble { font-size: 17px; line-height: 1.25; }
-html.theme-pixel .scribble { font-family: var(--display); font-size: clamp(26px, 2.6vw, 31px); font-weight: 500; transform: none; }
+html.theme-pixel .wordmark { font-weight: 700; font-size: 22px; }
+html.theme-pixel .lede { font-size: clamp(22px, 2vw, 26px); }
+html.theme-pixel :is(.chat-head, .btn, .header-ask, .chips button, .chips.preview span, .card-kind, .more-hint, .frame-note, .frame-flow li span) { font-family: var(--sans); font-size: 20px; letter-spacing: .02em; }
+html.theme-pixel .bubble { font-size: 21px; line-height: 1.25; }
+html.theme-pixel .scribble { font-family: var(--display); font-size: clamp(16px, 1.6vw, 20px); font-weight: 500; transform: none; }
+
+/* A solid block cursor, like an old terminal. */
+html.theme-pixel .hero-caret { width: .42em; height: .78em; vertical-align: -.04em; margin-left: .12em; }
+html.theme-pixel .caret { width: .5em; }
 
 /* Status dots and bullets become single pixels. */
 html.theme-pixel :is(.status-dot, .card-kind i, .more-title i) { width: 10px; height: 10px; }
 html.theme-pixel .highlights li::before { border: 0; box-shadow: none; width: 8px; height: 8px; top: .55em; }
 
+/* Pixelated illustrations (pixel.ts swaps in low-resolution versions). */
+html.theme-pixel :is(.hero-art img, .about-art) { image-rendering: pixelated; }
+html.theme-pixel .launcher-face { image-rendering: pixelated; }
+
+/* Light scanlines over the hero, kept faint so text stays crisp. */
+html.theme-pixel .hero::before { content: ""; position: absolute; inset: 0; pointer-events: none; z-index: 0;
+  background: repeating-linear-gradient(to bottom, rgba(0,0,0,.06) 0 2px, transparent 2px 4px); }
+html.theme-pixel .hero > :not(.hero-edge) { position: relative; z-index: 1; }
+html.theme-pixel .hero-edge { z-index: 2; }
+
 /* Chat typing dots as square pixels. */
 html.theme-pixel .typing i { width: 8px; height: 8px; }
 
-/* Heading sizes for the pixel font. */
-html.theme-pixel .hero h1 { font-size: clamp(40px, 8.1vw, 96px); line-height: 1.25; font-weight: 400; letter-spacing: 0; }
-html.theme-pixel h2 { font-size: clamp(34px, 5.2vw, 59px); line-height: 1.3; font-weight: 400; }
-html.theme-pixel .contact h2 { font-size: clamp(31px, 4.5vw, 53px); max-width: 24ch; }
-html.theme-pixel .feature h3 { font-size: clamp(29px, 3.6vw, 40px); line-height: 1.35; font-weight: 400; }
-html.theme-pixel .card h3 { font-size: 28px; line-height: 1.4; font-weight: 400; }
-html.theme-pixel :is(.more-heading, .tile-text strong) { font-size: 26px; font-weight: 400; }
-html.theme-pixel .launcher-text strong { font-size: 21px; font-weight: 400; }
-html.theme-pixel .toolbox h3, html.theme-pixel .dialog-body h3 { font-size: 23px; font-weight: 400; line-height: 1.5; }
-html.theme-pixel .dialog-body h2 { font-size: clamp(29px, 3.9vw, 40px); }
-html.theme-pixel .stat strong { font-size: clamp(29px, 3.6vw, 40px); font-weight: 400; }
-html.theme-pixel .stat.small strong { font-size: 26px; }
-html.theme-pixel .wordmark { font-size: 24px; font-weight: 400; }
-html.theme-pixel .header-ask { font-size: 16px; }
-html.theme-pixel .site-header nav { font-size: 17px; }
-html.theme-pixel .scribble { font-family: var(--sans); font-size: clamp(16px, 1.6vw, 21px); }
+/* Press Start 2P is wide: scale the headings to fit, with a little more line height. */
+html.theme-pixel .hero h1 { font-size: clamp(26px, 5vw, 62px); line-height: 1.25; font-weight: 400; letter-spacing: 0; }
+html.theme-pixel h2 { font-size: clamp(22px, 3.2vw, 38px); line-height: 1.3; font-weight: 400; }
+html.theme-pixel .contact h2 { font-size: clamp(20px, 2.8vw, 34px); max-width: 24ch; }
+html.theme-pixel .feature h3 { font-size: clamp(18px, 2.2vw, 26px); line-height: 1.35; font-weight: 400; }
+html.theme-pixel .card h3 { font-size: 17px; line-height: 1.4; font-weight: 400; }
+html.theme-pixel :is(.more-heading, .tile-text strong) { font-size: 16px; font-weight: 400; }
+html.theme-pixel .launcher-text strong { font-size: 13px; font-weight: 400; }
+html.theme-pixel .toolbox h3, html.theme-pixel .dialog-body h3 { font-size: 14px; font-weight: 400; line-height: 1.5; }
+html.theme-pixel .dialog-body h2 { font-size: clamp(18px, 2.4vw, 26px); }
+html.theme-pixel .stat strong { font-size: clamp(18px, 2.2vw, 26px); font-weight: 400; }
+html.theme-pixel .stat.small strong { font-size: 16px; }
+html.theme-pixel .wordmark { font-size: 15px; font-weight: 400; }
+html.theme-pixel .header-ask { font-size: 20px; }
+html.theme-pixel .site-header nav { font-size: 21px; }
+html.theme-pixel .scribble { font-family: var(--sans); font-size: clamp(20px, 2vw, 26px); }
+
+/* The stepped edge leads into the mustard About section, so it takes that colour. */
+html.theme-pixel .hero-edge { fill: var(--mustard); }
 
 /* The terminal font runs small: lift the small print so it stays readable. */
-html.theme-pixel :is(.tile-text span, .stat span, .card-stack span, .toolbox li, .more-note, .card-short, .feature-short, .chat-meta, .contact-sub, .work-sub, .sources a, .teaser-ask, .launcher-text small, .private-note, .confidential-note, .footer, .frame-bar) { font-size: 16px; }
-html.theme-pixel :is(.about-copy > p, .dialog-overview, .highlights li) { font-size: 17px; line-height: 1.35; }
+html.theme-pixel :is(.tile-text span, .stat span, .card-stack span, .toolbox li, .more-note, .card-short, .feature-short, .chat-meta, .contact-sub, .work-sub, .sources a, .teaser-ask, .launcher-text small, .private-note, .confidential-note, .footer, .frame-bar) { font-size: 19px; }
+html.theme-pixel :is(.about-copy > p, .dialog-overview, .highlights li) { font-size: 21px; line-height: 1.35; }
 
 /* ---------- Colour modes ---------- */
 html.theme-pixel { --card: #fff; --hero-text: #d9efe9; --contact-text: #f6d3dc; --line: #d9cccc; --online: #4ade80; }
 
-/* Light mode: colours picked from the valley. Warm white paper and navy ink; the four project areas are
-   marigold (data), petal pink (AI), sky (software) and meadow (hardware). */
+/* Light mode: a tomato-red grid board with cream paper notes pinned on it, dark ink and a yellow highlighter.
+   --paper stays cream because it is also the colour of light surfaces and of text on dark bands;
+   the red lives in --board (the page) and --teal (header and hero). */
 html.theme-pixel[data-palette="forest"] {
-  --ink: #1d2440; --paper: #fdf6ec; --card: #fffdf8; --teal: #2c6e49; --teal-deep: #1d2440;
-  --crimson: #17453f; --mustard: #ffd97a; --pink: #ffc9d8; --muted: #59607a;
-  --hero-text: #1d2440; --contact-text: #d7ead8; --line: #ddd4c6; --online: #4f9a3d;
-  --board: #fdf6ec; --on-board: #1d2440; --sky: #d3eafb; --meadow: #bfe39a;
+  /* Sampled from the reference: red #bf2d0c, grid #c13515, note #cec8b6, cream #f1e6d2, ink #0d0c0a,
+     frame #302f2b, label grey #555349, highlighter #f0d987, blush #f2d5cf. */
+  --ink: #0d0c0a; --paper: #f1e6d2; --card: #cec8b6; --teal: #bf2d0c; --teal-deep: #0d0c0a;
+  --crimson: #302f2b; --mustard: #f0d987; --pink: #f2d5cf; --muted: #555349;
+  --hero-text: #f1e6d2; --contact-text: #f1e6d2; --line: #a8a290; --online: #f0d987;
+  --board: #bf2d0c; --on-board: #f1e6d2;
 }
-html.theme-pixel[data-palette="forest"] body { background: var(--board); }
-html.theme-pixel[data-palette="forest"] .about { background: var(--sky); }
-html.theme-pixel[data-palette="forest"] .tone-teal { --tone: #b5dcf7; --on-tone: #1d2440; }
-html.theme-pixel[data-palette="forest"] .tone-crimson { --tone: var(--meadow); --on-tone: #1d2440; }
+html.theme-pixel[data-palette="forest"] body {
+  background-color: var(--board);
+  background-image: linear-gradient(#c13515 1px, transparent 1px), linear-gradient(90deg, #c13515 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+/* Header and hero sit on the same red board; the wave under the hero is no longer needed. */
+html.theme-pixel[data-palette="forest"] :is(.site-header, .hero) { background: transparent; }
+html.theme-pixel[data-palette="forest"] .site-header { background: var(--board); border-bottom-color: var(--ink); }
+html.theme-pixel[data-palette="forest"] .hero-edge { display: none; }
+html.theme-pixel[data-palette="forest"] .hero h1 { color: var(--on-board); text-shadow: var(--px) var(--px) 0 var(--teal-deep); }
+/* Text written straight onto the board is cream; anything on a paper card keeps the dark ink. */
+html.theme-pixel[data-palette="forest"] :is(.work > header, .work h2, .work-sub, .wk-shelf-note, .wk-shelf-note a, .footer, .pp-body > section > h2, .pp-block > p, .pp-story h2, .pp-next h2, .pp-missing) { color: var(--on-board); }
+html.theme-pixel[data-palette="forest"] .footer { border-color: #c13515; }
+/* The tool marquee look: highlighted words get a yellow marker. */
 html.theme-pixel[data-palette="forest"] ::selection { background: var(--mustard); color: var(--ink); }
 
 /* Matrix: bright phosphor green on black, with faint binary rain behind the whole site.
@@ -104,6 +143,7 @@ html.theme-pixel[data-palette="matrix"] {
   background: #000;
 }
 html.theme-pixel[data-palette="matrix"] body { background: transparent; }
+html.theme-pixel[data-palette="matrix"] .site-header { background: rgba(0, 0, 0, .85); border-bottom-color: var(--line); }
 html.theme-pixel[data-palette="matrix"] :is(.site-header, .hero, .contact, .hero h1, .contact h2, .frame-placeholder, .btn-ink, .contact-guide) { color: var(--ink); }
 html.theme-pixel[data-palette="matrix"] :is(.tone-teal, .tone-crimson) { --tone: #031f0b; --on-tone: var(--ink); }
 html.theme-pixel[data-palette="matrix"] :is(.tone-mustard, .tone-pink) { --tone: #0b4d1f; --on-tone: var(--ink); }
@@ -113,6 +153,7 @@ html.theme-pixel[data-palette="matrix"] .scribble { color: var(--muted); }
 html.theme-pixel[data-palette="matrix"] .scribble path { stroke: var(--muted); }
 html.theme-pixel[data-palette="matrix"] ::selection { background: var(--ink); color: #000; }
 html.theme-pixel[data-palette="matrix"] :is(.about, .work, .contact, .footer) { border-color: var(--line); }
+html.theme-pixel[data-palette="matrix"] .hero::before { display: none; }
 /* Plain text gets a black halo so it stays crisp over the rain. */
 html.theme-pixel[data-palette="matrix"] :is(.lede, .about-copy > p, .work-sub, .contact-sub, .feature-short, .card-short, .stat span, .card-kind, .footer) {
   text-shadow: 0 0 3px #000, 0 0 7px #000;
@@ -128,6 +169,7 @@ html.theme-pixel .contact-sub { color: var(--contact-text); }
 html.theme-pixel :is(.card-stack span, .card-kind em, .more-title em) { border-color: var(--line); }
 html.theme-pixel .more li + li { border-top-color: var(--line); }
 html.theme-pixel .launcher-face::after { background: var(--online); }
+html.theme-pixel .hero h1 { color: var(--paper); }
 
 
 /* More projects: the bar and rows follow the palette instead of plain white. */
@@ -136,7 +178,7 @@ html.theme-pixel .more-row:hover { background-color: var(--paper); }
 html.theme-pixel[data-palette="matrix"] .more-github { background: #031f0b; }
 html.theme-pixel[data-palette="matrix"] .more-github .more-row:hover { background: #0b4d1f; }
 html.theme-pixel[data-palette="matrix"] :is(.more-github .more-title, .more-github .more-note) { color: var(--ink); }
-html.theme-pixel .more-github .more-title { font-size: 23px; font-weight: 400; line-height: 1.4; }
+html.theme-pixel .more-github .more-title { font-size: 14px; font-weight: 400; line-height: 1.4; }
 
 /* Light / dark mode toggle in the header. */
 .mode-toggle { display: inline-grid; place-items: center; width: 40px; height: 40px; margin-left: 12px; flex: none;
@@ -149,29 +191,57 @@ html.theme-pixel .mode-toggle:active { transform: translate(var(--px), var(--px)
 .mode-toggle .icon-sun, html[data-mode="dark"] .mode-toggle .icon-moon { display: none; }
 html[data-mode="dark"] .mode-toggle .icon-sun { display: block; }
 
-/* Light mode: the terminal, the guide and the TV are ink-navy screens with warm text. */
-html[data-palette="forest"] .hd-scene { --ln: #1d2440; --shade: rgba(29, 36, 64, .3); --pink: #f0659a; --yellow: #ffc94d; --teal: #7fd0c6; --leaf: #4f9a3d; --pet: #f5a623; --pet2: #f0659a; }
-html[data-palette="forest"] .hb-term { background: #1d2440; color: #fdf6ec; }
-html[data-palette="forest"] .hb-bar { border-bottom-color: #3a4368; }
-html[data-palette="forest"] .hb-link { color: #ffd97a; }
-html[data-palette="forest"] :is(.hb-link:hover, .hb-link:focus-visible) { color: #1d2440; background: #ffd97a; }
-html.theme-pixel[data-palette="forest"] .pp-chat { background: #1d2440; color: #fdf6ec; }
-html.theme-pixel[data-palette="forest"] .pp-chat .thread { scrollbar-color: #59607a #1d2440; }
-html.theme-pixel[data-palette="forest"] .pp-chat :is(.bubble.assistant, .chips button) { background: #2b3459; color: #fdf6ec; box-shadow: 0 0 0 2px #59607a; }
-html.theme-pixel[data-palette="forest"] .pp-chat .bubble.user { box-shadow: 0 0 0 2px #fdf6ec; }
-html.theme-pixel[data-palette="forest"] .pp-chat .bubble .sources a { color: #ffd97a; background: #1d2440; box-shadow: 0 0 0 2px #59607a; }
-html.theme-pixel[data-palette="forest"] .pp-chat :is(.bubble small, .composer textarea::placeholder) { color: #c3c8dc; }
-html.theme-pixel[data-palette="forest"] .pp-chat .bubble.typing i { background: #fdf6ec; }
-html.theme-pixel[data-palette="forest"] .pp-chat :is(.composer, .composer:focus-within) { background: #2b3459; border-top-color: #59607a; }
-html.theme-pixel[data-palette="forest"] .pp-chat .composer textarea { color: #fdf6ec; caret-color: #ffd97a; }
-html[data-palette="forest"] :is(.pp-tv, .wk-console) { background: #2b3459; }
-html[data-palette="forest"] .pp-tv-screen { background: #1d2440; }
-html[data-palette="forest"] .pp-tv-empty { color: #fdf6ec; }
-html.theme-pixel[data-palette="forest"] .wk-cart { background: #2b3459; }
-html.theme-pixel[data-palette="forest"] .wk-cart[aria-selected="true"]::after { color: #ffd97a; }
-html.theme-pixel[data-palette="forest"] .pp-footer { position: relative; color: #fdf6ec; background: #17453f;
-  box-shadow: 0 0 0 100vmax #17453f; clip-path: inset(0 -100vmax -100vmax); }
-html.theme-pixel[data-palette="forest"] .pp-footer a { color: #ffd97a; }
+/* The pixel fonts are wider, so the header sheds items earlier to avoid sideways scrolling. */
+@media (max-width: 860px) {
+  html.theme-pixel .site-header nav { display: none; }
+  html.theme-pixel .header-ask { margin-left: auto; }
+}
+@media (max-width: 480px) {
+  html.theme-pixel .wordmark { font-size: 12px; }
+  html.theme-pixel .site-header .header-inner > .header-ask { font-size: 0; gap: 0; padding: 8px 10px; }
+  html.theme-pixel .header-ask svg { width: 18px; height: 18px; }
+}
+
+/* Light mode: the hero terminal, the project guide and the TV use the reference's ink and frame
+   colours instead of dark green; links and the prompt use the highlighter yellow and blush. */
+html[data-palette="forest"] .hd-scene, html[data-palette="forest"] .rm-layer { --ln: #f1e6d2; --shade: rgba(13, 12, 10, .45); --pink: #f2d5cf; --yellow: #f0d987; --teal: #f0d987; --pet: #f0d987; --pet2: #f2d5cf; }
+html[data-palette="forest"] .hb-term { background: #0d0c0a; color: #f1e6d2; }
+html[data-palette="forest"] .hb-link:hover, html[data-palette="forest"] .hb-link:focus-visible { color: #0d0c0a; }
+html.theme-pixel[data-palette="forest"] .pp-chat { background: #0d0c0a; color: #f1e6d2; }
+html.theme-pixel[data-palette="forest"] .pp-chat .thread { scrollbar-color: #555349 #0d0c0a; }
+html.theme-pixel[data-palette="forest"] .pp-chat :is(.bubble.assistant, .chips button) { background: #302f2b; color: #f1e6d2; box-shadow: 0 0 0 3px #555349; }
+html.theme-pixel[data-palette="forest"] .pp-chat .bubble.user { box-shadow: 0 0 0 3px #f1e6d2; }
+html.theme-pixel[data-palette="forest"] .pp-chat .bubble .sources a { color: #f0d987; background: #0d0c0a; box-shadow: 0 0 0 2px #555349; }
+html.theme-pixel[data-palette="forest"] .pp-chat :is(.bubble small, .composer textarea::placeholder) { color: #cec8b6; }
+html.theme-pixel[data-palette="forest"] .pp-chat .bubble.typing i { background: #f1e6d2; }
+html.theme-pixel[data-palette="forest"] .pp-chat .composer { background: #302f2b; border-top-color: #555349; }
+html.theme-pixel[data-palette="forest"] .pp-chat .composer:focus-within { background: #302f2b; }
+html.theme-pixel[data-palette="forest"] .pp-chat .composer textarea { color: #f1e6d2; caret-color: #f0d987; }
+html.theme-pixel[data-palette="forest"] .pp-chat .chat-head .status-dot { background: #f0d987; }
+html[data-palette="forest"] .pp-tv { background: #302f2b; }
+html[data-palette="forest"] .pp-tv-screen { background: #0d0c0a; }
+html[data-palette="forest"] .pp-tv-empty { color: #f1e6d2; }
+
+/* Light mode contrast: on a red board, nothing else may be red. Software takes the frame grey,
+   the header is an ink strip, cartridges get ink shells with a cream outline, and the hero ends
+   on a thick ink line so the board reads as separate sections. */
+html.theme-pixel[data-palette="forest"] .tone-teal { --tone: #f1e6d2; --on-tone: #0d0c0a; }
+html.theme-pixel[data-palette="forest"] .site-header { background: #0d0c0a; color: #f1e6d2; border-bottom: 4px solid #f0d987; }
+html.theme-pixel[data-palette="forest"] .hero { border-bottom: 8px solid #0d0c0a; }
+html.theme-pixel[data-palette="forest"] .wk-cart { background: #0d0c0a; box-shadow: 0 0 0 3px #f1e6d2; }
+html.theme-pixel[data-palette="forest"] .wk-cart-label { box-shadow: inset 0 0 0 3px #0d0c0a; }
+html.theme-pixel[data-palette="forest"] .wk-cart[aria-selected="true"] { box-shadow: 0 0 0 4px #f0d987; }
+html.theme-pixel[data-palette="forest"] .wk-cart[aria-selected="true"]::after { color: #f0d987; }
+html.theme-pixel[data-palette="forest"] .wk-cart-pins { background-image: linear-gradient(90deg, #f0d987 6px, transparent 6px); }
+html.theme-pixel[data-palette="forest"] .wk-screen { background: var(--card); }
+/* Light text on the board gets a hard ink drop shadow so it lifts off the red. */
+html.theme-pixel[data-palette="forest"] :is(.work h2, .pp-body > section > h2, .pp-story h2, .pp-next h2, .contact h2) { text-shadow: 3px 3px 0 #0d0c0a; }
+/* Project page footer: a full-width ink band (the home page footer stays on the red) with a yellow top edge. The footer is a centred column, so the
+   band is painted past its sides with a shadow and clipped to the page width. */
+html.theme-pixel[data-palette="forest"] .pp-footer { position: relative; color: #f1e6d2; background: #0d0c0a;
+  border-top: 4px solid; border-image: linear-gradient(#f0d987, #f0d987) 1 / 4px 0 0 / 0 100vmax;
+  box-shadow: 0 0 0 100vmax #0d0c0a; clip-path: inset(-4px -100vmax -100vmax); }
+html.theme-pixel[data-palette="forest"] .pp-footer a { color: #f0d987; }
 /* Dark mode project page footer: a see-through green band with a bright top edge, so the rain still shows through. */
 html.theme-pixel[data-palette="matrix"] .pp-footer { position: relative; color: #00ff41; background: rgba(0, 59, 16, .45);
   border-top: 3px solid; border-image: linear-gradient(#00ff41, #00ff41) 1 / 3px 0 0 / 0 100vmax;
@@ -179,39 +249,3 @@ html.theme-pixel[data-palette="matrix"] .pp-footer { position: relative; color: 
 /* Home page guide: never taller than the visible window, even when a phone's address bar takes
    part of the screen (dvh), and never up under the header. */
 .panel { max-height: min(620px, calc(100vh - 108px)); max-height: min(620px, calc(100dvh - 108px)); }
-
-/* ---------- Header: a floating bar. On the landing page it waits until you scroll past the valley. ---------- */
-html.theme-pixel .site-header { top: 14px; background: none; color: var(--ink); border: 0; pointer-events: none; }
-html.theme-pixel .site-header .header-inner { pointer-events: auto; height: 62px; padding: 0 12px 0 16px; background: var(--paper); box-shadow: var(--px-border); }
-html.theme-pixel .site-header:not(.on-landing) { margin: 14px 0; }
-html.theme-pixel .site-header.on-landing { position: fixed; left: 0; right: 0; transition: translate .35s steps(7, end), visibility 0s; }
-html.theme-pixel .site-header.is-hidden { translate: 0 -100px; visibility: hidden; transition: translate .25s steps(5, end), visibility 0s .25s; }
-html.theme-pixel .site-header .header-inner :is(.wordmark, nav a, .header-ask, .pp-back) { font-family: var(--display); font-weight: 400; font-size: 23px; line-height: 1; letter-spacing: 0; }
-html.theme-pixel .site-header .wordmark { display: inline-flex; align-items: center; gap: 10px; font-size: 28px; }
-html.theme-pixel .site-header nav { margin: 0 auto; }
-html.theme-pixel .site-header nav a:hover { text-decoration-color: var(--pink); }
-html.theme-pixel .header-ask { padding: 9px 15px; background: var(--mustard); box-shadow: var(--px-border); }
-html.theme-pixel .mode-toggle { margin-left: 4px; box-shadow: var(--px-border); }
-html.theme-pixel[data-palette="matrix"] .site-header .header-inner { background: #020a04; }
-.mini-face { flex: none; width: 36px; height: 33px; background: url("/assets/landing/mini-face.png") center / 100% 100% no-repeat; image-rendering: pixelated; }
-html[data-palette="matrix"] .mini-face { background-image: url("/assets/landing/mini-face-dark.png"); }
-/* Small screens: the chat button at the bottom already offers the guide, so the links get the room. */
-@media (max-width: 760px) {
-  html.theme-pixel .site-header nav { display: flex; gap: 18px; }
-  html.theme-pixel .site-header .header-inner .header-ask { display: none; }
-}
-@media (max-width: 480px) { html.theme-pixel .site-header.on-landing .header-inner .wordmark { font-size: 0; gap: 0; } html.theme-pixel .site-header .header-inner { gap: 8px; padding: 0 10px; } html.theme-pixel .site-header.on-landing nav { gap: 15px; } }
-html { scroll-padding-top: 100px; }
-
-/* ---------- Headings: big, lowercase and flat, like the landing view ---------- */
-html.theme-pixel :is(.about, .work, .contact) h2 { font-size: clamp(42px, 5.2vw, 70px); line-height: 1; text-transform: lowercase; text-wrap: balance; }
-html.theme-pixel .pp-hero h1 { font-family: var(--display); font-weight: 400; letter-spacing: 0; line-height: .95; text-wrap: balance; }
-html.theme-pixel .pp-body h2 { line-height: 1.05; }
-html.theme-pixel .wk-console-copy h3 { font-family: var(--display); font-weight: 400; font-size: 34px; line-height: 1; }
-html.theme-pixel :is(.wk-tabs button b, .wk-cart-label small, .wk-cart[aria-selected]::after, .pp-chapters b, .pp-list li::before, .wk-screen-hint) { font-family: var(--sans); font-weight: 700; font-size: 12px; }
-html.theme-pixel :is(.work-sub, .contact-sub) { text-wrap: pretty; }
-html.theme-pixel .launcher-face::after { width: 9px; height: 9px; right: -2px; top: -2px; border-width: 2px; }
-html.theme-pixel { font-synthesis: none; }
-html.theme-pixel .site-header .header-inner .header-ask, html.theme-pixel .vl .hero-intro .hero-cta .btn { font-weight: 400; }
-html.theme-pixel .pp-body .pp-file-h { font-size: 22px; }
-html.theme-pixel .wk-cart-label { font-size: 13px; line-height: 1.15; letter-spacing: -.01em; }

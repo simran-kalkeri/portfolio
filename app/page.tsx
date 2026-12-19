@@ -1,10 +1,8 @@
 "use client";
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
-import { ArrowDown, ArrowUpRight, Check, Moon, Sun, CodeXml, Copy, Mail, MessageCircle, Play, Send, X } from "lucide-react";
+import { ArrowUpRight, Check, Moon, Sun, CodeXml, Copy, Mail, MessageCircle, Play, Send, X } from "lucide-react";
 import { trackStyle, flows, Thread, type ChatResponse, type Message } from "../components/shared";
-import { HeroScene } from "../components/landing/hero-scene";
-import { MiniSimran } from "../components/landing/mini-simran";
-import { PetReactions } from "../components/landing/pets";
+import { HeroScene, HeroCritters } from "../components/landing/hero-scene";
 import { ProjectShelf } from "../components/landing/project-shelf";
 import ProjectPage from "../components/project/project-page";
 import { currentProjectSlug } from "../components/project/nav";
@@ -95,15 +93,6 @@ function Home() {
     return () => io.disconnect();
   }, []);
 
-  // The header stays out of the way on the landing view and drops in once you scroll past it.
-  const [pastHero, setPastHero] = useState(false);
-  useEffect(() => {
-    if (!hero.current || !window.IntersectionObserver) { setPastHero(true); return; }
-    const io = new IntersectionObserver(([e]) => setPastHero(!e.isIntersecting), { rootMargin: "-35% 0px 0px 0px" });
-    io.observe(hero.current);
-    return () => io.disconnect();
-  }, []);
-
   /** Every "ask" entry point opens the chat panel. */
   function openGuide(prompt?: string) {
     setTeaserDismissed(true);
@@ -164,11 +153,11 @@ function Home() {
 
   return <>
     <a className="skip-link" href="#main">Skip to content</a>
-    <header className={"site-header on-landing" + (pastHero ? "" : " is-hidden")} inert={!pastHero}>
+    <header className="site-header">
       <div className="shell header-inner">
-        <a className="wordmark" href="#home" aria-label="Simran Kalkeri, back to top"><span className="mini-face" aria-hidden="true" />simran</a>
-        <nav aria-label="Main"><a href="#about">about</a><a href="#work">projects</a><a href="#contact">contact</a></nav>
-        <button className="header-ask" onClick={() => openGuide()}><MessageCircle size={17} />ask about me</button>
+        <a className="wordmark" href="#home">simran kalkeri</a>
+        <nav aria-label="Main"><a href="#about">About</a><a href="#work">Projects</a><a href="#contact">Contact</a></nav>
+        <button className="header-ask" onClick={() => openGuide()}><MessageCircle size={17} />Ask about me</button>
         <button className="mode-toggle" onClick={toggleMode} aria-label="Switch between light and dark mode" title="Light / dark mode">
           <Moon className="icon-moon" size={18} aria-hidden="true" />
           <Sun className="icon-sun" size={18} aria-hidden="true" />
@@ -176,24 +165,23 @@ function Home() {
       </div>
     </header>
 
-    <PetReactions />
     <main id="main">
-      <section ref={hero} className="vl" id="home" aria-labelledby="hero-title">
-        <div className="vl-sky" aria-hidden="true" /><div className="vl-land" aria-hidden="true" />
-        <div className="shell hero-intro">
-          <h1 id="hero-title">hi, i&rsquo;m simran.</h1>
-          <p className="lede">I build data pipelines, AI agents and small connected devices, mostly to find out how they work.</p>
-          <div className="hero-cta">
-            <a className="btn btn-ink" href="#work">see my work<ArrowDown size={18} aria-hidden="true" /></a>
-            <a className="btn btn-light" href="#contact">say hi</a>
+      <section ref={hero} className="hero hd-hero" id="home" aria-labelledby="hero-title">
+        <HeroCritters host={hero} />
+        <div className="shell hero-grid">
+          <div className="hero-intro">
+            <h1 id="hero-title">Hi, I&rsquo;m <span className="nowrap">Simran.<span className="hero-caret" aria-hidden="true" /></span></h1>
+            <p className="lede">I build data pipelines, AI agents and small connected devices, mostly to find out how they work.</p>
           </div>
+
+          <HeroScene openProject={p => setSelected(p)} askGuide={q => openGuide(q)} />
         </div>
-        <MiniSimran host={hero} />
+        <svg className="hero-edge" viewBox="0 0 1440 40" preserveAspectRatio="none" aria-hidden="true"><path d="M0 22C200-6 420 38 700 20S1180 36 1440 8V40H0Z" /></svg>
       </section>
 
       <section className="about" id="about" aria-labelledby="about-title">
         <div className="shell about-grid">
-          <HeroScene openProject={p => setSelected(p)} askGuide={q => openGuide(q)} />
+          <img className="about-art" src="assets/about-girl-v2.png" alt="Illustration of Simran coding on a yellow beanbag beside a plant and books" width="1482" height="1062" loading="lazy" />
           <div className="about-copy">
             <h2 id="about-title">About me</h2>
             <p>{profile.about}</p>
@@ -246,16 +234,16 @@ function Home() {
           <button className="contact-guide" onClick={() => openGuide()}><MessageCircle size={18} />Or ask the project guide first</button>
         </div>
       </section>
-      <footer className="shell footer"><span>Simran Kalkeri, {new Date().getFullYear()}</span><a href="#home">back to top</a></footer>
+      <footer className="shell footer"><span>Simran Kalkeri, {new Date().getFullYear()}</span><span>Illustrations are concept art, not photos.</span></footer>
     </main>
 
     <div className={"launcher-wrap" + (panelOpen ? " is-hidden" : "")} inert={panelOpen}>
-      {pastHero && !teaserDismissed && <div className="teaser">
+      {!teaserDismissed && <div className="teaser">
         <button className="teaser-ask" onClick={() => openGuide(teaser)}>{teaser}</button>
         <button className="teaser-close" onClick={() => setTeaserDismissed(true)} aria-label="Hide suggestion"><X size={14} /></button>
       </div>}
       <button ref={launcher} className="launcher" onClick={() => openGuide()} aria-expanded={panelOpen} aria-controls="chat-panel">
-        <span className="launcher-face mini-face" aria-hidden="true" />
+        <span className="launcher-face" aria-hidden="true" />
         <span className="launcher-text"><strong>Ask about me</strong><small>Project guide</small></span>
       </button>
     </div>
