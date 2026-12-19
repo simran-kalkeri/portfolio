@@ -13,7 +13,7 @@ Lines starting with TODO(Simran) are stripped before the chatbot sees this file.
 # Frequently asked questions
 
 ## Which projects should I look at first?
-Simran's six featured projects are Cobot, a platform for assessing team projects and each student's own understanding; EchoLens, a customer-feedback intelligence platform with a live dashboard; the Web VLA Agent, a vision-language model that navigates real websites; the Payment Reconciliation Engine, which matches bank and UPI settlements; the Smart Helmet System, an IoT crash-detection system; and the Synapse AI Tutor, an adaptive tutor built for a Gen AI class hackathon. EchoLens is the one with a live demo you can open.
+Simran's six featured projects are Cobot, a platform for assessing team projects and each student's own understanding; EchoLens, a customer-feedback intelligence platform with a live dashboard; the Web VLA Agent, a vision-language model that navigates real websites; the Payment Reconciliation Engine, which matches bank and UPI settlements; the Smart Helmet System, an IoT crash-detection system; and the Synapse AI Tutor, an adaptive tutor built for a Gen AI class hackathon. EchoLens has a live demo you can open, and the Web VLA Agent has an interactive project site.
 
 ## What are Simran's AI and machine learning projects?
 Simran's AI and machine learning projects are the Web VLA Agent (a fine-tuned vision-language-action model), the Synapse AI Tutor (GraphRAG and adaptive assessment), EchoLens (a distilled multi-task model and an evidence-checked AI analyst), Cobot (bounded LLM-assisted question generation and evaluation), the Self-Healing ML Agent, the Modernizer Agent, the Email Summarizer, and the DC-SAM domain-generalisation project.

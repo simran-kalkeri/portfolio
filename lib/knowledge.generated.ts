@@ -1574,7 +1574,7 @@ export const docChunks: KnowledgeChunk[] = [
   {
     "id": "faq:which-projects-should-i-look-at-first",
     "title": "Frequently asked questions — Which projects should I look at first?",
-    "text": "Simran's six featured projects are Cobot, a platform for assessing team projects and each student's own understanding; EchoLens, a customer-feedback intelligence platform with a live dashboard; the Web VLA Agent, a vision-language model that navigates real websites; the Payment Reconciliation Engine, which matches bank and UPI settlements; the Smart Helmet System, an IoT crash-detection system; and the Synapse AI Tutor, an adaptive tutor built for a Gen AI class hackathon. EchoLens is the one with a live demo you can open.",
+    "text": "Simran's six featured projects are Cobot, a platform for assessing team projects and each student's own understanding; EchoLens, a customer-feedback intelligence platform with a live dashboard; the Web VLA Agent, a vision-language model that navigates real websites; the Payment Reconciliation Engine, which matches bank and UPI settlements; the Smart Helmet System, an IoT crash-detection system; and the Synapse AI Tutor, an adaptive tutor built for a Gen AI class hackathon. EchoLens has a live demo you can open, and the Web VLA Agent has an interactive project site.",
     "url": "https://github.com/simran-kalkeri",
     "tags": [
       "Frequently asked questions",
@@ -4083,7 +4083,7 @@ export const docChunks: KnowledgeChunk[] = [
   {
     "id": "web-vla-agent:summary",
     "title": "Web VLA Agent — Summary",
-    "text": "Web VLA Agent is a solo project by Simran: a vision-language-action (VLA) agent that completes tasks on real websites from a plain-English instruction such as \"Search for weather in New York\". At each step it looks at a screenshot plus a numbered list of interactive page elements and outputs one JSON action (click, type, select, scroll or stop), which is then run in a real browser. The model is Qwen2-VL-2B-Instruct fine-tuned with 4-bit QLoRA on Multimodal-Mind2Web. The project also has a Playwright environment, robustness augmentations, uncertainty-based regeneration, failure detection, and evaluation of element accuracy, action accuracy and task success.",
+    "text": "Web VLA Agent is a solo project by Simran: a vision-language-action (VLA) agent that completes tasks on real websites from a plain-English instruction such as \"Search for weather in New York\". At each step it looks at a screenshot plus a numbered list of interactive page elements and outputs one JSON action (click, type, select, scroll or stop), which is then run in a real browser. The model is Qwen3-VL-2B-Instruct fine-tuned with 4-bit QLoRA on Multimodal-Mind2Web. Fine-tuning raised fully correct steps on unseen tasks from 6.0% to 51.4%. The project also has a Playwright environment, checks before and after every live action, re-asking when the model is unsure, failure detection, and a project site that shows 1,419 real test steps.",
     "url": "https://github.com/simran-kalkeri/web-vla-agent",
     "tags": [
       "Web VLA Agent",
@@ -4116,7 +4116,7 @@ export const docChunks: KnowledgeChunk[] = [
   {
     "id": "web-vla-agent:how-it-works-1",
     "title": "Web VLA Agent — How it works",
-    "text": "The Web VLA Agent runs a perceive, reason, act loop (inference/run_agent.py):\n\n1. Open the page in Chromium via Playwright (viewport 1280x720).\n2. Extract state: a PNG screenshot, plus DOM elements with tag, text, attributes, visibility and bounding box, and a serialized DOM.\n3. Build candidates: keep visible, interactable elements (button, input, textarea, select, a, option, label, summary, or ARIA roles like button, link, textbox, combobox). Score each by how many task words appear in its text, placeholder, aria-label, title, name, value or alt; inputs get +3 if the task says \"type\", \"enter\", \"fill\" and similar. Keep the top 64, shuffle them, and number them from 0.\n4. Build the prompt (see the next section) and generate a short JSON action (temperature 0.2, top-p 0.9, max 64 tokens), recording the average token log-probability.\n5. Parse and validate the JSON (handles code fences and JSON buried in text), and regenerate if needed (see the uncertainty section).\n6. Mask impossible actions: TYPE with no typeable field becomes CLICK, SELECT with no select element becomes CLICK, and out-of-range indexes are clamped.",
+    "text": "The Web VLA Agent runs a perceive, reason, act loop (inference/run_agent.py):\n\n1. Open the page in Chromium via Playwright (viewport 1280x720).\n2. Extract state: a PNG screenshot, plus DOM elements with tag, text, attributes, visibility and bounding box, and a serialized DOM.\n3. Build candidates: keep visible, interactable elements (button, input, textarea, select, a, option, label, summary, or ARIA roles like button, link, textbox, combobox). Score each by how many task words appear in its text, placeholder, aria-label, title, name, value or alt; inputs get +3 if the task says \"type\", \"enter\", \"fill\" and similar. Keep the top 64, shuffle them, and number them from 0.\n4. Build the prompt (see the next section) and generate a short JSON action (temperature 0.1), recording the model's confidence in it.\n5. Parse and validate the JSON (handles code fences and JSON buried in text), and regenerate if needed (see the uncertainty section).\n6. Mask impossible actions: TYPE with no typeable field becomes CLICK, SELECT with no select element becomes CLICK, and out-of-range indexes are clamped.",
     "url": "https://github.com/simran-kalkeri/web-vla-agent",
     "tags": [
       "Web VLA Agent",
@@ -4127,7 +4127,7 @@ export const docChunks: KnowledgeChunk[] = [
   {
     "id": "web-vla-agent:how-it-works-2",
     "title": "Web VLA Agent — How it works",
-    "text": "7. Execute the action on the real DOM node. If no valid action comes out, auto-scroll down (up to 3 times) to reveal more elements.\n8. Check for failure and repeat. A failure detector stops the run on a stale page (unchanged 3 steps in a row), an error page (404, 500, \"not found\"), a repeating action pattern (window of 4), or more than 30 steps. The run also ends on STOP/DONE, or when the same action repeats three times. If a CAPTCHA appears and the browser is visible, the agent pauses for a human to solve it.",
+    "text": "7. Check and execute the action on the real DOM node, then check that the page responded (see the action checks section). If no valid action comes out, auto-scroll down (up to 3 times) to reveal more elements.\n8. Check for failure and repeat. A failure detector stops the run on a stale page (unchanged 3 steps in a row), an error page (404, 500, \"not found\"), a repeating action pattern (window of 4), or more than 30 steps. The run also ends on STOP/DONE, or when the same action repeats three times. If a CAPTCHA appears and the browser is visible, the agent pauses for a human to solve it.",
     "url": "https://github.com/simran-kalkeri/web-vla-agent",
     "tags": [
       "Web VLA Agent",
@@ -4138,7 +4138,7 @@ export const docChunks: KnowledgeChunk[] = [
   {
     "id": "web-vla-agent:what-the-model-sees-at-each-step",
     "title": "Web VLA Agent — What the model sees at each step",
-    "text": "At each step, the Web VLA Agent's model gets a system prompt and a user message with the screenshot and a text prompt (models/prompt_builder.py). The system prompt lists the allowed actions (CLICK, TYPE, SELECT, SCROLL, STOP), says TYPE needs a \"value\" and CLICK needs a \"candidate\", gives examples, and ends with \"Return ONLY JSON.\"\n\nThe user text has these sections:\n- [USER TASK]: the instruction.\n- [CONTEXT]: current URL and page title (in training, the website name).\n- [PAGE STRUCTURE]: serialized DOM, cut to 2,000 characters (inference only).\n- [ACTION HISTORY]: the last 10 actions, or \"No previous actions.\"\n- [CANDIDATE ELEMENTS]: one line per candidate, e.g. [3] BUTTON \"Search\" @(0.48,0.12). The label is the element text, or its placeholder, aria-label or name. @(x,y) is its position as a fraction of the 1280x720 viewport, so the list can be matched to the screenshot.\n- \"Output exactly ONE JSON action:\"\n\nThe answer looks like {\"action\":\"CLICK\",\"candidate\":2} or {\"action\":\"TYPE\",\"candidate\":0,\"value\":\"John\"}. Screenshot resolution is capped (about 450 vision tokens) so image, 64 candidates and history fit in 2,048 tokens.",
+    "text": "At each step, the Web VLA Agent's model gets a system prompt and a user message with the screenshot and a text prompt (models/prompt_builder.py). The system prompt lists the allowed actions (CLICK, TYPE, SELECT, SCROLL, STOP), says TYPE needs a \"value\" and CLICK needs a \"candidate\", gives examples, and ends with \"Return ONLY JSON.\"\n\nThe user text has these sections:\n- [USER TASK]: the instruction.\n- [CONTEXT]: current URL and page title (in training, the website name).\n- [PAGE STRUCTURE]: serialized DOM, cut to 2,000 characters (inference only).\n- [ACTION HISTORY]: the last 10 actions, or \"No previous actions.\"\n- [CANDIDATE ELEMENTS]: one line per candidate, e.g. [3] BUTTON \"Search\" @(0.48,0.12). The label is the element text, or its placeholder, aria-label or name. @(x,y) is its position as a fraction of the 1280x720 viewport, so the list can be matched to the screenshot.\n- \"Output exactly ONE JSON action:\"\n\nThe answer looks like {\"action\":\"CLICK\",\"candidate\":2} or {\"action\":\"TYPE\",\"candidate\":0,\"value\":\"John\"}. Screenshot resolution is capped (a vision token budget) so image, 64 candidates and history fit in 2,048 tokens.",
     "url": "https://github.com/simran-kalkeri/web-vla-agent",
     "tags": [
       "Web VLA Agent",
@@ -4160,7 +4160,7 @@ export const docChunks: KnowledgeChunk[] = [
   {
     "id": "web-vla-agent:architecture",
     "title": "Web VLA Agent — Architecture",
-    "text": "The Web VLA Agent is a Python package with these parts:\n\n- Data (data/): Mind2Web loading, candidate building, trajectory grouping, synthetic scroll samples, HTML parsing and augmentations.\n- Models (models/): the Qwen2-VL wrapper (4-bit loading, LoRA, generation with log-probs, beams, loss), prompt builder, action decoder, uncertainty module, an optional sentence-embedding candidate ranker, an optional task planner that splits a task into 2-6 subgoals, and a Groq cloud backend with the same interface.\n- Environment (environment/): a gym-style Playwright wrapper (reset, step, extract_state) with a mock mode, and a DOM serializer.\n- Training, evaluation, inference and failure detection modules, plus one YAML config loaded into dataclasses and JSON Lines logging.\n\nThere are two inference backends: local (the fine-tuned Qwen2-VL, GPU recommended) and groq (a hosted vision model, default meta-llama/llama-4-scout-17b-16e-instruct, no local GPU). run_tasks.py runs a list of tasks in sequence and prints a pass/fail summary.",
+    "text": "The Web VLA Agent is a Python package with these parts:\n\n- Data (data/): Mind2Web loading, candidate building, trajectory grouping, synthetic scroll samples, HTML parsing and augmentations.\n- Models (models/): the Qwen-VL wrapper (4-bit loading, LoRA, generation with log-probs, beams, loss), prompt builder, action decoder, uncertainty module, an optional sentence-embedding candidate ranker, an optional task planner that splits a task into 2-6 subgoals, and a Groq cloud backend with the same interface.\n- Environment (environment/): a gym-style Playwright wrapper (reset, step, extract_state) with a mock mode, and a DOM serializer.\n- Training, evaluation, inference and failure detection modules, plus one YAML config loaded into dataclasses and JSON Lines logging.\n\nThere are two inference backends: local (the fine-tuned Qwen3-VL, GPU recommended) and groq (a hosted vision model, default qwen/qwen3.8-27b, no local GPU). run_tasks.py runs a list of tasks in sequence and prints a pass/fail summary.",
     "url": "https://github.com/simran-kalkeri/web-vla-agent",
     "tags": [
       "Web VLA Agent",
@@ -4171,7 +4171,7 @@ export const docChunks: KnowledgeChunk[] = [
   {
     "id": "web-vla-agent:key-design-decisions",
     "title": "Web VLA Agent — Key design decisions",
-    "text": "These are the main design decisions in the Web VLA Agent and the reasons for them.\n\n- Candidate indexes instead of raw DOM ids. An earlier version had the model pick an element_id from up to 12,000 characters of DOM. A short numbered list of 64 is shorter, easier to validate and easy to map back.\n- Shuffle candidates in training and inference. Otherwise the model learns \"the answer is usually first\", and shuffling in both keeps training and inference consistent.\n- One candidate count everywhere (64). Training, inference and evaluation all use 64 candidates.\n- Positions in the prompt. @(x,y) links the text list to the screenshot.\n- Two-stage curriculum. Stage 1 learns single steps; Stage 2 learns whole trajectories with the true action history (teacher forcing).\n- Low-temperature sampling, not greedy decoding. The code notes greedy decoding gave degenerate output with the LoRA model, such as always predicting SCROLL.\n- One processor call per batch. Per-sample calls broke Qwen2-VL's image grid mapping.",
+    "text": "These are the main design decisions in the Web VLA Agent and the reasons for them.\n\n- Candidate indexes instead of raw DOM ids. An earlier version had the model pick an element_id from up to 12,000 characters of DOM. A short numbered list of 64 is shorter, easier to validate and easy to map back.\n- Shuffle candidates in training and inference. Otherwise the model learns \"the answer is usually first\", and shuffling in both keeps training and inference consistent.\n- One candidate count everywhere (64). Training, inference and evaluation all use 64 candidates.\n- Positions in the prompt. @(x,y) links the text list to the screenshot.\n- Two-stage curriculum. Stage 1 learns single steps; Stage 2 learns whole trajectories with the true action history (teacher forcing).\n- Low-temperature sampling, not greedy decoding. The code notes greedy decoding gave degenerate output with the LoRA model, such as always predicting SCROLL.\n- One processor call per batch. Per-sample calls broke the Qwen-VL image grid mapping.",
     "url": "https://github.com/simran-kalkeri/web-vla-agent",
     "tags": [
       "Web VLA Agent",
@@ -4182,7 +4182,7 @@ export const docChunks: KnowledgeChunk[] = [
   {
     "id": "web-vla-agent:qlora-and-training-settings",
     "title": "Web VLA Agent — QLoRA and training settings",
-    "text": "The Web VLA Agent fine-tunes Qwen/Qwen2-VL-2B-Instruct with QLoRA (configs/default.yaml, models/vla_model.py):\n\n- 4-bit NF4 quantization with double quantization and bfloat16 compute.\n- LoRA rank 16, alpha 32, dropout 0.05.\n- Targets: q/k/v/o_proj and gate/up/down_proj in the language model, plus the fc1/fc2 layers of the vision-language merger, found automatically (a unit test checks the discovery).\n- AdamW, learning rate 2e-4, weight decay 0.01, cosine schedule with 10% warmup, gradient clipping 1.0, BF16, seed 42.\n- Batch size 1 with 8 accumulation steps (effective 8), max sequence length 2,048.\n- Stage 1: 3 epochs. Stage 2: 5 epochs.\n- Loss only on the JSON answer; prompt and padding tokens are masked.",
+    "text": "The Web VLA Agent fine-tunes Qwen/Qwen3-VL-2B-Instruct with QLoRA (configs/default.yaml, models/vla_model.py):\n\n- 4-bit NF4 quantization with double quantization; bfloat16 where the GPU supports it, float16 on Kaggle's T4.\n- LoRA rank 16, alpha 32, dropout 0.05.\n- Targets: q/k/v/o_proj and gate/up/down_proj in the language model, plus the fc1/fc2 layers of the vision-language merger, found automatically (a unit test checks the discovery).\n- AdamW, learning rate 2e-4, weight decay 0.01, cosine schedule with 10% warmup, gradient clipping 1.0, seed 42.\n- Batch size 1 with 8 accumulation steps (effective 8), max sequence length 2,048.\n- Config defaults: Stage 1 for 3 epochs, Stage 2 for 5 epochs.\n- The run behind the published results: Stage 1 only, 2 epochs on 1,949 random training steps, about 4.5 hours on a free Kaggle T4 GPU.\n- Loss only on the JSON answer; prompt and padding tokens are masked.",
     "url": "https://github.com/simran-kalkeri/web-vla-agent",
     "tags": [
       "Web VLA Agent",
@@ -4224,9 +4224,31 @@ export const docChunks: KnowledgeChunk[] = [
     "projectId": "web-vla-agent"
   },
   {
-    "id": "web-vla-agent:results-and-evaluation",
+    "id": "web-vla-agent:how-the-action-checks-work",
+    "title": "Web VLA Agent — How the action checks work",
+    "text": "The Web VLA Agent checks every live action before and after it runs (inference/action_checks.py).\n\n- Before: the element must still be the one the model picked, be visible, enabled and not covered, and be the right kind (a text field for TYPE, a dropdown with that option for SELECT).\n- After: the page must respond. Typed text must be in the field, and a click must change something.\n- Repair: a click or typing with no effect is redone once with real mouse and keyboard events, and a covered element gets one Escape press to close the overlay.\n- Ask again: if the element still fails, the model is asked again without it. An answer with confidence below 0.95 is asked four more times with the candidates shuffled, and the majority answer is used.",
+    "url": "https://github.com/simran-kalkeri/web-vla-agent",
+    "tags": [
+      "Web VLA Agent",
+      "How the action checks work"
+    ],
+    "projectId": "web-vla-agent"
+  },
+  {
+    "id": "web-vla-agent:results-and-evaluation-1",
     "title": "Web VLA Agent — Results and evaluation",
-    "text": "The Web VLA Agent's evaluation (evaluation/evaluate.py) runs on three Mind2Web test splits: test_task (new tasks, seen sites), test_website (new sites, seen domains) and test_domain (new domains). It reports parse success rate, element accuracy (checked by stable node id), action accuracy, value accuracy, full match (action + element + value), task success rate (every step must fully match), per-action precision/recall/F1, mean and p95 latency, and a failure breakdown, saved to evaluation_results.json.",
+    "text": "The Web VLA Agent was evaluated on three Multimodal-Mind2Web test splits, 500 random steps each. A step counts only if the element, the action and the typed value are all right.\n\n- New tasks (Cross-Task): 6.0% of steps right before fine-tuning, 51.4% after.\n- New websites (Cross-Website): 3.6% before, 48.2% after.\n- New domains (Cross-Domain): 6.4% before, 41.8% after.\n\nWith 500 steps the margin of error is about 4.4 points. Each step offers the right element among up to 64 candidates, so these numbers are not directly comparable to the Mind2Web leaderboard.\n\nConfidence: on the half of steps the fine-tuned model is most sure of, 82% are fully correct (AUROC 0.91), which makes confidence a useful signal for when to check again. Re-asking on the least confident half of steps added 1.8 to 3.2 points with no extra training.",
+    "url": "https://github.com/simran-kalkeri/web-vla-agent",
+    "tags": [
+      "Web VLA Agent",
+      "Results and evaluation"
+    ],
+    "projectId": "web-vla-agent"
+  },
+  {
+    "id": "web-vla-agent:results-and-evaluation-2",
+    "title": "Web VLA Agent — Results and evaluation",
+    "text": "Live test shop: on 12 tasks in a small shop built for the test, with some faults added on purpose, task success rose from 54.4% without checks to 70.0% with action checks and re-asking (180 runs each). Almost all of the gain comes from buttons that ignore scripted clicks.",
     "url": "https://github.com/simran-kalkeri/web-vla-agent",
     "tags": [
       "Web VLA Agent",
@@ -4237,7 +4259,7 @@ export const docChunks: KnowledgeChunk[] = [
   {
     "id": "web-vla-agent:tech-stack",
     "title": "Web VLA Agent — Tech stack",
-    "text": "These are the technologies the Web VLA Agent uses and what each one does.\n\n- Qwen2-VL-2B-Instruct: the vision-language backbone.\n- PyTorch, Transformers, PEFT, bitsandbytes, Accelerate: loading, 4-bit quantization, LoRA and training.\n- qwen-vl-utils, Pillow, NumPy: image handling and augmentations.\n- Hugging Face Datasets: Multimodal-Mind2Web (README: 137 websites, 31 domains).\n- Playwright (Chromium): the live browser.\n- sentence-transformers (all-MiniLM-L6-v2): optional semantic candidate ranking.\n- Groq API: optional cloud backend.\n- PyYAML, pytest: config and tests. Python 3.10+, MIT license.",
+    "text": "These are the technologies the Web VLA Agent uses and what each one does.\n\n- Qwen3-VL-2B-Instruct: the vision-language backbone.\n- PyTorch, Transformers, PEFT, bitsandbytes, Accelerate: loading, 4-bit quantization, LoRA and training.\n- qwen-vl-utils, Pillow, NumPy: image handling and augmentations.\n- Hugging Face Datasets: Multimodal-Mind2Web (README: 137 websites, 31 domains).\n- Playwright (Chromium): the live browser.\n- sentence-transformers (all-MiniLM-L6-v2): optional semantic candidate ranking.\n- Groq API: optional cloud backend.\n- PyYAML, pytest: config and tests. Python 3.10+, MIT license.",
     "url": "https://github.com/simran-kalkeri/web-vla-agent",
     "tags": [
       "Web VLA Agent",
@@ -4259,7 +4281,7 @@ export const docChunks: KnowledgeChunk[] = [
   {
     "id": "web-vla-agent:next-steps",
     "title": "Web VLA Agent — Next steps",
-    "text": "Next steps for the Web VLA Agent include a third training stage with reinforcement-learning fine-tuning, and making wider use of its beam-disagreement check, threshold calibration, semantic candidate ranker and task planner in the live loop.",
+    "text": "Next steps for the Web VLA Agent include a third training stage with reinforcement-learning fine-tuning, and making wider use of its semantic candidate ranker and task planner in the live loop.",
     "url": "https://github.com/simran-kalkeri/web-vla-agent",
     "tags": [
       "Web VLA Agent",
@@ -4270,7 +4292,7 @@ export const docChunks: KnowledgeChunk[] = [
   {
     "id": "web-vla-agent:links",
     "title": "Web VLA Agent — Links",
-    "text": "These are the public links for the Web VLA Agent.\n\n- Repository: https://github.com/simran-kalkeri/web-vla-agent\n- Dataset: osunlp/Multimodal-Mind2Web on Hugging Face\n- Base model: Qwen/Qwen2-VL-2B-Instruct on Hugging Face",
+    "text": "These are the public links for the Web VLA Agent.\n\n- Repository: https://github.com/simran-kalkeri/web-vla-agent\n- Project site: https://simran-kalkeri.github.io/web-vla-agent/\n- Dataset: osunlp/Multimodal-Mind2Web on Hugging Face\n- Base model: Qwen/Qwen3-VL-2B-Instruct on Hugging Face",
     "url": "https://github.com/simran-kalkeri/web-vla-agent",
     "tags": [
       "Web VLA Agent",
@@ -4281,7 +4303,7 @@ export const docChunks: KnowledgeChunk[] = [
   {
     "id": "web-vla-agent:frequently-asked-questions-1",
     "title": "Web VLA Agent — What is the Web VLA Agent?",
-    "text": "A Qwen2-VL-2B model fine-tuned with 4-bit QLoRA on Multimodal-Mind2Web that reads a page's screenshot and a numbered element list and outputs one JSON action at a time, run in a real browser by Playwright.",
+    "text": "A Qwen3-VL-2B model fine-tuned with 4-bit QLoRA on Multimodal-Mind2Web that reads a page's screenshot and a numbered element list and outputs one JSON action at a time, run in a real browser by Playwright.",
     "url": "https://github.com/simran-kalkeri/web-vla-agent",
     "tags": [
       "Web VLA Agent",
@@ -4358,7 +4380,7 @@ export const docChunks: KnowledgeChunk[] = [
   {
     "id": "web-vla-agent:frequently-asked-questions-8",
     "title": "Web VLA Agent — How was it trained?",
-    "text": "Stage 1 on single steps (3 epochs), then Stage 2 on full trajectories with the true history (5 epochs), with loss only on the JSON answer.",
+    "text": "The published results come from Stage 1 training on single steps: 1,949 example steps for 2 epochs, about 4.5 hours on a free Kaggle T4, with loss only on the JSON answer. The code also has a Stage 2 that trains on full trajectories with the true history.",
     "url": "https://github.com/simran-kalkeri/web-vla-agent",
     "tags": [
       "Web VLA Agent",
@@ -4368,6 +4390,17 @@ export const docChunks: KnowledgeChunk[] = [
   },
   {
     "id": "web-vla-agent:frequently-asked-questions-9",
+    "title": "Web VLA Agent — How well does it work?",
+    "text": "After fine-tuning, 51.4% of steps on unseen Mind2Web tasks are fully correct, up from 6.0% before. On the half of steps it is most confident about, 82% are correct.",
+    "url": "https://github.com/simran-kalkeri/web-vla-agent",
+    "tags": [
+      "Web VLA Agent",
+      "faq"
+    ],
+    "projectId": "web-vla-agent"
+  },
+  {
+    "id": "web-vla-agent:frequently-asked-questions-10",
     "title": "Web VLA Agent — What augmentations are there and why?",
     "text": "DOM perturbation, visual jitter/blur/crop, text masking and a consistency loss, to reduce dependence on site-specific markup and looks, plus synthetic SCROLL samples to teach scrolling.",
     "url": "https://github.com/simran-kalkeri/web-vla-agent",
@@ -4378,7 +4411,7 @@ export const docChunks: KnowledgeChunk[] = [
     "projectId": "web-vla-agent"
   },
   {
-    "id": "web-vla-agent:frequently-asked-questions-10",
+    "id": "web-vla-agent:frequently-asked-questions-11",
     "title": "Web VLA Agent — How does the uncertainty check work?",
     "text": "If the average token log-probability is below -2.0 and the output is invalid, the agent regenerates up to twice. The uncertainty module also has a beam-disagreement check, where under 50% agreement among beams marks a step as uncertain.",
     "url": "https://github.com/simran-kalkeri/web-vla-agent",
@@ -4389,7 +4422,7 @@ export const docChunks: KnowledgeChunk[] = [
     "projectId": "web-vla-agent"
   },
   {
-    "id": "web-vla-agent:frequently-asked-questions-11",
+    "id": "web-vla-agent:frequently-asked-questions-12",
     "title": "Web VLA Agent — How does it avoid getting stuck?",
     "text": "It stops on stale pages, error pages, repeated action patterns, repeating the same action three times, or 30 steps.",
     "url": "https://github.com/simran-kalkeri/web-vla-agent",
@@ -4400,7 +4433,7 @@ export const docChunks: KnowledgeChunk[] = [
     "projectId": "web-vla-agent"
   },
   {
-    "id": "web-vla-agent:frequently-asked-questions-12",
+    "id": "web-vla-agent:frequently-asked-questions-13",
     "title": "Web VLA Agent — Can it run without a GPU?",
     "text": "Yes, with the Groq backend, or in mock mode for tests.",
     "url": "https://github.com/simran-kalkeri/web-vla-agent",
