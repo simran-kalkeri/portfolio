@@ -114,7 +114,7 @@ export default function ProjectPage({ slug }: { slug: string }) {
     <a className="skip-link" href="#pp-main">Skip to content</a>
     <header className="site-header">
       <div className="shell header-inner">
-        <a className="wordmark" href="./" onClick={(ev) => { ev.preventDefault(); backToProjects(); }}>simran kalkeri</a>
+        <a className="wordmark" href="./" onClick={(ev) => { ev.preventDefault(); backToProjects(); }}><span className="mini-face" aria-hidden="true" />simran</a>
         <nav aria-label="Project"><button type="button" className="pp-back" onClick={backToProjects}><ArrowLeft size={17} aria-hidden="true" />All projects</button></nav>
         <button className="mode-toggle" onClick={() => setThemeMode(currentMode() === "dark" ? "light" : "dark")} aria-label="Switch between light and dark mode">
           <Moon className="icon-moon" size={18} aria-hidden="true" /><Sun className="icon-sun" size={18} aria-hidden="true" />

@@ -242,7 +242,7 @@ h2{font:800 clamp(36px,5vw,60px)/1 var(--display);letter-spacing:-.035em;font-st
 .launcher{display:flex;align-items:center;gap:12px;padding:6px 20px 6px 6px;border-radius:99px;background:var(--pink);border:2px solid var(--ink);box-shadow:var(--shadow);text-align:left;transition:transform .12s,box-shadow .12s}
 .launcher:hover{transform:translate(-2px,-2px);box-shadow:7px 7px 0 var(--ink)}
 .launcher:active{transform:translate(3px,3px);box-shadow:2px 2px 0 var(--ink)}
-.launcher-face{position:relative;width:52px;height:52px;border-radius:50%;border:2px solid var(--ink);background:var(--teal) url("/assets/hero-girl-v2.png") no-repeat;background-size:250px auto;background-position:-117px -20px}
+.launcher-face{position:relative;width:52px;height:52px;border-radius:50%;border:2px solid var(--ink);background-color:var(--paper)}
 .launcher-face::after{content:"";position:absolute;right:-3px;top:-3px;width:13px;height:13px;border-radius:50%;background:#4ade80;border:2px solid var(--ink)}
 .launcher-text{display:flex;flex-direction:column;line-height:1.15}
 .launcher-text strong{font:800 18px/1.1 var(--display);letter-spacing:-.01em}

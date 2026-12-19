@@ -1,22 +1,11 @@
 "use client";
-// The landing hero: a terminal on a faint grid, with pixel pets and props around it,
-// and three dot-eating bugs that roam the whole hero.
+// The terminal in the About section, with pixel pets and props around it.
 import { Sprite, CAT, SLIME, GEAR, PLANT, LAPTOP } from "./sprites";
 import { Terminal } from "./terminal";
-import { Roamer } from "./roamer";
-import { PetReactions } from "./pets";
 import type { Project } from "../../lib/portfolio-data";
-
-const ROAM_AVOID = ["#hero-title", ".hero .lede"];
-
-/** Goes inside the hero <section>: the bugs roam all of it. */
-export function HeroCritters({ host }: { host: React.RefObject<HTMLElement | null> }) {
-  return <><Roamer host={host} target=".hd-scene .hb-term" avoid={ROAM_AVOID} /><PetReactions /></>;
-}
 
 export function HeroScene({ openProject, askGuide }: { openProject: (p: Project) => void; askGuide: (q?: string) => void }) {
   return <div className="hd-scene">
-    <div className="hd-gridlines" aria-hidden="true" />
     <div className="hd-frame"><Terminal openProject={openProject} askGuide={askGuide} /></div>
     <div className="hd-art">
       <Sprite frames={GEAR} className="hd-gear g1" scale={5} /><Sprite frames={GEAR} className="hd-gear g2" scale={3} />

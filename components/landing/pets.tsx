@@ -1,11 +1,11 @@
 "use client";
-// The pets react when clicked, and when the hero terminal talks to them.
+// The pets react when clicked, and when the terminal talks to them.
 // Anything can call petReact("cat" | "slime" | "bug" | "gear", "text") to make one react.
 import { useEffect } from "react";
 
 export type Pet = "cat" | "slime" | "bug" | "gear";
-// The hero's pets, and the pet corner in a project page's project file.
-const SEL: Record<Pet, string> = { cat: ".hd-scene .hd-cat, .pp-pets .pp-cat", slime: ".hd-scene .hd-slime, .pp-pets .pp-slime", bug: ".rm-bug, .pp-pets .pp-bug", gear: ".hd-scene .hd-gear.g1" };
+// The About section's pets, and the pet corner in a project page's project file.
+const SEL: Record<Pet, string> = { cat: ".hd-scene .hd-cat, .pp-pets .pp-cat", slime: ".hd-scene .hd-slime, .pp-pets .pp-slime", bug: ".pp-pets .pp-bug", gear: ".hd-scene .hd-gear.g1" };
 const LINES: Record<Pet, string[]> = {
   cat: ["meow", "purr…", "mrrp?", "*stretches*"],
   slime: ["blub!", "boing", "squish"],
@@ -37,8 +37,7 @@ export function PetReactions() {
         if (busy.has(el)) continue;
         busy.add(el); setTimeout(() => busy.delete(el), 700);
         const lines = LINES[pet]; say(el, text ?? lines[Math.floor(Math.random() * lines.length)]);
-        if (pet === "bug" && !el.classList.contains("rm-bug")) el.animate([{ rotate: "0deg" }, { rotate: "360deg" }], { duration: 800, easing: "steps(8)" });
-        else if (pet === "bug") window.dispatchEvent(new CustomEvent("roamer-spin", { detail: { i: only ? Number((el as HTMLElement).dataset.i) : undefined } }));
+        if (pet === "bug") el.animate([{ rotate: "0deg" }, { rotate: "360deg" }], { duration: 800, easing: "steps(8)" });
         else el.animate(MOVES[pet], { duration: pet === "gear" ? 900 : 600, easing: "steps(4)" });
       }
     };
