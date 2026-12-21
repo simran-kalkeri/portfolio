@@ -650,7 +650,7 @@ export const docChunks: KnowledgeChunk[] = [
   {
     "id": "dc-sam:summary",
     "title": "DC-SAM (Domain-Consistent SAM) — Summary",
-    "text": "DC-SAM (Domain-Consistent Sharpness-Aware Minimization) is a team project on domain generalisation: training an image classifier on several visual domains so that it still works on a domain it never saw. It is built on a fork of Facebook Research's DomainBed benchmark and adds a new algorithm, DCSAM, that combines Sharpness-Aware Minimization with a domain-balanced loss and CORAL feature alignment. The repository README reports DC-SAM above ERM and ERM++ on PACS and VLCS with a ResNet-18 backbone.",
+    "text": "DC-SAM is a domain generalisation algorithm added to a fork of DomainBed, the PyTorch benchmark suite from Facebook Research. It takes the CORAL objective (cross-entropy plus feature alignment between domains) and trains it with Sharpness-Aware Minimization (SAM). The project compares ERM, SAM, CORAL and DC-SAM over 96 runs on PACS and VLCS. Plain SAM had the best average on both datasets and DC-SAM came second, ahead of ERM and CORAL. It was a team project.",
     "url": "https://github.com/simran-kalkeri/domain-bed",
     "tags": [
       "DC-SAM (Domain-Consistent SAM)",
@@ -661,7 +661,7 @@ export const docChunks: KnowledgeChunk[] = [
   {
     "id": "dc-sam:why-simran-built-it",
     "title": "DC-SAM (Domain-Consistent SAM) — Why Simran built it",
-    "text": "DC-SAM was built by Simran's team as a project on domain generalisation, starting from the reasoning that vanilla Sharpness-Aware Minimization computes one perturbation from gradients pooled over all domains, so high-loss domains dominate it. The team wanted the project to show that a focused change to the training step, giving every domain equal weight and aligning features across domains, can improve accuracy on unseen domains in a same-backbone comparison on the DomainBed benchmark.",
+    "text": "DC-SAM was built by Simran's team as a project on domain generalisation. The team wanted to find out whether combining sharpness-aware training with feature alignment across domains improves accuracy on unseen domains, in a same-backbone comparison on the DomainBed benchmark.",
     "url": "https://github.com/simran-kalkeri/domain-bed",
     "tags": [
       "DC-SAM (Domain-Consistent SAM)",
@@ -672,7 +672,7 @@ export const docChunks: KnowledgeChunk[] = [
   {
     "id": "dc-sam:the-problem",
     "title": "DC-SAM (Domain-Consistent SAM) — The problem",
-    "text": "DC-SAM targets domain shift. A model trained on photos, cartoons and paintings often fails on sketches, because it learns features tied to the training domains. Domain generalisation methods try to learn features that carry over. Sharpness-Aware Minimization (SAM) looks for flat minima, which tend to generalise better, but vanilla SAM computes one perturbation from gradients pooled over all domains. The project's reasoning is that high-loss domains then dominate the perturbation direction and easier domains get little flatness regularisation. DC-SAM tries to make every domain count equally and also align features across domains.",
+    "text": "DC-SAM targets domain shift. A model trained on photos, cartoons and paintings often fails on sketches, because it learns features tied to the training domains. Two known ideas help in different ways: SAM looks for flat minima, which tend to generalise better, and CORAL pulls the feature statistics of the training domains together. The project asks whether the two are better together than apart.",
     "url": "https://github.com/simran-kalkeri/domain-bed",
     "tags": [
       "DC-SAM (Domain-Consistent SAM)",
@@ -683,7 +683,7 @@ export const docChunks: KnowledgeChunk[] = [
   {
     "id": "dc-sam:how-it-works",
     "title": "DC-SAM (Domain-Consistent SAM) — How it works",
-    "text": "DC-SAM runs this training step (the update method of the DCSAM class in domainbed/algorithms.py):\n1. Concatenate one minibatch from each training domain and run a single forward pass through the featurizer and classifier.\n2. Slice the logits and features back out by domain. Compute cross-entropy per domain and average them, so each domain has equal weight (domain-balanced CE).\n3. Compute a CORAL loss: for every pair of domains, the squared Frobenius distance between their feature covariance matrices, normalised by 4d² and averaged over pairs.\n4. Total loss = balanced CE + lambda_feat × CORAL.\n5. SAM first step: backpropagate, then move the weights a distance rho (default 0.05) along the normalised gradient.\n6. SAM second step: recompute the same loss at the perturbed weights, backpropagate, restore the original weights, and update with the base optimizer.\nThe effect is a flat minimum that is also encouraged to be domain-invariant.",
+    "text": "DC-SAM runs this training step:\n1. Take one minibatch from each training domain (32 images per domain).\n2. Compute cross-entropy, averaged over the domains.\n3. Compute the CORAL penalty: how far apart the feature means and covariances of each pair of domains are.\n4. Total loss = cross-entropy + mmd_gamma × CORAL penalty.\n5. SAM first step: move the weights a distance rho (0.05) uphill along the normalised gradient.\n6. SAM second step: recompute the same loss there, restore the original weights, and update with Adam.\nWith the CORAL weight at 0 it is exactly plain SAM, and with rho at 0 it is exactly plain CORAL. Tests check both. There is no extra re-weighting of domains.",
     "url": "https://github.com/simran-kalkeri/domain-bed",
     "tags": [
       "DC-SAM (Domain-Consistent SAM)",
@@ -694,7 +694,7 @@ export const docChunks: KnowledgeChunk[] = [
   {
     "id": "dc-sam:architecture",
     "title": "DC-SAM (Domain-Consistent SAM) — Architecture",
-    "text": "DC-SAM lives inside the DomainBed codebase. The main pieces added or changed are:\n- domainbed/sam.py: a SAM optimizer wrapper with first_step and second_step around a base optimizer.\n- domainbed/algorithms.py: the DCSAM class (subclass of ERM) and an earlier AugSAM variant (SAM plus augmentation consistency).\n- domainbed/hparams_registry.py: DC-SAM hyperparameters (rho, lambda_feat, lambda_var), ResNet-18 by default for DCSAM/AugSAM, and batch size 16 because each step needs two forward passes.\n- run_fair_comparison.py and run_vlcs_comparison.py: scripts that train ERM, ERM++ and DC-SAM with the same ResNet-18 backbone (no AugMix) on every held-out test domain and build a summary table.\n- download_pacs_hf.py: a PACS downloader from Hugging Face.\nEverything else (datasets, networks, training script, model selection) is standard DomainBed.",
+    "text": "DC-SAM lives inside the DomainBed codebase as one more algorithm, next to a plain SAM baseline and the existing ERM and CORAL. The SAM two-step update is shared code. The comparison script trains all four methods on the same data splits, and everything else (datasets, networks, training script, model selection) is standard DomainBed. The project site at https://simran-kalkeri.github.io/domain-bed/ shows the results.",
     "url": "https://github.com/simran-kalkeri/domain-bed",
     "tags": [
       "DC-SAM (Domain-Consistent SAM)",
@@ -705,7 +705,7 @@ export const docChunks: KnowledgeChunk[] = [
   {
     "id": "dc-sam:key-design-decisions",
     "title": "DC-SAM (Domain-Consistent SAM) — Key design decisions",
-    "text": "- DC-SAM averages cross-entropy per domain before the SAM ascent step, instead of pooling all samples, so no single domain dominates the perturbation.\n- CORAL alignment is computed from the same forward pass used for the loss, so it adds no extra network calls.\n- The comparison uses the same backbone for all methods (ResNet-18, no AugMix) so that differences come from the algorithm, not the network.\n- The commit history shows several versions. Earlier ones tried a feature consistency loss and a VREx-style domain-variance penalty, and an SGD base optimizer at lr 5e-5 that the scripts note was far too slow. The final version (v6) uses domain-balanced CE + CORAL with SGD-momentum SAM at lr 1e-3 in a single forward pass.\n- ResNet-18 was chosen over ResNet-50 for DC-SAM because each step does two forward passes.",
+    "text": "- A 2×2 comparison: ERM (neither idea), SAM only, CORAL only, and DC-SAM (both), so the effect of each part can be seen.\n- Three seeds for every combination of dataset, method and held-out domain, so the spread between runs is visible.\n- The same ResNet-18 backbone, learning rate (5e-5, Adam), batch size and 5,000 steps for all methods.",
     "url": "https://github.com/simran-kalkeri/domain-bed",
     "tags": [
       "DC-SAM (Domain-Consistent SAM)",
@@ -716,7 +716,7 @@ export const docChunks: KnowledgeChunk[] = [
   {
     "id": "dc-sam:results-and-evaluation",
     "title": "DC-SAM (Domain-Consistent SAM) — Results and evaluation",
-    "text": "DC-SAM results in the repository README use ResNet-18 and 5,000 training steps, with each domain held out in turn as the test domain (accuracy, %).\n\nPACS: ERM average 83.23, ERM++ 84.11, DC-SAM 85.59. Per domain for DC-SAM: Art Painting 85.34, Cartoon 81.12, Photo 96.23, Sketch 79.67.\n\nVLCS: ERM average 76.04, ERM++ 76.65, DC-SAM 77.65. Per domain for DC-SAM: Caltech101 98.12, LabelMe 64.34, SUN09 73.45, VOC2007 74.67.\n\nThat is +2.36 points over ERM on PACS and +1.61 on VLCS. The PACS script computes the score as the average of the held-out domain's out split accuracy across the four runs.\nDC-SAM's reported numbers come from one training run per held-out domain (ResNet-18, 5,000 steps, DomainBed's default hyperparameters), measuring accuracy on the held-out domain at the final checkpoint. ERM and ERM++ were trained the same way for a like-for-like comparison.",
+    "text": "DC-SAM was measured over 96 runs: 2 datasets × 4 methods × 4 held-out domains × 3 seeds, with ResNet-18 and 5,000 steps (accuracy on the held-out domain, %).\n\nPACS average: ERM 80.0 ± 1.7, SAM 82.0 ± 0.6, CORAL 80.1 ± 0.6, DC-SAM 81.2 ± 0.5. VLCS average: ERM 74.7 ± 0.6, SAM 76.2 ± 0.8, CORAL 73.8 ± 0.1, DC-SAM 75.5 ± 0.7.\n\nPlain SAM has the best average on both datasets. DC-SAM is second: 1.2 points above ERM on PACS and 0.8 on VLCS, and above CORAL on both. The gap between SAM and DC-SAM is about the size of the spread between seeds.\n\nDC-SAM was the best method on two held-out domains: PACS Sketch (79.3, against 70.1 for ERM and 77.7 for SAM) and VLCS SUN09 (71.1). Its cost is about 1.7 times the training time per step, because SAM needs two passes.",
     "url": "https://github.com/simran-kalkeri/domain-bed",
     "tags": [
       "DC-SAM (Domain-Consistent SAM)",
@@ -738,7 +738,7 @@ export const docChunks: KnowledgeChunk[] = [
   {
     "id": "dc-sam:challenges",
     "title": "DC-SAM (Domain-Consistent SAM) — Challenges",
-    "text": "The hardest part of building DC-SAM was getting training to converge at a practical speed, which was solved by replacing the slow SGD base optimizer at lr 5e-5, first with Adam and then with canonical SGD with momentum at lr 1e-3.\n\n- DC-SAM's commit history shows convergence problems: an SGD base optimizer at lr 5e-5 trained far too slowly, and the fix was first Adam, then canonical SGD with momentum at lr 1e-3.\n- An earlier multi-pass version was slow; a single-batch SAM version was about 3x faster according to the commit message.\n- Memory on CPU: batch size was cut to 16 because each step runs two forward passes.",
+    "text": "The hardest part of building DC-SAM was getting training to converge at a practical speed. An early version used SGD with a learning rate of 5e-5 and trained far too slowly; the current version uses Adam.",
     "url": "https://github.com/simran-kalkeri/domain-bed",
     "tags": [
       "DC-SAM (Domain-Consistent SAM)",
@@ -749,7 +749,7 @@ export const docChunks: KnowledgeChunk[] = [
   {
     "id": "dc-sam:next-steps",
     "title": "DC-SAM (Domain-Consistent SAM) — Next steps",
-    "text": "DC-SAM is evaluated on PACS and VLCS with ResNet-18 at 5,000 steps. Natural next steps are larger DomainBed benchmarks such as OfficeHome, TerraIncognita and DomainNet, runs across multiple seeds, and comparisons with more published DomainBed methods.",
+    "text": "DC-SAM is evaluated on PACS and VLCS with ResNet-18 at 5,000 steps. Natural next steps are larger DomainBed benchmarks such as OfficeHome, TerraIncognita and DomainNet, and comparisons with more published DomainBed methods.",
     "url": "https://github.com/simran-kalkeri/domain-bed",
     "tags": [
       "DC-SAM (Domain-Consistent SAM)",
@@ -760,7 +760,7 @@ export const docChunks: KnowledgeChunk[] = [
   {
     "id": "dc-sam:links",
     "title": "DC-SAM (Domain-Consistent SAM) — Links",
-    "text": "- Repository: https://github.com/simran-kalkeri/domain-bed\n- Upstream DomainBed: https://github.com/facebookresearch/DomainBed\n- DomainBed paper, \"In Search of Lost Domain Generalization\": https://arxiv.org/abs/2007.01434",
+    "text": "- Repository: https://github.com/simran-kalkeri/domain-bed\n- Project site: https://simran-kalkeri.github.io/domain-bed/\n- Upstream DomainBed: https://github.com/facebookresearch/DomainBed\n- DomainBed paper, \"In Search of Lost Domain Generalization\": https://arxiv.org/abs/2007.01434",
     "url": "https://github.com/simran-kalkeri/domain-bed",
     "tags": [
       "DC-SAM (Domain-Consistent SAM)",
@@ -771,7 +771,7 @@ export const docChunks: KnowledgeChunk[] = [
   {
     "id": "dc-sam:frequently-asked-questions-1",
     "title": "DC-SAM (Domain-Consistent SAM) — What is DC-SAM?",
-    "text": "A domain generalisation algorithm that combines Sharpness-Aware Minimization with a domain-balanced loss and CORAL feature alignment, implemented in a fork of DomainBed.",
+    "text": "A domain generalisation algorithm that trains the CORAL objective with Sharpness-Aware Minimization, implemented in a fork of DomainBed.",
     "url": "https://github.com/simran-kalkeri/domain-bed",
     "tags": [
       "DC-SAM (Domain-Consistent SAM)",
@@ -782,7 +782,7 @@ export const docChunks: KnowledgeChunk[] = [
   {
     "id": "dc-sam:frequently-asked-questions-2",
     "title": "DC-SAM (Domain-Consistent SAM) — How does DC-SAM differ from plain SAM?",
-    "text": "It averages the loss per domain so each domain has equal influence on the sharpness perturbation, and adds a CORAL term that aligns feature covariances across domains, evaluated at both the original and perturbed weights.",
+    "text": "It adds the CORAL penalty, which aligns feature statistics across domains, and applies SAM to the combined loss. With the CORAL weight at 0 it is plain SAM.",
     "url": "https://github.com/simran-kalkeri/domain-bed",
     "tags": [
       "DC-SAM (Domain-Consistent SAM)",
@@ -793,7 +793,7 @@ export const docChunks: KnowledgeChunk[] = [
   {
     "id": "dc-sam:frequently-asked-questions-3",
     "title": "DC-SAM (Domain-Consistent SAM) — What results did DC-SAM get?",
-    "text": "The README reports PACS average 85.59% vs ERM 83.23% and ERM++ 84.11%, and VLCS 77.65% vs ERM 76.04% and ERM++ 76.65%, with ResNet-18 and 5,000 steps.",
+    "text": "Over 96 runs with three seeds each, plain SAM came first and DC-SAM second, ahead of ERM and CORAL. PACS average: ERM 80.0 ± 1.7, SAM 82.0 ± 0.6, CORAL 80.1 ± 0.6, DC-SAM 81.2 ± 0.5. VLCS average: ERM 74.7 ± 0.6, SAM 76.2 ± 0.8, CORAL 73.8 ± 0.1, DC-SAM 75.5 ± 0.7. DC-SAM was best on PACS Sketch and VLCS SUN09.",
     "url": "https://github.com/simran-kalkeri/domain-bed",
     "tags": [
       "DC-SAM (Domain-Consistent SAM)",
@@ -804,7 +804,7 @@ export const docChunks: KnowledgeChunk[] = [
   {
     "id": "dc-sam:frequently-asked-questions-4",
     "title": "DC-SAM (Domain-Consistent SAM) — Was the comparison fair?",
-    "text": "The scripts train ERM, ERM++ and DC-SAM with the same ResNet-18 backbone, no AugMix, the same step count, and every test domain held out in turn.",
+    "text": "All four methods used the same ResNet-18, learning rate, batch size and 5,000 steps, with every domain held out in turn and three seeds each.",
     "url": "https://github.com/simran-kalkeri/domain-bed",
     "tags": [
       "DC-SAM (Domain-Consistent SAM)",

@@ -170,7 +170,7 @@ export const moreProjects: MinorProject[] = [
     overview: "A local code-modernization assistant built with LangGraph and an Ollama model. It scans a repository, plans file-by-file changes, shows each diff for approval, and runs lint and tests before committing, retrying or reverting when checks fail.",
     stack: ["Python", "LangGraph", "Ollama", "SQLite", "pytest", "Git"] },
   { title: "DC-SAM", note: "Domain generalisation on the PACS and VLCS benchmarks.", track: "AI / ML", repository: "domain-bed", video: "videos/dc-sam.mp4",
-    overview: "A domain generalisation project built on the DomainBed benchmark suite. With a ResNet-18 backbone, DC-SAM reached 85.59% average accuracy on PACS (ERM: 83.23%) and 77.65% on VLCS (ERM: 76.04%).",
+    overview: "A domain generalisation project built on the DomainBed benchmark suite. It trains the CORAL objective with sharpness-aware minimisation (SAM) and compares four methods over 96 runs. Plain SAM averaged best (82.0% on PACS); DC-SAM came second (81.2%), ahead of ERM (80.0%) and CORAL (80.1%).",
     stack: ["Python", "PyTorch", "DomainBed", "ResNet-18"] },
   { title: "Email Summarizer", note: "Gmail summariser with RAG memory.", track: "AI / ML", tag: "Agent AI Hack Ignitrix", repository: "email_summarizer_agent",
     overview: "A Streamlit app that fetches Gmail messages, classifies and summarises them with Groq, and evaluates the summaries. A second version adds retrieval memory with Chroma and sentence-transformers.",

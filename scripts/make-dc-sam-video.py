@@ -1,4 +1,4 @@
-# 30-second DC-SAM (domain-bed repository) explainer. Facts come from knowledge/dc-sam.md.
+# 30-second DC-SAM (domain-bed repository) explainer. Facts and results come from the README of the domain-bed repository (checked 2026-12-21).
 # Usage (needs Pillow and imageio-ffmpeg): python scripts/make-dc-sam-video.py out.mp4  |  --frames dir
 from video_kit import *
 set_tone("AI / ML")  # pale pink, like the AI / ML pages
@@ -31,18 +31,18 @@ def s_problem(d, t):
     k = prog(t, 3.0, 0.4)
     if k > 0:
         box(d, 64, 420, W - 128, 120, fill=mix(INK, ACC(), k), outline=INK)
-        text(d, (W // 2, 460), "Plain SAM pools gradients over all domains,", VT(38), INK, "mm")
-        text(d, (W // 2, 504), "so the hardest domains dominate the step.", VT(38), INK, "mm")
+        text(d, (W // 2, 460), "SAM looks for flat, safe spots. CORAL lines features up.", VT(38), INK, "mm")
+        text(d, (W // 2, 504), "Are the two better together?", VT(38), INK, "mm")
 
-STEPS = [("One pass", "a minibatch from every domain, one forward pass", SKY),
-         ("Balanced loss", "cross-entropy per domain, then averaged", MINT),
-         ("CORAL", "align feature covariances across domains", YELLOW),
+STEPS = [("One batch", "32 images from every training domain", SKY),
+         ("Loss", "cross-entropy, averaged over the domains", MINT),
+         ("CORAL", "match feature mean and covariance across domains", YELLOW),
          ("SAM step 1", "nudge weights by rho = 0.05 uphill", BLUSH),
          ("SAM step 2", "recompute there, restore, then update", RED)]
 
 def s_step(d, t):
     header(d, TITLE, "ONE TRAINING STEP", t)
-    text(d, (64, 120), "Every domain counts equally, and features line up", VT(38), ACC())
+    text(d, (64, 120), "CORAL's loss, trained with SAM's two steps", VT(38), ACC())
     for i, (a, b, col) in enumerate(STEPS):
         k = prog(t, 0.4 + i * 0.75, 0.4)
         if k <= 0: continue
@@ -53,32 +53,33 @@ def s_step(d, t):
         text(d, (122, y + 32), a, PIX(15), INK, "lm")
         d.polygon([(380, y + 22), (404, y + 32), (380, y + 42)], fill=mix(INK, col, k))
         text(d, (420, y + 32), b, VT(32), mix(INK, CREAM, k), "lm")
-    text(d, (64, 640), typed("Loss = balanced cross-entropy + lambda x CORAL  ->  a flat, domain-invariant minimum", t, 4.4, 70), VT(28), MINT)
+    text(d, (64, 640), typed("With no CORAL it is plain SAM. With rho = 0 it is plain CORAL. Tests check both.", t, 4.4, 70), VT(28), MINT)
 
-RES = [("PACS", [("ERM", 83.23), ("ERM++", 84.11), ("DC-SAM", 85.59)], "+2.36"),
-       ("VLCS", [("ERM", 76.04), ("ERM++", 76.65), ("DC-SAM", 77.65)], "+1.61")]
-LO, HI = 70.0, 90.0
+RES = [("PACS", [("ERM", 80.0), ("CORAL", 80.1), ("DC-SAM", 81.2), ("SAM", 82.0)]),
+       ("VLCS", [("ERM", 74.7), ("CORAL", 73.8), ("DC-SAM", 75.5), ("SAM", 76.2)])]
+LO, HI = 70.0, 85.0
 
 def s_results(d, t):
     header(d, TITLE, "RESULTS", t)
-    text(d, (64, 120), "Average accuracy on the held-out domain (%)", VT(38), ACC())
-    for gi, (name, rows, gain) in enumerate(RES):
-        y0 = 190 + gi * 200
-        text(d, (64, y0 + 4), name, PIX(20), CREAM)
-        kg = prog(t, 2.4 + gi * 0.5, 0.4)
-        if kg > 0: text(d, (W - 64, y0 + 4), f"{gain} over ERM", VT(32), mix(INK, MINT, kg), "rt")
+    text(d, (64, 104), "96 runs: 4 methods, 2 datasets, 3 seeds each", VT(38), ACC())
+    for gi, (name, rows) in enumerate(RES):
+        y0 = 160 + gi * 200
+        text(d, (64, y0), name, PIX(18), CREAM)
+        text(d, (W - 64, y0 - 2), "average accuracy on the unseen domain, %", VT(26), NOTE, "ra")
         for i, (m, v) in enumerate(rows):
             kk = prog(t, 0.4 + gi * 0.6 + i * 0.2, 0.8)
-            y = y0 + 44 + i * 46
+            y = y0 + 32 + i * 37
             ours = m == "DC-SAM"
-            text(d, (64, y + 16), m, VT(30), ACC() if ours else NOTE, "lm")
-            x0, full = 220, 820
-            d.rectangle([x0, y, x0 + full, y + 32], fill=PANEL)
-            w = int(full * (v - LO) / (HI - LO) * kk)
-            d.rectangle([x0, y, x0 + w, y + 32], fill=ACC() if ours else (SKY if m == "ERM" else GREY))
-            text(d, (x0 + full + 16, y + 16), f"{LO + (v - LO) * kk:.2f}", VT(30), ACC() if ours else CREAM, "lm")
-    text(d, (64, 600), "Bars start at 70%. ResNet-18 for every method, no AugMix, 5,000 steps,", VT(26), NOTE)
-    text(d, (64, 630), "each domain held out in turn, one run per domain (README results).", VT(26), NOTE)
+            text(d, (64, y + 14), m, VT(30), ACC() if ours else NOTE, "lm")
+            x0, full = 220, 860
+            d.rectangle([x0, y, x0 + full, y + 28], fill=PANEL)
+            d.rectangle([x0, y, x0 + int(full * (v - LO) / (HI - LO) * kk), y + 28], fill=ACC() if ours else (MINT if m == "SAM" else GREY))
+            text(d, (x0 + full + 16, y + 14), f"{LO + (v - LO) * kk:.1f}", VT(30), ACC() if ours else CREAM, "lm")
+    k = prog(t, 2.8, 0.4)
+    if k > 0:
+        box(d, 64, 562, W - 128, 62, fill=mix(INK, ACC(), k), outline=INK)
+        text(d, (W // 2, 593), "Plain SAM came first. DC-SAM came second, ahead of ERM and CORAL.", VT(36), INK, "mm")
+    text(d, (64, 642), "Bars start at 70%. Same ResNet-18 and 5,000 steps. The top two are within seed-to-seed noise.", VT(26), NOTE)
 
 def s_end(d, t):
     k = prog(t, 0.1, 0.5)
@@ -88,7 +89,7 @@ def s_end(d, t):
     if kb > 0:
         bw = 760; x = W // 2 - bw // 2
         box(d, x, 310, bw, 70, fill=mix(INK, ACC(), kb), outline=INK)
-        text(d, (W // 2, 345), "github.com/simran-kalkeri/domain-bed", VT(36), INK, "mm")
+        text(d, (W // 2, 345), "simran-kalkeri.github.io/domain-bed", VT(36), INK, "mm")
     text(d, (W // 2, 450), "A team project built on Facebook Research's DomainBed", VT(32), mix(INK, MINT, prog(t, 1.1, 0.5)), "mm")
     text(d, (W // 2, 520), "Simran Kalkeri", PIX(16), mix(INK, ACC(), prog(t, 1.3, 0.5)), "mm")
 
