@@ -1,4 +1,4 @@
-# 30-second Synapse AI Tutor explainer. Facts come from knowledge/synapse-ai-tutor.md.
+# 30-second Synapse AI Tutor explainer. Facts come from the code and README of the synapse-ai-tutor repository (checked 2026-12-21).
 # Usage (needs Pillow and imageio-ffmpeg): python scripts/make-synapse-video.py out.mp4  |  --frames dir
 from video_kit import *
 set_tone("AI / ML")  # pale pink accents, like the AI / ML pages
@@ -77,7 +77,7 @@ def s_graphrag(d, t):
         first = i == 0
         box(d, x - w // 2, y - 28, w, 56, fill=mix(INK, ACC() if first else FRAME, k), outline=INK if first else mix(INK, col, k), shadow=first)
         text(d, (x, y), name, VT(32), INK if first else mix(INK, col, k), "mm")
-    steps = ["Expand with up to 8 related concepts", "Search the textbook index (FAISS)", "Boost passages that mention them", "Keep the top 5, with book and page"]
+    steps = ["Add up to 8 of the nearest concepts", "Search the textbook index (FAISS)", "Boost passages that mention them", "Keep the top 5, with book and page"]
     for i, s in enumerate(steps):
         k = prog(t, 2.2 + i * 0.7, 0.35)
         if k <= 0: continue
@@ -102,8 +102,9 @@ def s_answer(d, t):
         box(d, 64, y, 470, 66, fill=mix(INK, ACC(), k), outline=INK)
         d.rectangle([80, y + 20, 104, y + 44], fill=[SKY, MINT, YELLOW, RED][i], outline=INK, width=2)
         text(d, (124, y + 33), p, PIX(16), INK, "lm")
-    text(d, (64, 560), typed("Streamed as it's written, with sources.", t, 1.8, 50), VT(32), NOTE)
-    text(d, (64, 600), typed("It can read answers aloud, too.", t, 2.6, 50), VT(32), NOTE)
+    text(d, (64, 545), typed("Streams word by word, with sources.", t, 1.6, 55), VT(32), NOTE)
+    text(d, (64, 583), typed("Picks a model to suit each question.", t, 2.3, 55), VT(32), NOTE)
+    text(d, (64, 621), typed("Can read answers aloud, too.", t, 3.0, 55), VT(32), NOTE)
     # The visual engine's binary search: find 13 in 1, 3, ..., 19.
     x0, y0 = 600, 190
     box(d, x0, y0, 616, 380, fill=PANEL, outline=CREAM)
@@ -136,8 +137,8 @@ def s_end(d, t):
     if kb > 0:
         bw = 760; x = W // 2 - bw // 2
         box(d, x, 370, bw, 70, fill=mix(INK, ACC(), kb), outline=INK)
-        text(d, (W // 2, 405), "github.com/simran-kalkeri/synapse-ai-tutor", VT(38), INK, "mm")
-    text(d, (W // 2, 510), "A Gen AI class hackathon project", VT(34), mix(INK, NOTE, prog(t, 1.1, 0.5)), "mm")
+        text(d, (W // 2, 405), "simran-kalkeri.github.io/synapse-ai-tutor", VT(38), INK, "mm")
+    text(d, (W // 2, 510), "A team project for Gen AI Hackathon 2026", VT(34), mix(INK, NOTE, prog(t, 1.1, 0.5)), "mm")
     text(d, (W // 2, 560), "Simran Kalkeri", PIX(16), mix(INK, ACC(), prog(t, 1.3, 0.5)), "mm")
 
 main([(0.0, 4.0, s_title), (4.0, 9.0, s_problem), (9.0, 15.5, s_diagnostic), (15.5, 21.5, s_graphrag), (21.5, 27.0, s_answer), (27.0, 30.0, s_end)])

@@ -1,4 +1,4 @@
-# 30-second Payment Reconciliation Engine explainer. Facts come from knowledge/payment-reconciliation.md.
+# 30-second Payment Reconciliation Engine explainer. Facts come from the README of the payment-reconciliation-engine repository (checked 2026-12-21).
 # Usage (needs Pillow and imageio-ffmpeg): python scripts/make-reconciliation-video.py out.mp4  |  --frames dir
 from video_kit import *
 set_tone("Data")  # butter yellow, like the Data pages
@@ -36,27 +36,27 @@ def s_problem(d, t):
         text(d, (W // 2, 515), "It hides a missing payment and an unexpected one.", VT(32), FRAME, "mm")
     text(d, (64, 620), typed("Goal: high recall, zero false links.", t, 3.4, 50), VT(34), MINT)
 
-PASSES = [("1", "Exact", "same reference, same gross amount", SKY),
-          ("2", "Diagnostic", "same reference, different gross: amount mismatch", MINT),
-          ("3", "Fuzzy", "equal gross, reference score 80+, leads by 6, both sides agree", BLUSH)]
+PASSES = [("Bank UTR", "the bank's own 12-digit reference", SKY), ("Exact", "same reference, same gross amount", MINT),
+          ("Split", "several credits that add up to one payment", BLUSH), ("Diagnostic", "same reference, different amount: flag it", ACC()),
+          ("Similar", "mistyped references, scored by a small model", SKY), ("Batch", "one payout covering a day's open entries", MINT)]
 
 def s_match(d, t):
-    header(d, TITLE, "THREE PASSES", t)
-    text(d, (64, 120), "Exact evidence first, fuzzy last", VT(40), ACC())
-    for i, (n, name, desc, col) in enumerate(PASSES):
-        k = prog(t, 0.4 + i * 0.9, 0.4)
+    header(d, TITLE, "SIX PASSES", t)
+    text(d, (64, 108), "Strongest evidence first", VT(40), ACC())
+    for i, (name, desc, col) in enumerate(PASSES):
+        k = prog(t, 0.3 + i * 0.5, 0.35)
         if k <= 0: continue
-        y = 190 + i * 110
-        box(d, 64, y, 300, 84, fill=mix(INK, ACC(), k), outline=INK)
-        d.rectangle([80, y + 22, 120, y + 62], fill=col, outline=INK, width=2)
-        text(d, (100, y + 42), n, PIX(18), INK, "mm")
-        text(d, (138, y + 42), name, PIX(18), INK, "lm")
-        d.polygon([(380, y + 30), (406, y + 42), (380, y + 54)], fill=mix(INK, RED, k))
-        text(d, (420, y + 42), desc, VT(30), mix(INK, CREAM, k), "lm")
-    k = prog(t, 3.3, 0.4)
+        y = 166 + i * 66
+        box(d, 64, y, 300, 50, fill=mix(INK, ACC(), k), outline=INK)
+        d.rectangle([76, y + 10, 106, y + 40], fill=col, outline=INK, width=2)
+        text(d, (91, y + 25), str(i + 1), PIX(14), INK, "mm")
+        text(d, (122, y + 25), name, PIX(15), INK, "lm")
+        d.polygon([(380, y + 14), (402, y + 25), (380, y + 36)], fill=mix(INK, RED, k))
+        text(d, (418, y + 25), desc, VT(32), mix(INK, CREAM, k), "lm")
+    k = prog(t, 3.6, 0.4)
     if k > 0:
-        box(d, 64, 540, W - 128, 80, fill=mix(INK, PANEL, k), outline=mix(INK, MINT, k))
-        text(d, (88, 580), "Anything uncertain goes to a human review workbench, not a guess.", VT(34), mix(INK, MINT, k), "lm")
+        box(d, 64, 580, W - 128, 70, fill=mix(INK, PANEL, k), outline=mix(INK, MINT, k))
+        text(d, (88, 615), "Ties are never guessed. They go to a person to review.", VT(36), mix(INK, MINT, k), "lm")
 
 SAFE = [("Exact money", "Decimal, stored as whole paise", ACC()), ("Crash-safe", "a worker crash rolls back its batch", SKY),
         ("Safe replays", "same files, no duplicate records", MINT), ("Audit history", "review decisions can't be edited", BLUSH)]
@@ -75,29 +75,29 @@ def s_safe(d, t):
         text(d, (x + 22, y + 104), b, VT(32), mix(INK, col, k), "lm")
     text(d, (64, 590), typed("Replaying all four files: 24,844 rows, identical counts, same result hash.", t, 2.6, 60), VT(30), NOTE)
 
-ROWS = [("Duplicate settlement", 100.0), ("Amount mismatch", 100.0), ("Late settlement", 100.0), ("Missing settlement", 92.11), ("Reference mismatch", 92.64)]
+ROWS = [("Links found", 97.76, 99.53), ("Mistyped references", 61.26, 97.30), ("Wrong amounts", 75.0, 100.0)]
 
 def s_results(d, t):
     header(d, TITLE, "HELD-OUT RESULTS", t)
     k = prog(t, 0.2, 0.4)
-    box(d, 64, 110, 552, 130, fill=mix(INK, ACC(), k), outline=INK)
-    text(d, (88, 150), "12,248 / 12,260", PIX(28), INK, "lm")
-    text(d, (88, 206), "true links found", VT(32), FRAME, "lm")
+    box(d, 64, 104, 552, 116, fill=mix(INK, ACC(), k), outline=INK)
+    text(d, (88, 142), "12,248 / 12,260", PIX(28), INK, "lm")
+    text(d, (88, 192), "true links found, standard test", VT(32), FRAME, "lm")
     k2 = prog(t, 0.6, 0.4)
-    box(d, 648, 110, 568, 130, fill=mix(INK, FRAME, k2), outline=mix(INK, MINT, k2))
-    text(d, (672, 150), "0", PIX(36), mix(INK, MINT, k2), "lm")
-    text(d, (672, 206), "false links, in every pass", VT(32), mix(INK, CREAM, k2), "lm")
-    text(d, (64, 288), "Recall by exception type (precision 100% in all)", VT(32), NOTE)
-    for i, (name, r) in enumerate(ROWS):
-        kk = prog(t, 1.0 + i * 0.25, 0.8)
-        y = 330 + i * 52
-        text(d, (64, y + 16), name, VT(30), CREAM, "lm")
-        x0, full = 380, 660
-        col = MINT if r == 100 else SKY
-        d.rectangle([x0, y, x0 + full, y + 32], fill=PANEL)
-        d.rectangle([x0, y, x0 + int(full * r / 100 * kk), y + 32], fill=col)
-        text(d, (x0 + full + 16, y + 16), f"{r * kk:.2f}%" if r < 100 else f"{r * kk:.0f}%", VT(30), col, "lm")
-    text(d, (64, 620), typed("The 12 misses were deliberately ambiguous pairs, held for review.", t, 3.2, 55), VT(30), BLUSH)
+    box(d, 648, 104, 568, 116, fill=mix(INK, FRAME, k2), outline=mix(INK, MINT, k2))
+    text(d, (672, 142), "0", PIX(36), mix(INK, MINT, k2), "lm")
+    text(d, (672, 192), "false links, in both tests", VT(32), mix(INK, CREAM, k2), "lm")
+    text(d, (64, 254), "A much messier test: rules alone, then with the match-probability model", VT(32), NOTE)
+    for i, (name, a, b) in enumerate(ROWS):
+        y = 306 + i * 92
+        text(d, (64, y + 32), name, VT(32), CREAM, "lm")
+        for j, (v, col) in enumerate(((a, GREY), (b, MINT))):
+            kk = prog(t, 1.0 + i * 0.35 + j * 0.5, 0.8); yy = y + j * 34
+            x0, full = 350, 740
+            d.rectangle([x0, yy, x0 + full, yy + 28], fill=PANEL)
+            d.rectangle([x0, yy, x0 + int(full * v / 100 * kk), yy + 28], fill=col)
+            text(d, (x0 + full + 16, yy + 14), f"{v * kk:.2f}%", VT(30), col if j else NOTE, "lm")
+    text(d, (64, 606), typed("The 43 links it still misses (of 9,062) are all held for review.", t, 3.2, 55), VT(32), BLUSH)
 
 def s_end(d, t):
     k = prog(t, 0.1, 0.5)
@@ -108,8 +108,8 @@ def s_end(d, t):
     if kb > 0:
         bw = 940; x = W // 2 - bw // 2
         box(d, x, 370, bw, 70, fill=mix(INK, ACC(), kb), outline=INK)
-        text(d, (W // 2, 405), "github.com/simran-kalkeri/payment-reconciliation-engine", VT(36), INK, "mm")
-    text(d, (W // 2, 510), "32 passing tests · all data synthetic", VT(32), mix(INK, NOTE, prog(t, 1.1, 0.5)), "mm")
+        text(d, (W // 2, 405), "simran-kalkeri.github.io/payment-reconciliation-engine", VT(36), INK, "mm")
+    text(d, (W // 2, 510), "51 tests · all data synthetic", VT(32), mix(INK, NOTE, prog(t, 1.1, 0.5)), "mm")
     text(d, (W // 2, 560), "Built by Simran Kalkeri", PIX(16), mix(INK, ACC(), prog(t, 1.3, 0.5)), "mm")
 
 main([(0.0, 4.0, s_title), (4.0, 9.0, s_problem), (9.0, 15.0, s_match), (15.0, 20.0, s_safe), (20.0, 27.0, s_results), (27.0, 30.0, s_end)])

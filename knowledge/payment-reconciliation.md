@@ -9,7 +9,7 @@ status: complete
 # Payment Reconciliation Engine
 
 ## Summary
-The Payment Reconciliation Engine is a Python and PostgreSQL project that compares expected collections (a ledger) against synthetic bank and UPI settlement files and decides which settlement pays which ledger entry. It runs exact matching first, then a constrained fuzzy match on references using RapidFuzz, and sends anything uncertain to a human review workbench instead of guessing. On the fixed-seed held-out benchmark in the repository it linked 12,248 of 12,260 true pairs with zero false links. It also produces daily reports, keeps an audit history of review decisions, and can replay the same input files without creating duplicate records. All data is synthetic.
+The Payment Reconciliation Engine is a Python and PostgreSQL project that compares expected collections (a ledger) against synthetic bank and UPI settlement files and decides which settlement pays which ledger entry. It matches in passes, strongest evidence first (bank UTR, exact reference, split payments, similar references scored by a small match-probability model, batch payouts), and sends anything uncertain to a human review workbench instead of guessing. On the fixed-seed held-out benchmark in the repository it linked 12,248 of 12,260 true pairs with zero false links. It also produces daily reports, keeps an audit history of review decisions, and can replay the same input files without creating duplicate records. All data is synthetic.
 
 ## Why Simran built it
 Simran built the Payment Reconciliation Engine to work on a common finance-operations problem: matching what a business expects to collect against what bank and UPI providers report as settled, when the two sides rarely line up cleanly. She wanted the project to show correctness-first engineering, with exact money handling, crash-safe processing and safe replays, together with an honest evaluation in which a false link counts as worse than a missed one and uncertain cases go to a human reviewer.
@@ -23,7 +23,7 @@ The Payment Reconciliation Engine processes data in these stages:
 1. Generate. A generator creates a ledger CSV and a settlement CSV (at least 10,000 valid rows and at most 15,000 data rows combined in a dashboard run) plus a separate answer key. Each dataset is seeded with missing, duplicate, late, amount-mismatch and reference-mismatch cases, and settlement rows include deducted fees, mixed date formats and reference whitespace.
 2. Ingest. Each file's SHA-256 hash is verified, the original bytes are kept in content-addressed storage, and rows are staged in PostgreSQL keyed by file ID and CSV record number.
 3. Normalize and validate. Workers claim staged rows, parse money with Python `Decimal` and store it as integer paise (100 paise per rupee), normalize dates and references (references are trimmed, uppercased and stripped of whitespace), and quarantine invalid rows with a code and a readable reason. Invalid amounts, bad dates, missing fees, refunds, reversals and unsupported currencies are quarantined rather than silently dropped.
-4. Match. Settlements are only eligible if they arrived before the run cutoff. Candidates are blocked by merchant, account, currency and a forward date window from the collection date (4 calendar days in the frozen configuration). The matcher runs three passes in order: exact, diagnostic, then fuzzy (details in "Key design decisions").
+4. Match. Settlements are only eligible if they arrived before the run cutoff. Candidates are blocked by merchant, account, currency and a forward date window from the collection date (4 calendar days in the frozen configuration). The matcher runs its passes strongest evidence first: bank UTR (the 12-digit bank reference), exact reference and gross amount, split payments (several credits that add up to one), diagnostic (same reference, different amount), similar references scored by a small logistic model that gives a match probability, and batch payouts covering several ledger entries. A link must be unique from both sides.
 5. Classify and publish. Each ledger entry becomes matched, or is flagged as missing, duplicate, amount mismatch, late, reference mismatch, ambiguous, or data quality; unowned settlements become "unexpected". Results are published atomically with matched and unmatched totals and financial exposure by category.
 6. Review. Exceptions appear in a workbench with the source rows as evidence. A reviewer resolves or reopens an item with their name and a reason, and every change goes into an audit history.
 7. Evaluate. Only after publication, an offline evaluator compares the exported results with the answer key and reports precision and recall per error type, false matches per pass, and an explanation for each missed link.
@@ -72,7 +72,11 @@ Missed-case analysis (`artifacts/evidence/mistake-analysis.json`): all 12 misses
 
 Replay and recovery evidence (`artifacts/evidence/rerun.json`): all four evaluation files were redelivered and 24,844 staged rows reprocessed. Before and after counts were identical (for example 49,672 canonical records, 52,843 matches, 3,328 exceptions, 3,390 history entries) and the business result hash was unchanged. A reviewer resolution recorded on an early snapshot survived when a later settlement cleared the anomaly. A separate PostgreSQL dump and restore verified raw file hashes, business snapshots and review counts.
 
-Tests: the committed JUnit report (`artifacts/evidence/test-results.xml`) shows 32 passing tests with zero failures, 18 of which used real PostgreSQL, run on Python 3.14.4 and PostgreSQL 17.12 on Windows. A GitHub Actions workflow also runs the PostgreSQL suite and the full demo with the matcher in its restricted Compose container.
+On a harder stress benchmark with 9,062 true links, fixed rules found 97.76% (8,859) and the match-probability model found 99.53% (9,019), both with no false links; items held for review fell from 162 to 62. It includes split payments, batch payouts, undeclared fees and mistyped references.
+
+Scale: matching 1,000,000 ledger rows against 983,054 settlements took 17.5 seconds on a GitHub Actions runner.
+
+Tests: the project has 51 tests covering units, scenarios and PostgreSQL integration. A GitHub Actions workflow also runs the PostgreSQL suite and the full demo with the matcher in its restricted Compose container.
 
 All results are on synthetic data generated to the documented input contract.
 
@@ -100,6 +104,7 @@ Next steps for the Payment Reconciliation Engine, as named in the write-up, incl
 
 ## Links
 - Repository: https://github.com/simran-kalkeri/payment-reconciliation-engine
+- Project site: https://simran-kalkeri.github.io/payment-reconciliation-engine/
 - Benchmark write-up: `docs/write-up.md` in the repository
 - Architecture and design decisions: `docs/architecture.md` and `docs/decisions/`
 - Business rules and input contract: `docs/business-rules.md`
@@ -113,6 +118,12 @@ It compares a ledger of expected collections with synthetic bank and UPI settlem
 
 **How accurate is it?**
 On the fixed-seed held-out benchmark (seed 90125, three business dates), it linked 12,248 of 12,260 true pairs with zero false links. Precision was 100% in every exception category; recall ranged from 92.11% (missing settlement) to 100%.
+
+**How does it do on harder data?**
+On a harder stress benchmark with 9,062 true links, fixed rules found 97.76% (8,859) and the match-probability model found 99.53% (9,019), both with no false links; items held for review fell from 162 to 62.
+
+**Which bank file formats does it read?**
+CSV, SWIFT MT940 and ISO 20022 camt.053 statements. It also handles reversals.
 
 **How was the benchmark built?**
 A generator created a seeded synthetic ledger and settlement dataset with deliberately injected errors (missing, duplicate, late, amount mismatch, reference mismatch, invalid rows, mixed date formats, fees) and a separate answer key. Thresholds were chosen on development seed 4242 and frozen before scoring the separate seed 90125. The evaluator only reads the published results and the answer key after matching.
@@ -148,4 +159,4 @@ So a worker can write canonical records and mark the staged row complete in one 
 The answer key is generated separately and never given to the matcher. In isolated mode the matcher runs in a container without generator or evaluator code and with a database role that cannot read evaluation tables or raw payloads; an integration test checks this.
 
 **Is it tested?**
-Yes. The committed test report shows 32 passing tests, 18 of them against real PostgreSQL, and a GitHub Actions workflow runs the PostgreSQL suite and the full isolated demo.
+Yes. The project has 51 tests covering units, scenarios and PostgreSQL integration, and a GitHub Actions workflow runs the PostgreSQL suite and the full isolated demo.

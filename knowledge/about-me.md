@@ -41,7 +41,7 @@ Simran's main languages are Python, TypeScript, JavaScript and C++. For applicat
 
 ## Experience
 Simran is currently a project intern at Havells, which she joined in mid-2026, working on offline appliance command parsing. The details of this work are confidential.
-From June to August 2025, Simran was a software engineering intern at KnitSpace, where she built a search and recommendation engine for e-commerce products: a structured query parser and a search engine with fuzzy matching, ranking and recommendations. This is the Kintsugi Search Engine project on her portfolio.
+From June to August 2025, Simran was a software engineering intern at KnitSpace, where she built a search and recommendation engine for e-commerce products: a structured query parser and a search engine with fuzzy matching, ranking and recommendations. This is the Kintsugi Search Engine project on her portfolio, which she rebuilt in December 2026.
 
 ## Internship at Havells
 Simran's internship at Havells is confidential work, so only its problem statement and objectives are shared here.

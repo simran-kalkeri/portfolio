@@ -96,7 +96,7 @@ export const docChunks: KnowledgeChunk[] = [
   {
     "id": "about-me:experience",
     "title": "About Simran — Experience",
-    "text": "Simran is currently a project intern at Havells, which she joined in mid-2026, working on offline appliance command parsing. The details of this work are confidential.\nFrom June to August 2025, Simran was a software engineering intern at KnitSpace, where she built a search and recommendation engine for e-commerce products: a structured query parser and a search engine with fuzzy matching, ranking and recommendations. This is the Kintsugi Search Engine project on her portfolio.",
+    "text": "Simran is currently a project intern at Havells, which she joined in mid-2026, working on offline appliance command parsing. The details of this work are confidential.\nFrom June to August 2025, Simran was a software engineering intern at KnitSpace, where she built a search and recommendation engine for e-commerce products: a structured query parser and a search engine with fuzzy matching, ranking and recommendations. This is the Kintsugi Search Engine project on her portfolio, which she rebuilt in December 2026.",
     "url": "https://github.com/simran-kalkeri",
     "tags": [
       "About Simran",
@@ -1211,7 +1211,7 @@ export const docChunks: KnowledgeChunk[] = [
   {
     "id": "echolens:links",
     "title": "EchoLens — Links",
-    "text": "These are the public links for EchoLens.\n\n- Repository: https://github.com/simran-kalkeri/echolens\n- Live dashboard: https://simran-kalkeri.github.io/echolens/\n- API: https://echolens-api-0ok3.onrender.com (readiness at /api/ready, Swagger docs at /docs, schema at /openapi.json)\n- Evaluation report: docs/EVALUATION.md in the repository\n- Architecture diagrams: architectures/ in the repository",
+    "text": "These are the public links for EchoLens.\n\n- Repository: https://github.com/simran-kalkeri/echolens\n- Project site: https://simran-kalkeri.github.io/echolens/\n- Live dashboard: https://simran-kalkeri.github.io/echolens/app/\n- API: https://echolens-api-0ok3.onrender.com (readiness at /api/ready, Swagger docs at /docs, schema at /openapi.json)\n- Evaluation report: docs/EVALUATION.md in the repository\n- Architecture diagrams: architectures/ in the repository",
     "url": "https://github.com/simran-kalkeri/echolens",
     "tags": [
       "EchoLens",
@@ -1376,7 +1376,7 @@ export const docChunks: KnowledgeChunk[] = [
   {
     "id": "email-summarizer:summary",
     "title": "Email Summarizer Agent — Summary",
-    "text": "The Email Summarizer Agent is a Streamlit app, built for Agent AI Hack Ignitrix, a hackathon Simran organised at her college as organiser and technical lead, that reads recent Gmail messages, labels each one IMPORTANT or NORMAL, writes a one-to-two-sentence summary with action items, and checks its own summaries with a second LLM call. It comes in three variants: a basic version, a RAG version that stores summaries in ChromaDB with sentence-transformers embeddings so you can ask questions about your inbox, and a LangChain version of the same RAG flow.",
+    "text": "The Email Summarizer Agent, also called Mailroom, is a Streamlit app that reads new Gmail messages, decides which ones matter, writes a one or two sentence summary with what to do and by when, and checks that summary before saving it. Afterwards you can ask questions about your mail. The first version was the worked example in Simran's workshop at Agent AI Hack Ignitrix, a hackathon she organised at her college as organiser and technical lead. It was rebuilt in December 2026.",
     "url": "https://github.com/simran-kalkeri/email_summarizer_agent",
     "tags": [
       "Email Summarizer Agent",
@@ -1387,7 +1387,7 @@ export const docChunks: KnowledgeChunk[] = [
   {
     "id": "email-summarizer:why-simran-built-it",
     "title": "Email Summarizer Agent — Why Simran built it",
-    "text": "Simran built the Email Summarizer Agent as the worked example for the workshop on agentic AI that she gave at Agent AI Hack Ignitrix, the hackathon she organised at her college. It takes on a familiar problem, inbox overload, and she wanted it to show the core pieces of an agent loop in a form participants could follow: fetch, classify, summarize, self-evaluate, retry and store, with retrieval added on top so past summaries can be queried. The three variants share one core module, so the basic, RAG and LangChain approaches can be compared side by side.",
+    "text": "Simran built the Email Summarizer Agent as the worked example for the workshop on agentic AI that she gave at Agent AI Hack Ignitrix, the hackathon she organised at her college. It takes on a familiar problem, inbox overload, and shows the core pieces of an agent loop in a form participants could follow: read, draft, check, retry and store, with questions over the stored mail on top.",
     "url": "https://github.com/simran-kalkeri/email_summarizer_agent",
     "tags": [
       "Email Summarizer Agent",
@@ -1398,7 +1398,7 @@ export const docChunks: KnowledgeChunk[] = [
   {
     "id": "email-summarizer:the-problem",
     "title": "Email Summarizer Agent — The problem",
-    "text": "The Email Summarizer Agent deals with inbox overload: reading every email to find what matters and what needs action takes time. The project shows a small agent loop for this (fetch, classify, summarize, self-evaluate, retry, store), and then adds retrieval so a user can ask things like \"what deadlines came up?\" across past summaries instead of rereading emails.",
+    "text": "The Email Summarizer Agent deals with inbox overload: reading every email to find what matters and what needs action takes time. A summary only helps if it can be trusted, so the agent also checks its own work.",
     "url": "https://github.com/simran-kalkeri/email_summarizer_agent",
     "tags": [
       "Email Summarizer Agent",
@@ -1409,7 +1409,7 @@ export const docChunks: KnowledgeChunk[] = [
   {
     "id": "email-summarizer:how-it-works",
     "title": "Email Summarizer Agent — How it works",
-    "text": "The Email Summarizer Agent runs these steps when you press run in the Streamlit app:\n1. Authenticate with Gmail through Google OAuth using a read-only scope (gmail.readonly).\n2. Fetch up to a user-chosen number of recent messages and decode the plain-text body, keeping the first 2,000 characters.\n3. Classify each email as IMPORTANT or NORMAL with a Groq-hosted LLM (llama-3.3-70b-versatile).\n4. Summarize it in 1-2 sentences with key action items.\n5. Evaluate the summary with another LLM call that returns JSON with a GOOD/BAD verdict and a reason. If the verdict is BAD, re-summarize, up to 2 retries.\n6. In the RAG variants, embed the summary with all-MiniLM-L6-v2 and upsert it into a local persistent Chroma collection with priority and quality metadata.\n7. Save all results to a local memory.json file.\n8. Show metric tiles (total, important, normal), summary cards with priority badges, and a live log of each step. In the RAG variants, a question box retrieves the top matching summaries (3 by default) and the LLM answers from them.",
+    "text": "The Email Summarizer Agent handles each new email in these steps:\n1. Read it from Gmail with read-only access, including HTML emails. Attachments are skipped, and emails already handled are not downloaded again.\n2. Draft a priority (IMPORTANT or NORMAL), a summary and action items with a language model.\n3. Check the figures in plain code: every figure, month and weekday in the summary has to appear in the email.\n4. Ask the model for a second opinion on the summary.\n5. If either check fails, send the draft back with the reason. After three tries the best one is kept and marked \"Check this one yourself\".\n6. Save the result to SQLite straight away.\n7. Answer questions from the saved mail, showing which emails were used.",
     "url": "https://github.com/simran-kalkeri/email_summarizer_agent",
     "tags": [
       "Email Summarizer Agent",
@@ -1420,7 +1420,7 @@ export const docChunks: KnowledgeChunk[] = [
   {
     "id": "email-summarizer:architecture",
     "title": "Email Summarizer Agent — Architecture",
-    "text": "The Email Summarizer Agent is split into small Python modules:\n- email_summarizer_core.py: shared Gmail and Groq logic (auth, fetch, classify, summarize, evaluate, JSON memory).\n- email_summarizer_ui.py: Streamlit styling and reusable render helpers (hero, pipeline steps, metric tiles, log box).\n- email_summarizer_basic.py: the basic app, no retrieval.\n- email_summarizer_rag.py: the RAG app using the chromadb and sentence-transformers libraries directly.\n- email_summarizer_langchain.py: the RAG app built with LangChain (ChatGroq, HuggingFaceEmbeddings, LangChain Chroma, a prompt template and output parser).\n- run_app.py and streamlit_bootstrap.py: a launcher that works around a Windows hang in platform.system() before Streamlit is imported.\nEverything runs locally except the Gmail API and Groq API calls.",
+    "text": "The Email Summarizer Agent is one Streamlit app over a Python package, mailroom/: gmail.py handles sign-in and fetching, parse.py turns a message into plain text, llm.py talks to the model, agent.py runs draft, check and retry, store.py keeps results in SQLite with word search, and search.py finds mail by meaning and answers with sources. A sample inbox of 30 made-up emails lets people try it without Gmail.",
     "url": "https://github.com/simran-kalkeri/email_summarizer_agent",
     "tags": [
       "Email Summarizer Agent",
@@ -1431,7 +1431,7 @@ export const docChunks: KnowledgeChunk[] = [
   {
     "id": "email-summarizer:key-design-decisions",
     "title": "Email Summarizer Agent — Key design decisions",
-    "text": "- The Email Summarizer Agent keeps one shared core module and three thin apps, so the basic, RAG and LangChain variants differ only in the retrieval layer and can be compared side by side.\n- Gmail access uses the read-only scope; the app never sends, deletes or modifies mail.\n- A self-evaluation step with limited retries was added so weak summaries get a second try, at the cost of extra LLM calls per email.\n- Only summaries, not full emails, are indexed for retrieval, which keeps the vector store small and answers short.\n- A small local embedding model (all-MiniLM-L6-v2) and a local Chroma store keep retrieval free and on the machine; Groq is used for fast hosted LLM calls.",
+    "text": "- The Email Summarizer Agent catches made-up figures with code, not with another model.\n- The retry is told what went wrong, so it can fix that problem.\n- Emails are not trusted: the model is told never to follow instructions inside an email, and everything is shown as plain text.\n- Gmail access is read-only; the app never sends, deletes or changes mail.\n- It works with any OpenAI-style service. With a local Ollama model no mail leaves the computer; with Groq the text of each new email is sent to Groq.",
     "url": "https://github.com/simran-kalkeri/email_summarizer_agent",
     "tags": [
       "Email Summarizer Agent",
@@ -1442,7 +1442,7 @@ export const docChunks: KnowledgeChunk[] = [
   {
     "id": "email-summarizer:results-and-evaluation",
     "title": "Email Summarizer Agent — Results and evaluation",
-    "text": "The Email Summarizer Agent was demonstrated live as the worked example in the agentic AI workshop Simran gave at Agent AI Hack Ignitrix, the hackathon she organised at her college.",
+    "text": "The Email Summarizer Agent has a benchmark over its sample inbox that counts right priorities, key facts kept, figures made up, and emails that managed to trick the model. The sample inbox includes HTML-only mail, fake urgency, two scams and an email that tries to give the model orders. Its tests run without a key or a Gmail account. The first version was demonstrated live in Simran's agentic AI workshop.",
     "url": "https://github.com/simran-kalkeri/email_summarizer_agent",
     "tags": [
       "Email Summarizer Agent",
@@ -1453,7 +1453,7 @@ export const docChunks: KnowledgeChunk[] = [
   {
     "id": "email-summarizer:tech-stack",
     "title": "Email Summarizer Agent — Tech stack",
-    "text": "- The Email Summarizer Agent uses Python and Streamlit for the app and UI.\n- Gmail API (google-api-python-client, google-auth-oauthlib): OAuth sign-in and reading messages.\n- Groq (groq SDK, llama-3.3-70b-versatile): classification, summarization, self-evaluation and RAG answers.\n- ChromaDB: local persistent vector store for summaries.\n- sentence-transformers (all-MiniLM-L6-v2): embeddings.\n- LangChain (langchain-groq, langchain-chroma, langchain-huggingface): the LangChain variant.\n- python-dotenv: loading the API key from a local .env file.\n- The repo also contains a Node script using pptxgenjs that builds the presentation decks that accompanied the hackathon and Simran's agentic AI workshop.",
+    "text": "- The Email Summarizer Agent uses Python 3.11+ and Streamlit.\n- Gmail API with OAuth sign-in: reading messages.\n- Groq (openai/gpt-oss-120b by default) or a local Ollama model: drafting, checking and answering.\n- SQLite: results and word search.\n- ChromaDB: search by meaning, with an optional LangChain retriever.\n- pytest and GitHub Actions: tests.",
     "url": "https://github.com/simran-kalkeri/email_summarizer_agent",
     "tags": [
       "Email Summarizer Agent",
@@ -1464,7 +1464,7 @@ export const docChunks: KnowledgeChunk[] = [
   {
     "id": "email-summarizer:challenges",
     "title": "Email Summarizer Agent — Challenges",
-    "text": "The hardest part of building the Email Summarizer Agent was getting dependable verdicts from the self-evaluation step when the LLM's output was not always clean JSON, which was solved by a parser that extracts the first {...} block and treats any failure as BAD so the summary is retried.\n\n- The Email Summarizer Agent hit a Windows-specific hang where Python's platform.system() blocked inside WMI when Streamlit was imported, so the app seemed not to run. The fix was a small launcher that patches platform.system before importing Streamlit.\n- Email bodies come in different MIME layouts; the fetcher reads the top-level body or falls back to the first text/plain part.\n- LLM evaluation output is not always clean JSON, so the parser extracts the first {...} block and treats failures as BAD.",
+    "text": "The hardest part of building the Email Summarizer Agent was getting dependable verdicts from the self-checking step when the model's output was not always clean. The first version parsed the output leniently and retried on any failure. The current version checks figures and dates in plain code and tells the retry what went wrong.\n\n- It also hit a Windows-specific hang where Python's platform.system() blocked when Streamlit was imported, so a small launcher works around it.",
     "url": "https://github.com/simran-kalkeri/email_summarizer_agent",
     "tags": [
       "Email Summarizer Agent",
@@ -1475,7 +1475,7 @@ export const docChunks: KnowledgeChunk[] = [
   {
     "id": "email-summarizer:next-steps",
     "title": "Email Summarizer Agent — Next steps",
-    "text": "The Email Summarizer Agent is a single-user local tool that reads the plain-text body (first 2,000 characters) of a small batch of recent messages per run, using a local Google OAuth client file and a Groq API key. Possible directions include support for HTML email bodies, longer emails and larger batches, and a hosted multi-user version.",
+    "text": "The Email Summarizer Agent is a tool for one person that runs on their own computer. A possible direction is a hosted version for several users.",
     "url": "https://github.com/simran-kalkeri/email_summarizer_agent",
     "tags": [
       "Email Summarizer Agent",
@@ -1486,7 +1486,7 @@ export const docChunks: KnowledgeChunk[] = [
   {
     "id": "email-summarizer:links",
     "title": "Email Summarizer Agent — Links",
-    "text": "- Repository: https://github.com/simran-kalkeri/email_summarizer_agent",
+    "text": "- Repository: https://github.com/simran-kalkeri/email_summarizer_agent\n- Project site: https://simran-kalkeri.github.io/email_summarizer_agent/",
     "url": "https://github.com/simran-kalkeri/email_summarizer_agent",
     "tags": [
       "Email Summarizer Agent",
@@ -1497,7 +1497,7 @@ export const docChunks: KnowledgeChunk[] = [
   {
     "id": "email-summarizer:frequently-asked-questions-1",
     "title": "Email Summarizer Agent — What does the Email Summarizer Agent do?",
-    "text": "It fetches recent Gmail messages, labels each IMPORTANT or NORMAL, summarizes it with action items, checks the summary with a second LLM call, and in the RAG versions lets you ask questions over the stored summaries.",
+    "text": "It reads new Gmail messages, marks each IMPORTANT or NORMAL, summarises it with action items, checks the summary, and lets you ask questions about your mail.",
     "url": "https://github.com/simran-kalkeri/email_summarizer_agent",
     "tags": [
       "Email Summarizer Agent",
@@ -1508,7 +1508,7 @@ export const docChunks: KnowledgeChunk[] = [
   {
     "id": "email-summarizer:frequently-asked-questions-2",
     "title": "Email Summarizer Agent — Can it send or delete my emails?",
-    "text": "No. It uses Gmail's read-only scope.",
+    "text": "No. It uses Gmail's read-only access.",
     "url": "https://github.com/simran-kalkeri/email_summarizer_agent",
     "tags": [
       "Email Summarizer Agent",
@@ -1519,7 +1519,7 @@ export const docChunks: KnowledgeChunk[] = [
   {
     "id": "email-summarizer:frequently-asked-questions-3",
     "title": "Email Summarizer Agent — Which LLM does it use?",
-    "text": "Groq's hosted llama-3.3-70b-versatile.",
+    "text": "Groq's openai/gpt-oss-120b by default, or any OpenAI-style service, including a local Ollama model.",
     "url": "https://github.com/simran-kalkeri/email_summarizer_agent",
     "tags": [
       "Email Summarizer Agent",
@@ -1529,8 +1529,8 @@ export const docChunks: KnowledgeChunk[] = [
   },
   {
     "id": "email-summarizer:frequently-asked-questions-4",
-    "title": "Email Summarizer Agent — What is the difference between the three versions?",
-    "text": "Basic has no retrieval. The RAG version uses ChromaDB and sentence-transformers directly. The LangChain version implements the same RAG flow with LangChain components.",
+    "title": "Email Summarizer Agent — How does it check summary quality?",
+    "text": "Code checks that every figure, month and weekday in the summary appears in the email. Then the model gives a second opinion. A rejected summary is redrafted with the reason, up to three tries.",
     "url": "https://github.com/simran-kalkeri/email_summarizer_agent",
     "tags": [
       "Email Summarizer Agent",
@@ -1540,8 +1540,8 @@ export const docChunks: KnowledgeChunk[] = [
   },
   {
     "id": "email-summarizer:frequently-asked-questions-5",
-    "title": "Email Summarizer Agent — How does it check summary quality?",
-    "text": "An LLM call grades each summary GOOD or BAD with a reason; BAD summaries are regenerated up to 2 more times.",
+    "title": "Email Summarizer Agent — What was it built for?",
+    "text": "Agent AI Hack Ignitrix, a hackathon held at Simran's college. Simran was the organiser and technical lead, and she used the first version as the worked example in her workshop on agentic AI.",
     "url": "https://github.com/simran-kalkeri/email_summarizer_agent",
     "tags": [
       "Email Summarizer Agent",
@@ -1551,19 +1551,8 @@ export const docChunks: KnowledgeChunk[] = [
   },
   {
     "id": "email-summarizer:frequently-asked-questions-6",
-    "title": "Email Summarizer Agent — What was it built for?",
-    "text": "Agent AI Hack Ignitrix, a hackathon held at Simran's college. Simran was the organiser and technical lead, and she used the Email Summarizer as the worked example in the workshop on agentic AI that she gave there.",
-    "url": "https://github.com/simran-kalkeri/email_summarizer_agent",
-    "tags": [
-      "Email Summarizer Agent",
-      "faq"
-    ],
-    "projectId": "email-summarizer"
-  },
-  {
-    "id": "email-summarizer:frequently-asked-questions-7",
     "title": "Email Summarizer Agent — Is it deployed anywhere?",
-    "text": "It runs locally with Streamlit.",
+    "text": "The app runs locally with Streamlit. Its project site shows how it works: https://simran-kalkeri.github.io/email_summarizer_agent/",
     "url": "https://github.com/simran-kalkeri/email_summarizer_agent",
     "tags": [
       "Email Summarizer Agent",
@@ -1574,7 +1563,7 @@ export const docChunks: KnowledgeChunk[] = [
   {
     "id": "faq:which-projects-should-i-look-at-first",
     "title": "Frequently asked questions — Which projects should I look at first?",
-    "text": "Simran's six featured projects are Cobot, a platform for assessing team projects and each student's own understanding; EchoLens, a customer-feedback intelligence platform with a live dashboard; the Web VLA Agent, a vision-language model that navigates real websites; the Payment Reconciliation Engine, which matches bank and UPI settlements; the Smart Helmet System, an IoT crash-detection system; and the Synapse AI Tutor, an adaptive tutor built for a Gen AI class hackathon. EchoLens has a live demo you can open, and the Web VLA Agent has an interactive project site.",
+    "text": "Simran's six featured projects are Cobot, a platform for assessing team projects and each student's own understanding; EchoLens, a customer-feedback intelligence platform with a live dashboard; the Web VLA Agent, a vision-language model that navigates real websites; the Payment Reconciliation Engine, which matches bank and UPI settlements; the Smart Helmet System, an IoT crash-detection system; and the Synapse AI Tutor, an adaptive tutor built for a Gen AI class hackathon. EchoLens has a live demo you can open, and every featured project except Cobot has its own interactive project site.",
     "url": "https://github.com/simran-kalkeri",
     "tags": [
       "Frequently asked questions",
@@ -1849,209 +1838,198 @@ export const docChunks: KnowledgeChunk[] = [
   },
   {
     "id": "kintsugi-search:summary",
-    "title": "Kintsugi Search Engine and Mini Parser — Summary",
-    "text": "The Kintsugi Search Engine is an e-commerce product search and recommendation system built in Python during Simran's 2025 internship at KnitSpace, together with a smaller companion tool called Mini Parser. Mini Parser filters product data with structured queries such as brand:\"Sony\" or price<5000. The Kintsugi engine takes the idea of kintsugi (repairing broken pottery with gold) and applies it to search: misspelled, partial or incomplete queries are repaired and used, not thrown away. It combines an inverted index, fuzzy matching, semantic vector search, graph-based ranking and click-based recommendations behind a command-line tool and a Flask web UI.",
+    "title": "Kintsugi Search Engine — Summary",
+    "text": "The Kintsugi Search Engine is a shop search, written in Python and Flask, that mends misspelled queries. It compares each word it does not know with the words the shop really uses, repairs it, shows the shopper what changed, and then ranks the products. It began during Simran's 2025 internship at KnitSpace and was rebuilt in December 2026 as one engine with tests, a benchmark and a project site. In the benchmark, it put a right product first for 199 of 200 deliberately broken searches.",
     "url": "https://github.com/simran-kalkeri/search-engine",
     "tags": [
-      "Kintsugi Search Engine and Mini Parser",
+      "Kintsugi Search Engine",
       "Summary"
     ],
     "projectId": "kintsugi-search"
   },
   {
     "id": "kintsugi-search:why-simran-built-it",
-    "title": "Kintsugi Search Engine and Mini Parser — Why Simran built it",
-    "text": "Simran built the Kintsugi Search Engine during her 2025 internship at KnitSpace, working on the fact that real shoppers type badly and product data is messy. She wanted the project to show how far classic information retrieval, combined with embeddings and simple behavioural signals, can go in repairing imperfect queries into useful ranked results instead of throwing them away.",
+    "title": "Kintsugi Search Engine — Why Simran built it",
+    "text": "Simran started the Kintsugi Search Engine during her 2025 internship at KnitSpace, working on the fact that real shoppers type badly and product data is messy. She wanted imperfect queries to be repaired into useful ranked results instead of being thrown away.",
     "url": "https://github.com/simran-kalkeri/search-engine",
     "tags": [
-      "Kintsugi Search Engine and Mini Parser",
+      "Kintsugi Search Engine",
       "Why Simran built it"
     ],
     "projectId": "kintsugi-search"
   },
   {
     "id": "kintsugi-search:the-problem",
-    "title": "Kintsugi Search Engine and Mini Parser — The problem",
-    "text": "The Kintsugi Search Engine deals with the fact that real shoppers type badly: \"samsng galaxy\", \"noise cancling headphones\", \"laptp gaming\". A strict keyword search returns nothing for these. Product data is also messy, with missing fields and inconsistent values. The project explores how far classic information retrieval (normalisation, indexing, TF-IDF, fuzzy and phonetic matching) plus embeddings and simple behavioural signals can go in turning imperfect queries into useful ranked results.",
+    "title": "Kintsugi Search Engine — The problem",
+    "text": "The Kintsugi Search Engine deals with the fact that real shoppers type badly. Type \"blak bootz\" and a strict keyword search comes back empty. The engine repairs the query to \"black boots\", says so, and finds the products.",
     "url": "https://github.com/simran-kalkeri/search-engine",
     "tags": [
-      "Kintsugi Search Engine and Mini Parser",
+      "Kintsugi Search Engine",
       "The problem"
     ],
     "projectId": "kintsugi-search"
   },
   {
-    "id": "kintsugi-search:how-it-works-1",
-    "title": "Kintsugi Search Engine and Mini Parser — How it works",
-    "text": "The Kintsugi Search Engine processes a query in these steps:\n1. Load and validate the product dataset (a JSON file of products; the test run used 21,000+ products).\n2. Normalise and preprocess product text (lowercasing, Unicode normalisation, tokenising, stop words, n-grams) and build an inverted index over the fields.\n3. Repair the query: the repair system fixes typos and formatting and records annotations describing what it changed.\n4. Retrieve candidates with exact, phrase, fuzzy or combined search. Fuzzy matching combines substring, word-boundary, character-sequence, SequenceMatcher similarity, phonetic and abbreviation matching.\n5. Score candidates with TF-IDF and cosine similarity plus a proximity bonus, and with semantic similarity from all-MiniLM-L6-v2 sentence embeddings.\n6. Blend scores in a unified scoring system with default weights: text search 0.25, vector search 0.20, PageRank 0.15, Polya urn click boosting 0.15, Granovetter cascade 0.10, Kintsugi repair quality 0.10 (the rest from other factors such as freshness).\n7. Return ranked results with repair notes and recommendations.",
+    "id": "kintsugi-search:how-it-works",
+    "title": "Kintsugi Search Engine — How it works",
+    "text": "The Kintsugi Search Engine handles a query in these steps:\n1. Read the filters, such as brand:norvik, color:\"navy\", price<5000, rating>=4.5, under 900 or between 1k and 2,500.\n2. Repair the remaining words. Every word the shop does not know is compared with the words it does, using an edit distance where the slips people really make are cheap: a doubled letter, two letters swapped, the key next door, one vowel for another, or spelling by ear (\"headfones\"). Words typed apart are joined and words run together are split.\n3. Rank the products with BM25 over weighted fields, so a word in the name counts for more than one in the features.\n4. Raise products that people opened for the same query, by at most half.\n5. Return the products together with each repair. One click searches for exactly what was typed.",
     "url": "https://github.com/simran-kalkeri/search-engine",
     "tags": [
-      "Kintsugi Search Engine and Mini Parser",
-      "How it works"
-    ],
-    "projectId": "kintsugi-search"
-  },
-  {
-    "id": "kintsugi-search:how-it-works-2",
-    "title": "Kintsugi Search Engine and Mini Parser — How it works",
-    "text": "Mini Parser works more simply: it parses key:value (partial match), key:\"value\" (exact match) and numeric comparisons (>, <, >=, <=), extracts numbers from strings like \"390 g\", and filters a cleaned CSV in a Streamlit app.",
-    "url": "https://github.com/simran-kalkeri/search-engine",
-    "tags": [
-      "Kintsugi Search Engine and Mini Parser",
+      "Kintsugi Search Engine",
       "How it works"
     ],
     "projectId": "kintsugi-search"
   },
   {
     "id": "kintsugi-search:architecture",
-    "title": "Kintsugi Search Engine and Mini Parser — Architecture",
-    "text": "The Kintsugi Search Engine repository has two folders.\n- mini-parser/: preprocessed.py (JSON to cleaned CSV), query_processor.py (command-line structured query processor), app.py (Streamlit filtering UI), and an index.html page.\n- search_engine/: preprocessor.py, indexer.py (inverted index, TF-IDF, phrase and fuzzy search), fuzzy_matcher.py, vector_search.py (sentence-transformer embeddings with a basic fallback), pagerank_ranker.py (a product graph with edges for shared brand 0.8, category 0.6, features 0.4 and similar price 0.3, ranked with NetworkX PageRank), polya_urn_model.py (click-based boosting), granovetter_cascade.py (threshold-based \"viral\" adoption model), recommendation_engine.py (content-based, simulated collaborative and hybrid recommendations), unified_scoring_system.py, kintsugi_repair_system.py, advanced_search_engine.py (ties it together), main.py (CLI), and web_app.py (Flask UI on localhost) with HTML templates.",
+    "title": "Kintsugi Search Engine — Architecture",
+    "text": "The Kintsugi Search Engine is a small Python package. repair.py mends queries, engine.py handles ranking, suggestions and similar products, filters.py reads filters such as price<5000, clicks.py keeps clicks in SQLite, and web.py serves the web page and a JSON API. Products can be JSON or CSV. The project site runs a JavaScript copy of the engine, and a test checks that both copies give the same answers to more than 350 queries.",
     "url": "https://github.com/simran-kalkeri/search-engine",
     "tags": [
-      "Kintsugi Search Engine and Mini Parser",
+      "Kintsugi Search Engine",
       "Architecture"
     ],
     "projectId": "kintsugi-search"
   },
   {
     "id": "kintsugi-search:key-design-decisions",
-    "title": "Kintsugi Search Engine and Mini Parser — Key design decisions",
-    "text": "- The Kintsugi Search Engine repairs queries instead of rejecting them, and keeps annotations of each repair so the user can see what changed.\n- Several cheap fuzzy strategies are layered (phonetic, abbreviation, subsequence, edit similarity) rather than relying on one, because different typos break different methods.\n- Lexical and semantic search are combined: TF-IDF catches exact product terms and model numbers, while embeddings catch meaning.\n- A product relationship graph (shared brand, category, features, price) feeds PageRank so that well-connected products rank higher when relevance is similar.\n- Behavioural signals are modelled with a Polya urn (each click makes an item more likely to be boosted again) and a Granovetter threshold cascade (adoption spreads once enough connected users adopt). In this project both run on simulated clicks and users.\n- Scoring weights are fixed defaults that can be overridden per call.",
+    "title": "Kintsugi Search Engine — Key design decisions",
+    "text": "- The Kintsugi Search Engine learns its words from the shop's own products, so there is no list of typos to maintain.\n- Every repair is shown to the shopper, letter by letter, instead of being made silently.\n- Everyday things the shop does not sell, such as \"sofa\", are left alone and named as not sold here.\n- Click learning follows Pólya's urn: each query starts with five plain balls and every click adds one. A visitor counts once per query and product.\n- Flask is the only dependency needed to run it.",
     "url": "https://github.com/simran-kalkeri/search-engine",
     "tags": [
-      "Kintsugi Search Engine and Mini Parser",
+      "Kintsugi Search Engine",
       "Key design decisions"
     ],
     "projectId": "kintsugi-search"
   },
   {
     "id": "kintsugi-search:results-and-evaluation",
-    "title": "Kintsugi Search Engine and Mini Parser — Results and evaluation",
-    "text": "The Kintsugi Search Engine's TEST_RESULTS.md records functional tests. All 6 components passed their scripted tests. The full engine loaded and indexed 21,000+ products, with indexing taking about 30 seconds and typical searches returning in under 1 second. Query repair examples: \"samsng galaxy s23\" to \"Samsung galaxy s23\", \"wireles blutooth speaker\" to \"wireless bluetooth speaker\", \"laptp gaming\" to \"laptop gaming\". Click and cascade models were tested on simulated data (for example 5 products with 20 simulated clicks).\nThe Kintsugi Search Engine was built during Simran's software engineering internship at KnitSpace from June to August 2025.",
+    "title": "Kintsugi Search Engine — Results and evaluation",
+    "text": "The Kintsugi Search Engine's benchmark breaks 200 searches with a random typing mistake in every longer word. A right product came first in 199 of 200, compared with 3 of 200 when the repair was turned off. None of the 200 correctly typed searches was changed. Of 50 misspellings written by hand after the engine was finished, 44 were mended exactly as meant. For things the shop does not sell, 38 of 40 were left alone. A broken search takes about 30 ms on a laptop. The numbers come from a made-up shop of 450 products.",
     "url": "https://github.com/simran-kalkeri/search-engine",
     "tags": [
-      "Kintsugi Search Engine and Mini Parser",
+      "Kintsugi Search Engine",
       "Results and evaluation"
     ],
     "projectId": "kintsugi-search"
   },
   {
     "id": "kintsugi-search:tech-stack",
-    "title": "Kintsugi Search Engine and Mini Parser — Tech stack",
-    "text": "- The Kintsugi Search Engine is written in Python.\n- pandas and NumPy: data handling.\n- scikit-learn, NLTK: text processing and TF-IDF-style scoring.\n- sentence-transformers (all-MiniLM-L6-v2) and PyTorch: semantic embeddings.\n- NetworkX: product graph and PageRank.\n- fuzzywuzzy, python-Levenshtein, phonetics, difflib: fuzzy and phonetic matching.\n- Flask: web interface for the search engine.\n- Streamlit: Mini Parser's filtering UI.",
+    "title": "Kintsugi Search Engine — Tech stack",
+    "text": "- The Kintsugi Search Engine is written in Python with Flask.\n- SQLite stores clicks.\n- pytest, ruff and GitHub Actions check it.\n- The project site uses JavaScript.",
     "url": "https://github.com/simran-kalkeri/search-engine",
     "tags": [
-      "Kintsugi Search Engine and Mini Parser",
+      "Kintsugi Search Engine",
       "Tech stack"
     ],
     "projectId": "kintsugi-search"
   },
   {
     "id": "kintsugi-search:challenges",
-    "title": "Kintsugi Search Engine and Mini Parser — Challenges",
-    "text": "The hardest part of building the Kintsugi Search Engine was balancing aggressive query repair against changing words that were already correct, which was solved by layering several fuzzy matching strategies and recording an annotation for every repair so each change stays visible to the user.\n\n- The Kintsugi Search Engine had to balance aggressive repair against changing words that were already correct.\n- Building embeddings and graph relationships for 21,000+ products made indexing take about 30 seconds, so components fall back gracefully when an optional library (such as sentence-transformers or NetworkX) is missing.\n- Recommendation and cascade models need user behaviour data, which did not exist, so they were exercised with simulated clicks and users.",
+    "title": "Kintsugi Search Engine — Challenges",
+    "text": "The hardest part of building the Kintsugi Search Engine was balancing aggressive query repair against changing words that were already correct. Every repair is shown to the shopper, and in the benchmark none of the 200 correctly typed searches was changed.",
     "url": "https://github.com/simran-kalkeri/search-engine",
     "tags": [
-      "Kintsugi Search Engine and Mini Parser",
+      "Kintsugi Search Engine",
       "Challenges"
     ],
     "projectId": "kintsugi-search"
   },
   {
     "id": "kintsugi-search:next-steps",
-    "title": "Kintsugi Search Engine and Mini Parser — Next steps",
-    "text": "The Kintsugi Search Engine README suggests these next steps: a root-level requirements file, a documented dataset download step, standard pytest runs, screenshots, and GitHub Actions. Further directions include relevance evaluation on labelled queries and feeding the click and cascade models with real user behaviour.",
+    "title": "Kintsugi Search Engine — Next steps",
+    "text": "The Kintsugi Search Engine was measured on a made-up shop, so the natural next step is trying it on a real product catalogue with real shoppers.",
     "url": "https://github.com/simran-kalkeri/search-engine",
     "tags": [
-      "Kintsugi Search Engine and Mini Parser",
+      "Kintsugi Search Engine",
       "Next steps"
     ],
     "projectId": "kintsugi-search"
   },
   {
     "id": "kintsugi-search:links",
-    "title": "Kintsugi Search Engine and Mini Parser — Links",
-    "text": "- Repository: https://github.com/simran-kalkeri/search-engine",
+    "title": "Kintsugi Search Engine — Links",
+    "text": "- Repository: https://github.com/simran-kalkeri/search-engine\n- Project site: https://simran-kalkeri.github.io/search-engine/",
     "url": "https://github.com/simran-kalkeri/search-engine",
     "tags": [
-      "Kintsugi Search Engine and Mini Parser",
+      "Kintsugi Search Engine",
       "Links"
     ],
     "projectId": "kintsugi-search"
   },
   {
     "id": "kintsugi-search:frequently-asked-questions-1",
-    "title": "Kintsugi Search Engine and Mini Parser — What is the Kintsugi Search Engine?",
-    "text": "A project from Simran's 2025 internship at KnitSpace: a Python e-commerce search and recommendation engine that repairs misspelled or partial queries and ranks products by blending text, semantic, graph and click-based scores.",
+    "title": "Kintsugi Search Engine — What is the Kintsugi Search Engine?",
+    "text": "A shop search in Python and Flask that repairs misspelled queries, shows the repair and ranks the products. It began during Simran's 2025 internship at KnitSpace and was rebuilt in December 2026.",
     "url": "https://github.com/simran-kalkeri/search-engine",
     "tags": [
-      "Kintsugi Search Engine and Mini Parser",
+      "Kintsugi Search Engine",
       "faq"
     ],
     "projectId": "kintsugi-search"
   },
   {
     "id": "kintsugi-search:frequently-asked-questions-2",
-    "title": "Kintsugi Search Engine and Mini Parser — Why is it called Kintsugi?",
-    "text": "Kintsugi is the Japanese art of repairing broken pottery with gold. The engine treats broken queries and messy data as something to repair and use, not discard.",
+    "title": "Kintsugi Search Engine — Why is it called Kintsugi?",
+    "text": "Kintsugi is the Japanese craft of joining broken pottery with gold instead of hiding the cracks. The engine repairs broken queries and shows where it mended them.",
     "url": "https://github.com/simran-kalkeri/search-engine",
     "tags": [
-      "Kintsugi Search Engine and Mini Parser",
+      "Kintsugi Search Engine",
       "faq"
     ],
     "projectId": "kintsugi-search"
   },
   {
     "id": "kintsugi-search:frequently-asked-questions-3",
-    "title": "Kintsugi Search Engine and Mini Parser — What is the Mini Parser?",
-    "text": "A smaller tool that filters product data with structured queries like brand:samsung, brand:\"Samsung\", price>1000 or rating>=4.5, with a Streamlit UI.",
+    "title": "Kintsugi Search Engine — How does it handle typos?",
+    "text": "It compares each unknown word with the words the shop uses, with an edit distance where common slips are cheap, and picks the closest word. Ties go to the word that is used more and that appears with the rest of the query.",
     "url": "https://github.com/simran-kalkeri/search-engine",
     "tags": [
-      "Kintsugi Search Engine and Mini Parser",
+      "Kintsugi Search Engine",
       "faq"
     ],
     "projectId": "kintsugi-search"
   },
   {
     "id": "kintsugi-search:frequently-asked-questions-4",
-    "title": "Kintsugi Search Engine and Mini Parser — How does it handle typos?",
-    "text": "A repair step fixes the query and notes the changes, then fuzzy matching (edit similarity, phonetic, abbreviation and subsequence matching) finds close terms in the index.",
+    "title": "Kintsugi Search Engine — How accurate is it?",
+    "text": "A right product came first for 199 of 200 searches broken with random typing mistakes, on a made-up shop of 450 products.",
     "url": "https://github.com/simran-kalkeri/search-engine",
     "tags": [
-      "Kintsugi Search Engine and Mini Parser",
+      "Kintsugi Search Engine",
       "faq"
     ],
     "projectId": "kintsugi-search"
   },
   {
     "id": "kintsugi-search:frequently-asked-questions-5",
-    "title": "Kintsugi Search Engine and Mini Parser — How fast is it?",
-    "text": "In the recorded test, indexing 21,000+ products took about 30 seconds and typical searches returned in under a second.",
+    "title": "Kintsugi Search Engine — How fast is it?",
+    "text": "About 30 ms for a broken search on a laptop, and about 80 ms in a trial with 21,000 made-up products.",
     "url": "https://github.com/simran-kalkeri/search-engine",
     "tags": [
-      "Kintsugi Search Engine and Mini Parser",
+      "Kintsugi Search Engine",
       "faq"
     ],
     "projectId": "kintsugi-search"
   },
   {
     "id": "kintsugi-search:frequently-asked-questions-6",
-    "title": "Kintsugi Search Engine and Mini Parser — Are the recommendations based on real users?",
-    "text": "No. The click-boosting and cascade models were tested with simulated clicks and users.",
+    "title": "Kintsugi Search Engine — What changed from the first version?",
+    "text": "The internship version blended TF-IDF, sentence embeddings, a product graph and click models. A companion tool, Mini Parser, filtered products with structured queries. The rebuilt version is one smaller engine that includes the filters, and is built around query repair and BM25 ranking, with tests and a benchmark.",
     "url": "https://github.com/simran-kalkeri/search-engine",
     "tags": [
-      "Kintsugi Search Engine and Mini Parser",
+      "Kintsugi Search Engine",
       "faq"
     ],
     "projectId": "kintsugi-search"
   },
   {
     "id": "kintsugi-search:frequently-asked-questions-7",
-    "title": "Kintsugi Search Engine and Mini Parser — Is it deployed?",
-    "text": "It runs locally as a CLI and a Flask app.",
+    "title": "Kintsugi Search Engine — Can I try it?",
+    "text": "Yes. The project site at https://simran-kalkeri.github.io/search-engine/ runs the engine in the browser.",
     "url": "https://github.com/simran-kalkeri/search-engine",
     "tags": [
-      "Kintsugi Search Engine and Mini Parser",
+      "Kintsugi Search Engine",
       "faq"
     ],
     "projectId": "kintsugi-search"
@@ -2268,7 +2246,7 @@ export const docChunks: KnowledgeChunk[] = [
   {
     "id": "payment-reconciliation:summary",
     "title": "Payment Reconciliation Engine — Summary",
-    "text": "The Payment Reconciliation Engine is a Python and PostgreSQL project that compares expected collections (a ledger) against synthetic bank and UPI settlement files and decides which settlement pays which ledger entry. It runs exact matching first, then a constrained fuzzy match on references using RapidFuzz, and sends anything uncertain to a human review workbench instead of guessing. On the fixed-seed held-out benchmark in the repository it linked 12,248 of 12,260 true pairs with zero false links. It also produces daily reports, keeps an audit history of review decisions, and can replay the same input files without creating duplicate records. All data is synthetic.",
+    "text": "The Payment Reconciliation Engine is a Python and PostgreSQL project that compares expected collections (a ledger) against synthetic bank and UPI settlement files and decides which settlement pays which ledger entry. It matches in passes, strongest evidence first (bank UTR, exact reference, split payments, similar references scored by a small match-probability model, batch payouts), and sends anything uncertain to a human review workbench instead of guessing. On the fixed-seed held-out benchmark in the repository it linked 12,248 of 12,260 true pairs with zero false links. It also produces daily reports, keeps an audit history of review decisions, and can replay the same input files without creating duplicate records. All data is synthetic.",
     "url": "https://github.com/simran-kalkeri/payment-reconciliation-engine",
     "tags": [
       "Payment Reconciliation Engine",
@@ -2312,7 +2290,7 @@ export const docChunks: KnowledgeChunk[] = [
   {
     "id": "payment-reconciliation:how-it-works-2",
     "title": "Payment Reconciliation Engine — How it works",
-    "text": "4. Match. Settlements are only eligible if they arrived before the run cutoff. Candidates are blocked by merchant, account, currency and a forward date window from the collection date (4 calendar days in the frozen configuration). The matcher runs three passes in order: exact, diagnostic, then fuzzy (details in \"Key design decisions\").\n5. Classify and publish. Each ledger entry becomes matched, or is flagged as missing, duplicate, amount mismatch, late, reference mismatch, ambiguous, or data quality; unowned settlements become \"unexpected\". Results are published atomically with matched and unmatched totals and financial exposure by category.\n6. Review. Exceptions appear in a workbench with the source rows as evidence. A reviewer resolves or reopens an item with their name and a reason, and every change goes into an audit history.\n7. Evaluate. Only after publication, an offline evaluator compares the exported results with the answer key and reports precision and recall per error type, false matches per pass, and an explanation for each missed link.",
+    "text": "4. Match. Settlements are only eligible if they arrived before the run cutoff. Candidates are blocked by merchant, account, currency and a forward date window from the collection date (4 calendar days in the frozen configuration). The matcher runs its passes strongest evidence first: bank UTR (the 12-digit bank reference), exact reference and gross amount, split payments (several credits that add up to one), diagnostic (same reference, different amount), similar references scored by a small logistic model that gives a match probability, and batch payouts covering several ledger entries. A link must be unique from both sides.\n5. Classify and publish. Each ledger entry becomes matched, or is flagged as missing, duplicate, amount mismatch, late, reference mismatch, ambiguous, or data quality; unowned settlements become \"unexpected\". Results are published atomically with matched and unmatched totals and financial exposure by category.\n6. Review. Exceptions appear in a workbench with the source rows as evidence. A reviewer resolves or reopens an item with their name and a reason, and every change goes into an audit history.",
     "url": "https://github.com/simran-kalkeri/payment-reconciliation-engine",
     "tags": [
       "Payment Reconciliation Engine",
@@ -2323,7 +2301,7 @@ export const docChunks: KnowledgeChunk[] = [
   {
     "id": "payment-reconciliation:how-it-works-3",
     "title": "Payment Reconciliation Engine — How it works",
-    "text": "8. Replay. Re-delivering the same files is recognised by file fingerprints and stable transaction IDs; the result hash is checked and the existing report and review history are reused.",
+    "text": "7. Evaluate. Only after publication, an offline evaluator compares the exported results with the answer key and reports precision and recall per error type, false matches per pass, and an explanation for each missed link.\n8. Replay. Re-delivering the same files is recognised by file fingerprints and stable transaction IDs; the result hash is checked and the existing report and review history are reused.",
     "url": "https://github.com/simran-kalkeri/payment-reconciliation-engine",
     "tags": [
       "Payment Reconciliation Engine",
@@ -2422,7 +2400,7 @@ export const docChunks: KnowledgeChunk[] = [
   {
     "id": "payment-reconciliation:results-and-evaluation-4",
     "title": "Payment Reconciliation Engine — Results and evaluation",
-    "text": "Tests: the committed JUnit report (artifacts/evidence/test-results.xml) shows 32 passing tests with zero failures, 18 of which used real PostgreSQL, run on Python 3.14.4 and PostgreSQL 17.12 on Windows. A GitHub Actions workflow also runs the PostgreSQL suite and the full demo with the matcher in its restricted Compose container.\n\nAll results are on synthetic data generated to the documented input contract.",
+    "text": "On a harder stress benchmark with 9,062 true links, fixed rules found 97.76% (8,859) and the match-probability model found 99.53% (9,019), both with no false links; items held for review fell from 162 to 62. It includes split payments, batch payouts, undeclared fees and mistyped references.\n\nScale: matching 1,000,000 ledger rows against 983,054 settlements took 17.5 seconds on a GitHub Actions runner.\n\nTests: the project has 51 tests covering units, scenarios and PostgreSQL integration. A GitHub Actions workflow also runs the PostgreSQL suite and the full demo with the matcher in its restricted Compose container.\n\nAll results are on synthetic data generated to the documented input contract.",
     "url": "https://github.com/simran-kalkeri/payment-reconciliation-engine",
     "tags": [
       "Payment Reconciliation Engine",
@@ -2477,7 +2455,7 @@ export const docChunks: KnowledgeChunk[] = [
   {
     "id": "payment-reconciliation:links",
     "title": "Payment Reconciliation Engine — Links",
-    "text": "- Repository: https://github.com/simran-kalkeri/payment-reconciliation-engine\n- Benchmark write-up: docs/write-up.md in the repository\n- Architecture and design decisions: docs/architecture.md and docs/decisions/\n- Business rules and input contract: docs/business-rules.md\n- Runbook, backup and restore: docs/runbook.md\n- One-page project write-up (PDF): docs/project-write-up.pdf\n- Verification evidence index: artifacts/evidence/README.md",
+    "text": "- Repository: https://github.com/simran-kalkeri/payment-reconciliation-engine\n- Project site: https://simran-kalkeri.github.io/payment-reconciliation-engine/\n- Benchmark write-up: docs/write-up.md in the repository\n- Architecture and design decisions: docs/architecture.md and docs/decisions/\n- Business rules and input contract: docs/business-rules.md\n- Runbook, backup and restore: docs/runbook.md\n- One-page project write-up (PDF): docs/project-write-up.pdf\n- Verification evidence index: artifacts/evidence/README.md",
     "url": "https://github.com/simran-kalkeri/payment-reconciliation-engine",
     "tags": [
       "Payment Reconciliation Engine",
@@ -2509,6 +2487,28 @@ export const docChunks: KnowledgeChunk[] = [
   },
   {
     "id": "payment-reconciliation:frequently-asked-questions-3",
+    "title": "Payment Reconciliation Engine — How does it do on harder data?",
+    "text": "On a harder stress benchmark with 9,062 true links, fixed rules found 97.76% (8,859) and the match-probability model found 99.53% (9,019), both with no false links; items held for review fell from 162 to 62.",
+    "url": "https://github.com/simran-kalkeri/payment-reconciliation-engine",
+    "tags": [
+      "Payment Reconciliation Engine",
+      "faq"
+    ],
+    "projectId": "payment-reconciliation"
+  },
+  {
+    "id": "payment-reconciliation:frequently-asked-questions-4",
+    "title": "Payment Reconciliation Engine — Which bank file formats does it read?",
+    "text": "CSV, SWIFT MT940 and ISO 20022 camt.053 statements. It also handles reversals.",
+    "url": "https://github.com/simran-kalkeri/payment-reconciliation-engine",
+    "tags": [
+      "Payment Reconciliation Engine",
+      "faq"
+    ],
+    "projectId": "payment-reconciliation"
+  },
+  {
+    "id": "payment-reconciliation:frequently-asked-questions-5",
     "title": "Payment Reconciliation Engine — How was the benchmark built?",
     "text": "A generator created a seeded synthetic ledger and settlement dataset with deliberately injected errors (missing, duplicate, late, amount mismatch, reference mismatch, invalid rows, mixed date formats, fees) and a separate answer key. Thresholds were chosen on development seed 4242 and frozen before scoring the separate seed 90125. The evaluator only reads the published results and the answer key after matching.",
     "url": "https://github.com/simran-kalkeri/payment-reconciliation-engine",
@@ -2519,7 +2519,7 @@ export const docChunks: KnowledgeChunk[] = [
     "projectId": "payment-reconciliation"
   },
   {
-    "id": "payment-reconciliation:frequently-asked-questions-4",
+    "id": "payment-reconciliation:frequently-asked-questions-6",
     "title": "Payment Reconciliation Engine — How does fuzzy matching avoid false links?",
     "text": "Fuzzy matching only runs after exact and diagnostic passes, and only among settlements with exactly the same gross amount, the same merchant, account and currency, and a date within a 4-day forward window. The reference similarity must be at least 80, and the match must lead the runner-up by at least 6 points from both the ledger's side and the settlement's side. If either side has a close competitor, the link is not made.",
     "url": "https://github.com/simran-kalkeri/payment-reconciliation-engine",
@@ -2530,7 +2530,7 @@ export const docChunks: KnowledgeChunk[] = [
     "projectId": "payment-reconciliation"
   },
   {
-    "id": "payment-reconciliation:frequently-asked-questions-5",
+    "id": "payment-reconciliation:frequently-asked-questions-7",
     "title": "Payment Reconciliation Engine — What happens to ambiguous matches?",
     "text": "They are not forced. The ledger entry is marked as an ambiguous match and the contested settlements are kept as review evidence in the exception workbench, where a person can inspect the source rows and resolve the case with a name and reason.",
     "url": "https://github.com/simran-kalkeri/payment-reconciliation-engine",
@@ -2541,7 +2541,7 @@ export const docChunks: KnowledgeChunk[] = [
     "projectId": "payment-reconciliation"
   },
   {
-    "id": "payment-reconciliation:frequently-asked-questions-6",
+    "id": "payment-reconciliation:frequently-asked-questions-8",
     "title": "Payment Reconciliation Engine — What happened to the 12 links that were not made?",
     "text": "The benchmark contained 12 deliberately ambiguous pairs of ledger entries. In each pair one settlement scored exactly the same against both ledgers, so the reciprocal margin rule made the matcher abstain rather than guess, and it sent all 24 entries to human review.",
     "url": "https://github.com/simran-kalkeri/payment-reconciliation-engine",
@@ -2552,7 +2552,7 @@ export const docChunks: KnowledgeChunk[] = [
     "projectId": "payment-reconciliation"
   },
   {
-    "id": "payment-reconciliation:frequently-asked-questions-7",
+    "id": "payment-reconciliation:frequently-asked-questions-9",
     "title": "Payment Reconciliation Engine — How is replay idempotent?",
     "text": "Files are identified by content hash and rows by source plus row ID, so an identical redelivery maps to the same canonical records. A replay recomputes the business result hash and compares it with the stored one before reusing the existing report, and review history is preserved. In the evidence run, redelivering all four files and reprocessing 24,844 rows left every count and the result hash unchanged.",
     "url": "https://github.com/simran-kalkeri/payment-reconciliation-engine",
@@ -2563,7 +2563,7 @@ export const docChunks: KnowledgeChunk[] = [
     "projectId": "payment-reconciliation"
   },
   {
-    "id": "payment-reconciliation:frequently-asked-questions-8",
+    "id": "payment-reconciliation:frequently-asked-questions-10",
     "title": "Payment Reconciliation Engine — What happens if a worker crashes mid-batch?",
     "text": "The worker's claim, canonical writes and staging completion happen in one PostgreSQL transaction, so a crash rolls them all back and another worker picks the rows up. If the commit succeeded but the acknowledgement was lost, the rows are already marked complete and are skipped.",
     "url": "https://github.com/simran-kalkeri/payment-reconciliation-engine",
@@ -2574,7 +2574,7 @@ export const docChunks: KnowledgeChunk[] = [
     "projectId": "payment-reconciliation"
   },
   {
-    "id": "payment-reconciliation:frequently-asked-questions-9",
+    "id": "payment-reconciliation:frequently-asked-questions-11",
     "title": "Payment Reconciliation Engine — What happens to bad input rows?",
     "text": "Rows with invalid amounts, dates, fields or unsupported currencies are quarantined with a code and reason, kept as evidence, and shown as data-quality exceptions. A file with an invalid header, malformed quoting or invalid UTF-8 is rejected entirely.",
     "url": "https://github.com/simran-kalkeri/payment-reconciliation-engine",
@@ -2585,7 +2585,7 @@ export const docChunks: KnowledgeChunk[] = [
     "projectId": "payment-reconciliation"
   },
   {
-    "id": "payment-reconciliation:frequently-asked-questions-10",
+    "id": "payment-reconciliation:frequently-asked-questions-12",
     "title": "Payment Reconciliation Engine — How are amounts handled?",
     "text": "Amounts are parsed with Python Decimal, limited to two decimal places, and stored as integer paise. Settlement gross is reconstructed as net plus declared fee before comparing with the ledger's gross.",
     "url": "https://github.com/simran-kalkeri/payment-reconciliation-engine",
@@ -2596,7 +2596,7 @@ export const docChunks: KnowledgeChunk[] = [
     "projectId": "payment-reconciliation"
   },
   {
-    "id": "payment-reconciliation:frequently-asked-questions-11",
+    "id": "payment-reconciliation:frequently-asked-questions-13",
     "title": "Payment Reconciliation Engine — What does a daily report contain?",
     "text": "Input file hashes, source completeness attestation, run and configuration IDs, matched and unmatched counts and amounts, exact, fuzzy and diagnostic match counts, exception counts by category, separate exposure measures (outstanding, duplicate, late-settled, unexplained discrepancy, unresolved review) in INR paise, and conservation checks. Reports download as CSV, JSON or Markdown.",
     "url": "https://github.com/simran-kalkeri/payment-reconciliation-engine",
@@ -2607,7 +2607,7 @@ export const docChunks: KnowledgeChunk[] = [
     "projectId": "payment-reconciliation"
   },
   {
-    "id": "payment-reconciliation:frequently-asked-questions-12",
+    "id": "payment-reconciliation:frequently-asked-questions-14",
     "title": "Payment Reconciliation Engine — Why PostgreSQL instead of a message queue?",
     "text": "So a worker can write canonical records and mark the staged row complete in one transaction, using FOR UPDATE SKIP LOCKED claims that the database releases automatically on disconnect. That removed the need to coordinate a separate broker.",
     "url": "https://github.com/simran-kalkeri/payment-reconciliation-engine",
@@ -2618,7 +2618,7 @@ export const docChunks: KnowledgeChunk[] = [
     "projectId": "payment-reconciliation"
   },
   {
-    "id": "payment-reconciliation:frequently-asked-questions-13",
+    "id": "payment-reconciliation:frequently-asked-questions-15",
     "title": "Payment Reconciliation Engine — How is the evaluation kept separate from matching?",
     "text": "The answer key is generated separately and never given to the matcher. In isolated mode the matcher runs in a container without generator or evaluator code and with a database role that cannot read evaluation tables or raw payloads; an integration test checks this.",
     "url": "https://github.com/simran-kalkeri/payment-reconciliation-engine",
@@ -2629,9 +2629,9 @@ export const docChunks: KnowledgeChunk[] = [
     "projectId": "payment-reconciliation"
   },
   {
-    "id": "payment-reconciliation:frequently-asked-questions-14",
+    "id": "payment-reconciliation:frequently-asked-questions-16",
     "title": "Payment Reconciliation Engine — Is it tested?",
-    "text": "Yes. The committed test report shows 32 passing tests, 18 of them against real PostgreSQL, and a GitHub Actions workflow runs the PostgreSQL suite and the full isolated demo.",
+    "text": "Yes. The project has 51 tests covering units, scenarios and PostgreSQL integration, and a GitHub Actions workflow runs the PostgreSQL suite and the full isolated demo.",
     "url": "https://github.com/simran-kalkeri/payment-reconciliation-engine",
     "tags": [
       "Payment Reconciliation Engine",
@@ -2741,7 +2741,7 @@ export const docChunks: KnowledgeChunk[] = [
   {
     "id": "portfolio:next-steps",
     "title": "This portfolio — Next steps",
-    "text": "A planned addition to this portfolio is short workflow demo videos for the featured project cards, which already have a slot for them.",
+    "text": "Eleven projects on this portfolio have a 30-second demo video, checked against the latest version of its repository.",
     "url": "https://github.com/simran-kalkeri/portfolio",
     "tags": [
       "This portfolio",
@@ -2829,7 +2829,7 @@ export const docChunks: KnowledgeChunk[] = [
   {
     "id": "self-healing-ml-agent:summary",
     "title": "Self-Healing ML Agent — Summary",
-    "text": "The Self-Healing ML Agent is an agent that detects, diagnoses and repairs data and model failures in a machine learning pipeline, then measures how well it did on a benchmark of planted faults. It exists in two versions. Version 3 (tag v3-tabular, kept in legacy/v3) is a working LangGraph + Groq loop over a synthetic tabular dataset. Version 4, the current one, rebuilds the project around a multimodal (image + text + tabular) pipeline and is in progress: week 1 of an 8-week plan is done.",
+    "text": "The Self-Healing ML Agent detects, diagnoses and repairs data and model failures in a machine learning pipeline that uses images, text and tabular data, and measures how well it does that on a benchmark of planted faults. Its diagnostic tools catch all 13 test fault scenarios with no false alarms on clean data, and its rule-based agent wins back 46% of the lost macro-F1 on average across the six faults that hurt the model. Version 4 is in progress: weeks 1 to 4 of an 8-week plan are done. An earlier tabular version (v3) is complete.",
     "url": "https://github.com/simran-kalkeri/self-healing-pipeline-agent",
     "tags": [
       "Self-Healing ML Agent",
@@ -2840,7 +2840,7 @@ export const docChunks: KnowledgeChunk[] = [
   {
     "id": "self-healing-ml-agent:why-simran-built-it",
     "title": "Self-Healing ML Agent — Why Simran built it",
-    "text": "Simran built the Self-Healing ML Agent to explore whether an agent can take over a manual loop in machine learning work: finding out why a model that trained fine started doing badly because its data broke, fixing it without leaking the test set, and knowing when to stop. She wanted the project to show both a working agent loop and a fair measurement of it. Version 3 is a complete LangGraph and Groq loop on tabular data, and version 4 rebuilds the project around a multimodal pipeline with a locked test split and simple baselines to compare against.",
+    "text": "Simran built the Self-Healing ML Agent to explore whether an agent can take over a manual loop in machine learning work: finding out why a model that trained fine started doing badly because its data broke, fixing it without leaking the test set, and knowing when to stop. She wanted the project to show both a working agent loop and a fair measurement of it.",
     "url": "https://github.com/simran-kalkeri/self-healing-pipeline-agent",
     "tags": [
       "Self-Healing ML Agent",
@@ -2851,7 +2851,7 @@ export const docChunks: KnowledgeChunk[] = [
   {
     "id": "self-healing-ml-agent:the-problem",
     "title": "Self-Healing ML Agent — The problem",
-    "text": "The Self-Healing ML Agent targets a common situation: a model that trained fine starts doing badly because the data broke, through label noise, corrupted images, a missing modality, a renamed column, train/test leakage or distribution shift. Finding which of these happened, fixing it without leaking the test set, and knowing when to stop is manual work. The project asks whether an agent can do that loop on its own, and, in v4, measures it against simple baselines.",
+    "text": "The Self-Healing ML Agent targets failures that raise no error: label noise, leaked validation rows, a missing group of examples, or a shortcut the model learns to cheat with. Finding which of these happened, fixing it without leaking the test set, and knowing when to stop is manual work. The project asks whether an agent can do that loop on its own.",
     "url": "https://github.com/simran-kalkeri/self-healing-pipeline-agent",
     "tags": [
       "Self-Healing ML Agent",
@@ -2860,20 +2860,9 @@ export const docChunks: KnowledgeChunk[] = [
     "projectId": "self-healing-ml-agent"
   },
   {
-    "id": "self-healing-ml-agent:how-it-works-1",
+    "id": "self-healing-ml-agent:how-it-works",
     "title": "Self-Healing ML Agent — How it works",
-    "text": "The Self-Healing ML Agent works differently in its two versions.\n\nVersion 3 (tabular, complete):\n1. A failure is injected into a synthetic tabular dataset (for example a missing column, type mismatch, 30% nulls, class imbalance, label noise, or a compound failure).\n2. detector checks schema, types, null rate and signal strength.\n3. trainer fits Logistic Regression or Random Forest; evaluator computes F1 and the distance to the 0.80 F1 goal.\n4. decision asks a Groq-hosted LLM for a repair action, giving it history and a ranked list of actions by past score. Near the goal, a hard rule forces hyperparameter tuning without calling the LLM.\n5. fix_executor applies the action (SMOTE, type casting, schema restore, model switch, feature selection, or GridSearchCV tuning).\n6. memory_agent updates weighted action scores, gives retroactive credit to structural fixes, and marks actions that failed twice as ineffective.\n7. validator stops on STOP, GOAL_REACHED, CLOSE_ENOUGH, MAX_ATTEMPTS (7) or STAGNATION, or loops back.\n\nVersion 4 (multimodal, week 1 done):",
-    "url": "https://github.com/simran-kalkeri/self-healing-pipeline-agent",
-    "tags": [
-      "Self-Healing ML Agent",
-      "How it works"
-    ],
-    "projectId": "self-healing-ml-agent"
-  },
-  {
-    "id": "self-healing-ml-agent:how-it-works-2",
-    "title": "Self-Healing ML Agent — How it works",
-    "text": "1. Download the Fashion Product Images (Small) dataset at a pinned revision; each item has an image, a product name and tabular attributes. The target is articleType, top 12 classes.\n2. Validate data against a YAML dataset contract.\n3. Make stratified 60/20/20 splits and lock the test split by hashing its ids.\n4. Embed images and text with open_clip ViT-B-32, cached by content hash.\n5. Train a late-fusion MLP and LightGBM and record clean baselines.\nPlanned next: a fault bench, diagnostics, the agent loop, held-out unseen faults, a benchmark, user uploads, and a production service.",
+    "text": "The Self-Healing ML Agent v4 runs a LangGraph loop:\n1. Check the data against a written contract.\n2. Run eight diagnostic tools: schema, missing inputs, class balance, label issues, image quality, leakage, drift and shortcuts.\n3. Train the model and score it on validation data.\n4. Choose one of 12 typed repairs, using fixed rules, an LLM, or at random as a baseline.\n5. Apply the repair to a new version of the data. If it does not help, roll it back exactly.\n6. Stop when the pipeline is healthy, nothing is left to try, or a budget runs out. The locked test split is scored once, at the end.\n\nFor faults it has no tool for, it compares the data and model with a profile of the clean pipeline. It can then investigate with an LLM, write a repair that runs in a restricted sandbox, save it as a reusable skill, or escalate to a person with an incident report.",
     "url": "https://github.com/simran-kalkeri/self-healing-pipeline-agent",
     "tags": [
       "Self-Healing ML Agent",
@@ -2884,7 +2873,7 @@ export const docChunks: KnowledgeChunk[] = [
   {
     "id": "self-healing-ml-agent:architecture",
     "title": "Self-Healing ML Agent — Architecture",
-    "text": "The Self-Healing ML Agent v3 is a single pipeline.py LangGraph state graph with seven nodes and a shared PipelineState TypedDict, plus a Streamlit dashboard (streamlit_app.py). The v4 code is a Python package, shagent, with data/ (contract, download, prepare, locked splits), features/ (content-addressed embedding cache, CLIP embedder, tabular encoder), models/ (fusion MLP, LightGBM, metrics), baseline.py and a CLI (python -m shagent.cli all runs download, prepare, split, embed, baseline). The fusion MLP gives each modality its own projection layer before a shared classifier head, so modality dropout and per-modality fallbacks can be added later. The planned v4 graph is contract_check → diagnose → train_eval → decide → repair → record → validate, with a final_report that scores the locked test set once.",
+    "text": "The Self-Healing ML Agent v4 is a Python package, shagent, with separate parts for data and locked splits, cached embeddings, models, fault injectors, diagnostics, repairs, the LangGraph agent and the fault-agnostic layer. The model joins image and text embeddings from open_clip ViT-B-32 with tabular features in a small neural network; LightGBM is the second model. Every run writes a trace and a report. Version 3, a tabular LangGraph and Groq loop, is kept in legacy/v3.",
     "url": "https://github.com/simran-kalkeri/self-healing-pipeline-agent",
     "tags": [
       "Self-Healing ML Agent",
@@ -2895,7 +2884,7 @@ export const docChunks: KnowledgeChunk[] = [
   {
     "id": "self-healing-ml-agent:key-design-decisions",
     "title": "Self-Healing ML Agent — Key design decisions",
-    "text": "- The Self-Healing ML Agent v4 locks the test split. Faults and repairs only touch train and val; test is scored once per run. This is because the agent will loop on validation many times and could overfit to it.\n- One dataset where every row has all three modalities, chosen over three separate toy tasks, so \"multimodal\" means one model using all inputs.\n- Embeddings are cached by content hash, so a fault or repair that changes one image or text only re-embeds that row, and training a model on cached features takes seconds. That makes many agent loops affordable on CPU.\n- masterCategory and subCategory are excluded in the contract because they are parent categories of the target and would leak the label.\n- The v4 plan uses Pydantic schemas for LLM output, and has the LLM read only a compact diagnostic report, never raw data, to keep it cheap and explainable.",
+    "text": "- The Self-Healing ML Agent locks the test split by hashing its ids. Faults and repairs never touch it, and it is scored once per run.\n- Repairs never change the version they start from, so a rollback is exact.\n- At most 20% of the training rows can be dropped and no class can be removed, so the agent cannot improve its score by deleting hard examples.\n- Near-duplicate products are grouped before splitting, and category words are removed from product titles, so the model cannot get easy answers.\n- The LLM reads only a compact diagnostic report, never the raw data, and a rule-based agent is the baseline it has to beat.",
     "url": "https://github.com/simran-kalkeri/self-healing-pipeline-agent",
     "tags": [
       "Self-Healing ML Agent",
@@ -2906,7 +2895,7 @@ export const docChunks: KnowledgeChunk[] = [
   {
     "id": "self-healing-ml-agent:results-and-evaluation",
     "title": "Self-Healing ML Agent — Results and evaluation",
-    "text": "The Self-Healing ML Agent v4 results so far are clean baselines. On the locked test split (5,457 rows; 3 seeds), macro-F1 is 0.9947 ± 0.0003 for the fusion MLP and 0.9925 ± 0.0002 for LightGBM using all modalities. Validation macro-F1 by modality for the MLP: text only 0.9855, image only 0.9548, image + tabular 0.9739, tabular only 0.5655. Product titles carry most of the signal. In v3, the README's sample NEAR_GOAL run on synthetic data reached F1 0.7723 against a 0.80 goal after 7 attempts. Planned v4 metrics are detection precision/recall, recovery of lost macro-F1 on the locked test set, efficiency and safety, compared against no-fix, random-fix, rule-based and no-memory baselines.",
+    "text": "The Self-Healing ML Agent v4 is measured on 37,390 fashion products in 30 classes, with images, titles and attributes. The clean model reaches 0.953 test macro-F1.\n\n- Detection: the right tool caught all 13 planted fault scenarios, and no tool fired on clean data.\n- Repair: the rule-based agent won back 46% of the lost macro-F1 on average over the six faults that hurt the model, and restored a pipeline that a renamed column had crashed. The best cases were class imbalance (78%), watermarked images (74%) and leaked codes (72%). Label noise was the hardest, at 12%.\n- Unknown faults: all five development faults were noticed and located, and without an LLM the agent escalated them.\n\nThe LLM policy and its generated repairs are built and tested with a scripted model. Their run on real data is part of week 5.",
     "url": "https://github.com/simran-kalkeri/self-healing-pipeline-agent",
     "tags": [
       "Self-Healing ML Agent",
@@ -2917,7 +2906,7 @@ export const docChunks: KnowledgeChunk[] = [
   {
     "id": "self-healing-ml-agent:tech-stack",
     "title": "Self-Healing ML Agent — Tech stack",
-    "text": "- The Self-Healing ML Agent v3: LangGraph (agent graph), Groq via langchain_groq with llama-3.3-70b-versatile (repair decisions), scikit-learn (Logistic Regression, Random Forest, GridSearchCV, SelectKBest), imbalanced-learn (SMOTE), pandas/numpy, Streamlit and matplotlib (dashboard), python-dotenv.\n- v4: Python 3.11/3.12, PyTorch (fusion MLP), open_clip ViT-B-32 (image and text embeddings), LightGBM, scikit-learn, pandas/pyarrow, Pydantic, PyYAML (contract), Hugging Face Hub (dataset download), pytest and ruff, GitHub Actions CI. Planned: LangGraph, cleanlab, Optuna, FastAPI, Docker Compose.",
+    "text": "- The Self-Healing ML Agent v4 uses Python 3.11+, PyTorch, LightGBM, scikit-learn and open_clip ViT-B-32.\n- LangGraph runs the agent loop, Pydantic types its decisions, and Groq (llama-3.3-70b-versatile) powers the LLM policy.\n- pandas and pyarrow store the data. pytest, ruff and GitHub Actions check the code.\n- Version 3 uses LangGraph, Groq, scikit-learn, imbalanced-learn and Streamlit.",
     "url": "https://github.com/simran-kalkeri/self-healing-pipeline-agent",
     "tags": [
       "Self-Healing ML Agent",
@@ -2928,7 +2917,7 @@ export const docChunks: KnowledgeChunk[] = [
   {
     "id": "self-healing-ml-agent:challenges",
     "title": "Self-Healing ML Agent — Challenges",
-    "text": "The hardest part of building the Self-Healing ML Agent was keeping structural fixes from looking like failures, because casting a column fixes the error in one loop while F1 only rises in the next, which was solved by having the memory node give retroactive credit to structural fixes.\n\n- The Self-Healing ML Agent v3 had to stop structural fixes from looking like failures: casting a column fixes the error in one loop but F1 only rises in the next, so the memory node gives retroactive credit.\n- v3 also had to avoid thrashing near the goal; a CLOSE_ENOUGH stop accepts the current F1 when it is within 0.06 of the goal and stagnating.\n- LLM output was sometimes malformed JSON; v3 used a three-layer parse fallback and stops safely on API failure.\n- In v4, the first embedding pass over about 30k images is slow, so the cache is written in shards and resumes after interruption.",
+    "text": "The hardest part of building the Self-Healing ML Agent was keeping structural fixes from looking like failures, because casting a column fixes the error in one loop while F1 only rises in the next. Version 4 judges every repair in the next loop, against the version it was applied to, and judges some repairs by whether the fault is gone and not by the score.\n\n- Removing watermarked photos lost useful images, so the agent rolled that repair back. Painting the watermark out instead kept the photos and won back 74% of the loss.",
     "url": "https://github.com/simran-kalkeri/self-healing-pipeline-agent",
     "tags": [
       "Self-Healing ML Agent",
@@ -2939,7 +2928,7 @@ export const docChunks: KnowledgeChunk[] = [
   {
     "id": "self-healing-ml-agent:next-steps",
     "title": "Self-Healing ML Agent — Next steps",
-    "text": "The Self-Healing ML Agent v4 has week 1 (data, contract, splits, embeddings, models, baselines) done. Next is week 2 (fault bench F1–F8 with ground truth, and diagnostics), then the agent core, an unseen-fault layer, the benchmark, user uploads, and a production service. The dataset is a mirror of a Kaggle dataset; the repo commits code and result numbers only, not data.",
+    "text": "Week 5 of the Self-Healing ML Agent is the full benchmark: eight held-out unknown faults, and rules against the LLM against random choices. Uploads and a production service follow.",
     "url": "https://github.com/simran-kalkeri/self-healing-pipeline-agent",
     "tags": [
       "Self-Healing ML Agent",
@@ -2961,7 +2950,7 @@ export const docChunks: KnowledgeChunk[] = [
   {
     "id": "self-healing-ml-agent:frequently-asked-questions-1",
     "title": "Self-Healing ML Agent — Is the Self-Healing ML Agent finished?",
-    "text": "No. v3 (tabular) is complete; v4 (multimodal) is in progress with week 1 of 8 done.",
+    "text": "No. Version 3 (tabular) is complete. Version 4 is in progress, with weeks 1 to 4 of 8 done.",
     "url": "https://github.com/simran-kalkeri/self-healing-pipeline-agent",
     "tags": [
       "Self-Healing ML Agent",
@@ -2972,7 +2961,7 @@ export const docChunks: KnowledgeChunk[] = [
   {
     "id": "self-healing-ml-agent:frequently-asked-questions-2",
     "title": "Self-Healing ML Agent — What does the Self-Healing ML Agent v3 do?",
-    "text": "It injects a failure into a synthetic tabular dataset, then a LangGraph loop detects the problem, trains a model, asks a Groq LLM for a fix, applies it, scores the action, and stops when F1 reaches 0.80 or another stop condition hits.",
+    "text": "It injects a failure into a synthetic tabular dataset, then a LangGraph loop detects the problem, trains a model, asks a Groq LLM for a fix, applies it, scores the action, and stops when F1 reaches 0.80 or another stop condition is met.",
     "url": "https://github.com/simran-kalkeri/self-healing-pipeline-agent",
     "tags": [
       "Self-Healing ML Agent",
@@ -2983,7 +2972,7 @@ export const docChunks: KnowledgeChunk[] = [
   {
     "id": "self-healing-ml-agent:frequently-asked-questions-3",
     "title": "Self-Healing ML Agent — What dataset does v4 use?",
-    "text": "Fashion Product Images (Small), with an image, product name and tabular attributes per item, predicting articleType over 12 classes.",
+    "text": "Fashion Product Images (Small): 37,390 products with an image, a title and attributes, sorted into 30 product types.",
     "url": "https://github.com/simran-kalkeri/self-healing-pipeline-agent",
     "tags": [
       "Self-Healing ML Agent",
@@ -2994,7 +2983,7 @@ export const docChunks: KnowledgeChunk[] = [
   {
     "id": "self-healing-ml-agent:frequently-asked-questions-4",
     "title": "Self-Healing ML Agent — What are the current v4 results?",
-    "text": "Clean baselines so far: test macro-F1 0.9947 for the fusion MLP and 0.9925 for LightGBM.",
+    "text": "All 13 planted fault scenarios are detected with no false alarms on clean data, and the rule-based agent wins back 46% of the lost macro-F1 on average across the six damaging faults.",
     "url": "https://github.com/simran-kalkeri/self-healing-pipeline-agent",
     "tags": [
       "Self-Healing ML Agent",
@@ -3005,7 +2994,7 @@ export const docChunks: KnowledgeChunk[] = [
   {
     "id": "self-healing-ml-agent:frequently-asked-questions-5",
     "title": "Self-Healing ML Agent — Why is the test set locked?",
-    "text": "The agent evaluates itself on validation many times, so test is kept clean and scored once per run to give an honest recovery number.",
+    "text": "The agent evaluates itself on validation data many times, so the test set is kept clean and scored once per run to give an honest number.",
     "url": "https://github.com/simran-kalkeri/self-healing-pipeline-agent",
     "tags": [
       "Self-Healing ML Agent",
@@ -3016,18 +3005,7 @@ export const docChunks: KnowledgeChunk[] = [
   {
     "id": "self-healing-ml-agent:frequently-asked-questions-6",
     "title": "Self-Healing ML Agent — Which LLM does it use?",
-    "text": "v3 uses Groq with llama-3.3-70b-versatile. v4's decision node is planned for a later stage of the 8-week plan.",
-    "url": "https://github.com/simran-kalkeri/self-healing-pipeline-agent",
-    "tags": [
-      "Self-Healing ML Agent",
-      "faq"
-    ],
-    "projectId": "self-healing-ml-agent"
-  },
-  {
-    "id": "self-healing-ml-agent:frequently-asked-questions-7",
-    "title": "Self-Healing ML Agent — How will success be measured in v4?",
-    "text": "Detection of planted faults and recovery of lost macro-F1 on the locked test set, compared with no-fix, random-fix, rule-based and no-memory baselines.",
+    "text": "Groq with llama-3.3-70b-versatile. The v4 LLM policy is built, and its real-data comparison with the rules comes in week 5.",
     "url": "https://github.com/simran-kalkeri/self-healing-pipeline-agent",
     "tags": [
       "Self-Healing ML Agent",
@@ -3071,7 +3049,7 @@ export const docChunks: KnowledgeChunk[] = [
   {
     "id": "smart-helmet:how-it-works-1",
     "title": "Smart Helmet System — How it works",
-    "text": "The Smart Helmet System's main path, with the ESP32 helmet and the phone app working together, is:\n\n1. The ESP32 reads the MPU6050 accelerometer and gyroscope continuously. The ML detector samples at 50 Hz into a 100-sample (2-second) ring buffer.\n2. Every 5 new samples (100 ms) the firmware normalizes the window with the training scaler and runs the TensorFlow Lite Micro model, which outputs a crash probability.\n3. A crash is reported only when the probability is at least 0.80 for 2 inferences in a row and the window also contains a real impact (the largest jump in acceleration magnitude from the window mean must be at least 0.75 sensor units). If the model fails to load, a threshold detector is used instead.\n4. On a crash the firmware's state machine moves from MONITOR to PENDING, turns the LED on, and publishes an ACCIDENT_PENDING message to the MQTT topic helmet/H001/event.",
+    "text": "The Smart Helmet System's main path, with the ESP32 helmet and the phone app working together, is:\n\n1. The ESP32 reads the MPU6050 accelerometer and gyroscope continuously. The ML detector samples at 50 Hz into a 100-sample (2-second) ring buffer.\n2. Every 5 new samples (100 ms) the firmware normalizes the window with the training scaler and runs the TensorFlow Lite Micro model, which outputs a crash probability.\n3. A crash is reported only when the probability is at least 0.80 for 2 inferences in a row and the window also contains a real impact (a jump of at least 1.5 g inside the window). If the model fails to load, a threshold detector is used instead.\n4. On a crash the firmware's state machine moves from MONITOR to PENDING, turns the LED on, and publishes an ACCIDENT_PENDING message to the MQTT topic helmet/H001/event.\n5. The phone app, subscribed to helmet/+/event, shows the alert and, if the event came from the ESP32, publishes its own ACCIDENT_PENDING with the phone's GPS location. The server caches that location per helmet.",
     "url": "https://github.com/simran-kalkeri/smart-helmet-system",
     "tags": [
       "Smart Helmet System",
@@ -3082,7 +3060,7 @@ export const docChunks: KnowledgeChunk[] = [
   {
     "id": "smart-helmet:how-it-works-2",
     "title": "Smart Helmet System — How it works",
-    "text": "5. The phone app, subscribed to helmet/+/event, shows the alert and, if the event came from the ESP32, publishes its own ACCIDENT_PENDING with the phone's GPS location. The server caches that location per helmet.\n6. The rider has 10 seconds. Pressing the helmet's button publishes CRASH_CANCELLED (reason USER_OVERRIDE) and the server logs a low-severity, cancelled event.\n7. If the window expires, the ESP32 publishes CRASH_CONFIRMED with g-force, tilt and x/y/z acceleration. The server merges this with the cached location, logs a high-severity event, and sends an emergency email if a location is available.\n8. Events are written to a JSON log file and, if enabled, to MongoDB. The dashboard reads that log to show alerts, history and analytics.\n\nThe phone can also trigger the flow: its own detector publishes ACCIDENT_PENDING (with location) over MQTT, the ESP32 receives it and enters the same PENDING state, and the cancel or timeout decision is still made on the helmet. The app code notes that only the ESP32 cancels or times out in this mode.",
+    "text": "6. The rider has 10 seconds. Pressing the helmet's button publishes CRASH_CANCELLED (reason USER_OVERRIDE) and the server logs a low-severity, cancelled event.\n7. If the window expires, the ESP32 publishes CRASH_CONFIRMED with g-force, tilt and x/y/z acceleration. The server merges this with the cached location, logs a high-severity event, and sends an emergency email with the location when it has one.\n8. Events are written to a JSON log file and, if enabled, to MongoDB. The dashboard reads that log to show alerts, history and analytics.\n\nThe phone can also trigger the flow: its own detector publishes ACCIDENT_PENDING (with location) over MQTT, the ESP32 receives it and enters the same PENDING state, and the cancel or timeout decision is still made on the helmet. The app code notes that only the ESP32 cancels or times out in this mode.",
     "url": "https://github.com/simran-kalkeri/smart-helmet-system",
     "tags": [
       "Smart Helmet System",
@@ -3104,7 +3082,7 @@ export const docChunks: KnowledgeChunk[] = [
   {
     "id": "smart-helmet:architecture-2",
     "title": "Smart Helmet System — Architecture",
-    "text": "- Phone app (helmet-sensor-app/, Expo SDK 54, React Native 0.81, TypeScript): reads the phone accelerometer and gyroscope at 10 Hz, tracks GPS, connects to the server by auto-discovery, QR scan or a typed URL, streams sensor data, publishes MQTT events, and shows a live map and cancel UI.\n- Dashboard (smart-helmet-dashboard/, Next.js 16, React 19): live monitoring page, alerts, history, analytics, map, notifications and settings. Its API routes read the server's logs/accidents.json from the same machine.\n- ML training (ml-data/, Python): data_collector.py records labelled sensor sessions from the ESP32 over serial at 115200 baud, a Colab notebook trains the model, and make_tflm_model.py converts it for TensorFlow Lite Micro.",
+    "text": "- Phone app (helmet-sensor-app/, Expo SDK 54, React Native 0.81, TypeScript): reads the phone accelerometer and gyroscope at 10 Hz, tracks GPS, connects to the server by auto-discovery, QR scan or a typed URL, streams sensor data, publishes MQTT events, and shows a live map and cancel UI.\n- Dashboard (smart-helmet-dashboard/, Next.js 16, React 19): live monitoring page, alerts, history, analytics, map, notifications and settings. Every page reads the same records from the server's GET /api/accidents, and helmet events appear live over Socket.IO.\n- ML training (ml-data/, Python): data_collector.py records labelled sensor sessions from the ESP32 over serial at 115200 baud, a Colab notebook trains the model, and make_tflm_model.py converts it for TensorFlow Lite Micro.",
     "url": "https://github.com/simran-kalkeri/smart-helmet-system",
     "tags": [
       "Smart Helmet System",
@@ -3137,7 +3115,7 @@ export const docChunks: KnowledgeChunk[] = [
   {
     "id": "smart-helmet:results-and-evaluation",
     "title": "Smart Helmet System — Results and evaluation",
-    "text": "The Smart Helmet System is exercised with manual test scenarios described in the README: dropping a phone onto a soft surface from about 30 cm, quickly tilting the phone, pressing the cancel button, letting the 10-second timer expire, and shaking or dropping the helmet to check that the LED turns on and MQTT messages are published.\n\n- The training notebook (ml-data/Smart_Helmet_ML_Training.ipynb) reports test accuracy on a held-out 20% split when it is run.\n- The firmware can print the model probability and inference time on every run (ML_DEBUG 1).",
+    "text": "The Smart Helmet System was measured on recordings the model had not trained on. All 27 of the 27 replayed accident recordings raised an alarm, with a median of 4.5 seconds to the first alarm. Accuracy on two-second windows was 86.5%. False alarms fell to 1.0 a minute, from 4.2 a minute with the simple threshold rule. One model run takes 79 ms on the ESP32, and an alert reaches the dashboard in a median of 223 ms. The data is six lab recordings by one person, with the helmet hit and shaken by hand, so these are lab results and not real crashes.\n\nThe Smart Helmet System is exercised with manual test scenarios described in the README: dropping a phone onto a soft surface from about 30 cm, quickly tilting the phone, pressing the cancel button, letting the 10-second timer expire, and shaking or dropping the helmet to check that the LED turns on and MQTT messages are published.\n\n- 19 server tests, dashboard and app checks and a firmware build run on every push.",
     "url": "https://github.com/simran-kalkeri/smart-helmet-system",
     "tags": [
       "Smart Helmet System",
@@ -3181,7 +3159,7 @@ export const docChunks: KnowledgeChunk[] = [
   {
     "id": "smart-helmet:next-steps",
     "title": "Smart Helmet System — Next steps",
-    "text": "Next steps for the Smart Helmet System, as listed in the README, include adding user login, SMS (Twilio) and Telegram alerts, geofencing, emergency services integration, ride analytics, an offline mode, and running the ML model on the phone.",
+    "text": "Next steps for the Smart Helmet System, as listed in the README, include cutting the inference time, recording real riding sessions, a phone-only mode, real sign-in for the dashboard, a private MQTT broker and SMS alerts.",
     "url": "https://github.com/simran-kalkeri/smart-helmet-system",
     "tags": [
       "Smart Helmet System",
@@ -3192,7 +3170,7 @@ export const docChunks: KnowledgeChunk[] = [
   {
     "id": "smart-helmet:links",
     "title": "Smart Helmet System — Links",
-    "text": "- Repository: https://github.com/simran-kalkeri/smart-helmet-system\n- Firmware: SmartHelmet/ in the repository (thresholds in SmartHelmet/config.h)\n- ML training notebook: ml-data/Smart_Helmet_ML_Training.ipynb\n- Server, app and dashboard: helmet-server/, helmet-sensor-app/, smart-helmet-dashboard/",
+    "text": "- Repository: https://github.com/simran-kalkeri/smart-helmet-system\n- Project site: https://simran-kalkeri.github.io/smart-helmet-system/\n- Firmware: SmartHelmet/ in the repository (thresholds in SmartHelmet/config.h)\n- ML training notebook: ml-data/Smart_Helmet_ML_Training.ipynb\n- Server, app and dashboard: helmet-server/, helmet-sensor-app/, smart-helmet-dashboard/",
     "url": "https://github.com/simran-kalkeri/smart-helmet-system",
     "tags": [
       "Smart Helmet System",
@@ -3225,7 +3203,7 @@ export const docChunks: KnowledgeChunk[] = [
   {
     "id": "smart-helmet:frequently-asked-questions-3",
     "title": "Smart Helmet System — What thresholds are used?",
-    "text": "In config.h: ML probability 0.80, 2 consecutive hits, inference every 5 samples, impact gate 0.75, and a 10,000 ms cancel window. The fallback threshold detector uses 4.5 g for a crash, 3.5 g as an immediate hard impact (any reading above 3.5 g triggers at once), 60 degrees tilt, a trigger confidence of 0.7 and a 3-second cooldown. The phone app's detector uses 2.0 g, 3.5 g and 60 degrees with a 30-second cooldown.",
+    "text": "In config.h: ML probability 0.80, 2 consecutive hits, inference every 5 samples, impact gate 1.5 g, and a 10,000 ms cancel window. The fallback threshold detector uses 2.5 g for an impact, 3.5 g as a hard impact that triggers at once, 60 degrees of tilt, a trigger confidence of 0.7 and a 3-second cooldown. The phone app uses the same numbers with a 30-second cooldown.",
     "url": "https://github.com/simran-kalkeri/smart-helmet-system",
     "tags": [
       "Smart Helmet System",
@@ -3236,7 +3214,7 @@ export const docChunks: KnowledgeChunk[] = [
   {
     "id": "smart-helmet:frequently-asked-questions-4",
     "title": "Smart Helmet System — How does the fallback threshold detector score a crash?",
-    "text": "It keeps a confidence value that decays by 0.85 each reading. G-force above 4.5 g adds 0.4, pitch or roll above 60 degrees adds 0.4, and g-force above 3.5 g sets confidence to 1.0. A crash is flagged when confidence reaches 0.7.",
+    "text": "An impact above 2.5 g adds 0.4 and a tilt above 60 degrees adds 0.4. A crash is flagged at 0.7, so it needs both. An impact above 3.5 g triggers at once.",
     "url": "https://github.com/simran-kalkeri/smart-helmet-system",
     "tags": [
       "Smart Helmet System",
@@ -3291,7 +3269,7 @@ export const docChunks: KnowledgeChunk[] = [
   {
     "id": "smart-helmet:frequently-asked-questions-9",
     "title": "Smart Helmet System — What does the dashboard show?",
-    "text": "A live page with g-force, tilt, location and pop-up notices for helmet events; an alerts page with filters (all, active, high, low), alerts marked active for 24 hours, and CSV export; an event history table with impact and whether an alert was sent or cancelled; a 10-day analytics chart of high and low severity events; a Leaflet map; a notifications page; and a dark/light theme. It also has a \"Simulate Accident\" button that runs a 10-second SOS countdown.",
+    "text": "A live page with g-force, tilt, location and pop-up notices for helmet events; an alerts page with filters (all, active, high, low), alerts marked active for 24 hours, and CSV export; an event history table with impact and whether an alert was sent or cancelled; a 10-day analytics chart of high and low severity events; a Leaflet map; a notifications page; and a dark/light theme. It also has a \"Simulate crash\" button that runs the 10-second cancel flow and marks the record as a simulation.",
     "url": "https://github.com/simran-kalkeri/smart-helmet-system",
     "tags": [
       "Smart Helmet System",
@@ -3390,7 +3368,7 @@ export const docChunks: KnowledgeChunk[] = [
   {
     "id": "synapse-ai-tutor:how-it-works-2",
     "title": "Synapse AI Tutor — How it works",
-    "text": "5. Generate. The LLM client tries the configured providers in order and falls back if one fails. If all fail, a built-in fallback answer is assembled from the retrieved passages.\n6. Stream the answer. The answer streams to the client in small batches over SSE: text in chunks, then the sources (book and page), then metadata (provider, model, level), then a done event. The exchange is saved to the student's memory.\n7. Go further. The student can open animated visualizations, a D3 knowledge-graph view, notes, a learning roadmap, spaced-repetition review, an AI mentor with goals and a daily brief, and a dashboard.",
+    "text": "5. Generate. The LLM client tries the configured providers in order and falls back if one fails. If all fail, a built-in fallback answer is assembled from the retrieved passages.\n6. Stream the answer. The answer streams to the client over SSE as the model writes it: text token by token, then the sources (book and page), then metadata (provider, model, level), then a done event. The exchange is saved to the student's memory.\n7. Go further. The student can open animated visualizations, a D3 knowledge-graph view, notes, a learning roadmap, spaced-repetition review, an AI mentor with goals and a daily brief, and a dashboard.",
     "url": "https://github.com/simran-kalkeri/synapse-ai-tutor",
     "tags": [
       "Synapse AI Tutor",
@@ -3423,7 +3401,7 @@ export const docChunks: KnowledgeChunk[] = [
   {
     "id": "synapse-ai-tutor:how-graphrag-works-here-2",
     "title": "Synapse AI Tutor — How GraphRAG works here",
-    "text": "5. Concept reranking. Each chunk's score gets +0.08 for every graph concept that appears in its text, and the top k (5 for the tutor) are kept.\n6. Prompt injection. The chunks go into the tutor prompt as \"Reference Material (from textbooks)\" with source and page, and are returned to the frontend as citations.\n\nThere is also a hybrid retriever (ai/rag/hybrid_retriever.py): FAISS dense search plus BM25 keyword search, merged with Reciprocal Rank Fusion, then reranked with the cross-encoder ms-marco-MiniLM-L-6-v2. The chat endpoint uses this hybrid path, combining dense and keyword retrieval with the knowledge-graph expansion above.\n\nThe knowledge graph also powers learning paths: for a knowledge gap, the shortest path from the topic to the concept becomes a \"study A -> B -> C\" recommendation.",
+    "text": "5. Concept reranking. Each chunk's score gets +0.08 for every graph concept that appears in its text, and the top k (5 for the tutor) are kept.\n6. Prompt injection. The chunks go into the tutor prompt as \"Reference Material (from textbooks)\" with source and page, and are returned to the frontend as citations.\n\nEvery route (tutor, agent, chat and search) uses this same pipeline, with plain vector search as the fallback, and chat replies list the passages they drew on.\n\nThe knowledge graph also powers learning paths: for a knowledge gap, the shortest path from the topic to the concept becomes a \"study A -> B -> C\" recommendation.",
     "url": "https://github.com/simran-kalkeri/synapse-ai-tutor",
     "tags": [
       "Synapse AI Tutor",
@@ -3478,7 +3456,7 @@ export const docChunks: KnowledgeChunk[] = [
   {
     "id": "synapse-ai-tutor:key-design-decisions-1",
     "title": "Synapse AI Tutor — Key design decisions",
-    "text": "- JSON files instead of a database by default, so the project runs with no setup during a hackathon. PostgreSQL and Redis are an optional add-on.\n- Several LLM providers with fallback. The client tries Ollama first when it is enabled, then Groq, then NVIDIA NIM. A query router picks the model by question type: short \"what is\" questions go to Groq llama-3.1-8b-instant, code, math and complex questions go to llama-3.3-70b-versatile, and \"research\"-style questions go to NVIDIA's Nemotron model.\n- Graph-guided retrieval rather than plain vector search, so a question about one concept also pulls in passages about its prerequisites and related concepts.\n- Fixed answer structure. Every tutor answer must have four sections (Explanation, Analogy, Worked Example, Practice Questions), which the backend parses so the UI can show them separately.\n- Six explain modes on top of the level: eli5, high_school, college, researcher, exam and interview, each adding its own tone instructions.\n- SSE for streaming, so answers stream to the client in small batches and text shows up progressively.",
+    "text": "- JSON files instead of a database by default, so the project runs with no setup during a hackathon. PostgreSQL and Redis are an optional add-on.\n- Several LLM providers with fallback. A learner can pick a provider in the tutor. The default order is Ollama when it is enabled, then Groq, then NVIDIA NIM. If one fails before answering, the next takes over, and each answer says which model wrote it. A query router picks the model by question type: short \"what is\" questions go to Groq llama-3.1-8b-instant, code, math and complex questions go to llama-3.3-70b-versatile, and \"research\"-style questions go to NVIDIA's Nemotron model.\n- Graph-guided retrieval rather than plain vector search, so a question about one concept also pulls in passages about its prerequisites and related concepts.\n- Fixed answer structure. Every tutor answer must have four sections (Explanation, Analogy, Worked Example, Practice Questions), which the backend parses so the UI can show them separately.\n- Six explain modes on top of the level: eli5, high_school, college, researcher, exam and interview, each adding its own tone instructions.",
     "url": "https://github.com/simran-kalkeri/synapse-ai-tutor",
     "tags": [
       "Synapse AI Tutor",
@@ -3489,7 +3467,7 @@ export const docChunks: KnowledgeChunk[] = [
   {
     "id": "synapse-ai-tutor:key-design-decisions-2",
     "title": "Synapse AI Tutor — Key design decisions",
-    "text": "- Graceful degradation everywhere. If retrieval, a provider or memory loading fails, the request still returns something.",
+    "text": "- SSE for streaming, so an answer appears word by word as the model writes it.\n- Graceful degradation everywhere. If retrieval, a provider or memory loading fails, the request still returns something.",
     "url": "https://github.com/simran-kalkeri/synapse-ai-tutor",
     "tags": [
       "Synapse AI Tutor",
@@ -3511,7 +3489,7 @@ export const docChunks: KnowledgeChunk[] = [
   {
     "id": "synapse-ai-tutor:tech-stack",
     "title": "Synapse AI Tutor — Tech stack",
-    "text": "- React 19, TypeScript, Vite, Tailwind CSS v4, Framer Motion: the frontend. Zustand, TanStack Query, React Router v7: state, data and routing. D3.js, Recharts: graph view and charts.\n- FastAPI, Uvicorn, Pydantic v2: REST and SSE API. python-jose, bcrypt: JWT and password hashing, with a small rate limiter on login and registration.\n- FAISS + sentence-transformers (BAAI/bge-large-en-v1.5): vector search. rank_bm25 + cross-encoder ms-marco-MiniLM-L-6-v2: hybrid search and reranking. NetworkX: knowledge graph. PyMuPDF: reading PDFs.\n- Groq SDK, OpenAI SDK (for NVIDIA NIM), Ollama: LLM providers.\n- Faster-Whisper (local, int8; optional Groq Whisper): speech-to-text. gTTS, optional ElevenLabs: text-to-speech; the React tutor page also uses the browser's SpeechSynthesis.\n- Matplotlib, Pillow: the visual engine. Streamlit: the original prototype UI.\n- Docker Compose, Nginx, PostgreSQL, Redis, SQLAlchemy, Alembic: deployment and optional database.",
+    "text": "- React 19, TypeScript, Vite, Tailwind CSS v4, Framer Motion: the frontend. Zustand, TanStack Query, React Router v7: state, data and routing. D3.js, Recharts: graph view and charts.\n- FastAPI, Uvicorn, Pydantic v2: REST and SSE API. python-jose, bcrypt: JWT and password hashing, with a small rate limiter on login and registration.\n- FAISS + sentence-transformers (BAAI/bge-large-en-v1.5): vector search. NetworkX: knowledge graph. PyMuPDF: reading PDFs.\n- Groq SDK, OpenAI SDK (for NVIDIA NIM), Ollama: LLM providers.\n- Faster-Whisper (local, int8; optional Groq Whisper): speech-to-text. gTTS, optional ElevenLabs: text-to-speech; the React tutor page also uses the browser's SpeechSynthesis.\n- Matplotlib, Pillow: the visual engine. Streamlit: the original prototype UI.\n- Docker Compose, Nginx, PostgreSQL, Redis, SQLAlchemy, Alembic: deployment and optional database.",
     "url": "https://github.com/simran-kalkeri/synapse-ai-tutor",
     "tags": [
       "Synapse AI Tutor",
@@ -3533,7 +3511,7 @@ export const docChunks: KnowledgeChunk[] = [
   {
     "id": "synapse-ai-tutor:next-steps",
     "title": "Synapse AI Tutor — Next steps",
-    "text": "Next steps for Synapse AI Tutor, from the README roadmap, include adding animation frames inside the Concepts and Tutor pages, a voice button and microphone input in the React app, deeper PostgreSQL integration, more visualizers (CNNs, GANs, diffusion models), and non-English voice and answers.",
+    "text": "Next steps for Synapse AI Tutor, from the README roadmap, include deeper PostgreSQL integration, a background worker for longer jobs, more visualizers (CNNs, GANs, diffusion models), broader tests, and voice and answers in more languages.",
     "url": "https://github.com/simran-kalkeri/synapse-ai-tutor",
     "tags": [
       "Synapse AI Tutor",
@@ -3544,7 +3522,7 @@ export const docChunks: KnowledgeChunk[] = [
   {
     "id": "synapse-ai-tutor:links",
     "title": "Synapse AI Tutor — Links",
-    "text": "- Repository: https://github.com/simran-kalkeri/synapse-ai-tutor\n- When run locally, FastAPI serves interactive API docs at /docs (Swagger) and /redoc.",
+    "text": "- Repository: https://github.com/simran-kalkeri/synapse-ai-tutor\n- Project site: https://simran-kalkeri.github.io/synapse-ai-tutor/\n- When run locally, FastAPI serves interactive API docs at /docs (Swagger) and /redoc.",
     "url": "https://github.com/simran-kalkeri/synapse-ai-tutor",
     "tags": [
       "Synapse AI Tutor",
@@ -3587,8 +3565,8 @@ export const docChunks: KnowledgeChunk[] = [
   },
   {
     "id": "synapse-ai-tutor:frequently-asked-questions-4",
-    "title": "Synapse AI Tutor — Where do BM25 and FAISS fit in?",
-    "text": "FAISS (with BGE-large embeddings) handles meaning-based search. A hybrid retriever adds BM25 keyword search, merges both lists with Reciprocal Rank Fusion, and reranks with a cross-encoder.",
+    "title": "Synapse AI Tutor — Where does FAISS fit in?",
+    "text": "FAISS (with BGE-large embeddings) finds textbook passages by meaning. The knowledge graph expands the question first and helps rank the passages afterwards.",
     "url": "https://github.com/simran-kalkeri/synapse-ai-tutor",
     "tags": [
       "Synapse AI Tutor",
@@ -3665,7 +3643,7 @@ export const docChunks: KnowledgeChunk[] = [
   {
     "id": "synapse-ai-tutor:frequently-asked-questions-11",
     "title": "Synapse AI Tutor — How does streaming work?",
-    "text": "The tutor endpoint streams answers to the client in small batches over Server-Sent Events: answer text in chunks, then sources with book and page, then metadata, then a done signal.",
+    "text": "The tutor endpoint streams answers over Server-Sent Events as the model writes them: answer text token by token, then sources with book and page, then metadata, then a done signal.",
     "url": "https://github.com/simran-kalkeri/synapse-ai-tutor",
     "tags": [
       "Synapse AI Tutor",

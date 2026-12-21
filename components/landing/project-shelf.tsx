@@ -107,7 +107,7 @@ export function ProjectShelf({ flows, trackStyle: ts, github }: Props) {
           {e.project?.stat && <p className="stat"><strong>{e.project.stat.value}</strong><span>{e.project.stat.label}</span></p>}
           <div className="project-actions">
             <button className="btn btn-ink" onClick={open}>{e.confidential ? "Read the brief →" : "Open project →"}</button>
-            {e.live && <a className="text-link" href={e.live} target="_blank" rel="noreferrer">Live demo ↗</a>}
+            {e.live && <a className="text-link" href={e.live} target="_blank" rel="noreferrer">Live site ↗</a>}
             {e.repo && <a className="text-link" href={e.repo} target="_blank" rel="noreferrer">Code ↗</a>}
           </div>
         </div>

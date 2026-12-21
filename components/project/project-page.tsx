@@ -66,7 +66,7 @@ function ProjectFile({ e, stack, wide }: { e: Entry; stack: string[]; wide?: boo
       <dl className="pp-facts">
         <div><dt>Area</dt><dd>{ts.label}</dd></div>
         {e.tag && <div><dt>Context</dt><dd>{e.tag}</dd></div>}
-        <div><dt>Demo</dt><dd>{e.live ? <a className="text-link" href={e.live} target="_blank" rel="noreferrer">Live ↗</a> : "Video coming soon"}</dd></div>
+        <div><dt>Demo</dt><dd>{e.live ? <a className="text-link" href={e.live} target="_blank" rel="noreferrer">Live ↗</a> : e.project?.video ?? e.video ? "Video above" : "Video coming soon"}</dd></div>
         <div><dt>Code</dt><dd>{e.repo ? <a className="text-link" href={e.repo} target="_blank" rel="noreferrer">GitHub ↗</a> : "Private"}</dd></div>
       </dl>
       <div className="pp-file-stack">
@@ -136,7 +136,7 @@ export default function ProjectPage({ slug }: { slug: string }) {
               {e.confidential && <span className="pp-tag is-lock">🔒 Confidential</span>}
             </div>
             {!e.confidential && <div className="project-actions pp-actions">
-              {e.live && <a className="btn btn-ink" href={e.live} target="_blank" rel="noreferrer">Open live demo <ArrowUpRight size={16} /></a>}
+              {e.live && <a className="btn btn-ink" href={e.live} target="_blank" rel="noreferrer">Open the live site <ArrowUpRight size={16} /></a>}
               {e.repo && <a className={e.live ? "text-link" : "btn btn-ink"} href={e.repo} target="_blank" rel="noreferrer">View the code <ArrowUpRight size={16} /></a>}
               {!e.repo && !e.live && <span className="pp-muted">The code for this one is private.</span>}
             </div>}

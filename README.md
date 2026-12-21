@@ -37,6 +37,7 @@ A list of project cards answers "what did she build?" but rarely "how does it wo
 - **Terminal hero:** a working terminal (`help`, `ls projects`, hidden commands) with pixel pets and roaming bugs that react when clicked.
 - **Cartridge shelf:** projects grouped into Top, Data, AI / ML, Software and Hardware tabs. Picking a cartridge shows its workflow; "Open project" opens its page, and coming back restores the tab and cartridge.
 - **A page per project** (`?project=<slug>`): title with a demo-video slot, an animated "How it works" workflow, "What it is" and "What I built", the project guide beside them, a project file with the stack, and the previous and next projects in the same area.
+- **Demo videos:** eleven projects have a 30-second video in `public/videos/`, drawn by the Python scripts in `scripts/make-*-video.py` from facts in each project's repository.
 - **Project guide chatbot:** on the home page ("Ask about me") and on every project page that has notes, where it is scoped to that project. Answers type out word by word and stay within about 60 words; the last few questions are kept as context for follow-ups.
 - **Curated knowledge base:** one Markdown file per project in `knowledge/`, compiled into `lib/knowledge.generated.ts` at build time. Each `## ` section becomes a chunk, long sections are split at about 180 words, and `TODO(Simran)` lines, HTML comments and `_`-prefixed files never reach the guide.
 - **BM25 retrieval in TypeScript:** `lib/retrieval.ts` ranks chunks with BM25 plus title and tag boosts, query aliases, project-name detection and follow-up handling. No embedding service is needed.
@@ -94,8 +95,9 @@ portfolio/
 ├── server/render.mjs         # Node server for Render: the built site plus /api/chat
 ├── static-site/              # Vite entry for the static builds (GitHub Pages and Render)
 ├── scripts/build-knowledge.mjs # Compiles knowledge/ into lib/knowledge.generated.ts (--check in CI)
+├── scripts/make-*-video.py  # Draw the demo videos (Pillow and imageio-ffmpeg)
 ├── tests/                    # Guardrail and retrieval unit tests, HTTP smoke test
-├── public/                   # Illustrations, favicon, fonts
+├── public/                   # Illustrations, demo videos, favicon, fonts
 ├── render.yaml               # Render Blueprint
 └── .github/workflows/pages.yml
 ```
@@ -189,7 +191,7 @@ Cross-site calls from the GitHub Pages site are allowed through CORS (`OPTIONS` 
 ## Testing
 
 ```bash
-npm test                            # node --test tests/retrieval.test.mjs tests/guardrails.test.mjs
+npm test                            # node --test on the three files in tests/ (retrieval, guardrails, HR and general questions)
 ```
 
 The tests import TypeScript directly, so use Node 24 (as in CI) or Node 22.18+. They need no network or API key and cover retrieval relevance, follow-up context, unrelated questions, source attribution, short answers, missing personal information, prompt injection, task requests, the answer check and input bounds.
@@ -237,7 +239,6 @@ Do not commit `.dev.vars`, `.env*`, keys or `dist/`.
 
 ## Roadmap / Future Improvements
 
-- [ ] Record the demo videos the project pages already have a slot for (`video` field in `lib/portfolio-data.ts`).
 - [ ] Add screenshots to this README.
 - [ ] Remove unused starter code (`examples/`, most of `components/ui/`) to slim the repo.
 - [ ] Choose and add a license.
