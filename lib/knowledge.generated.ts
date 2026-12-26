@@ -56,7 +56,7 @@ export const docChunks: KnowledgeChunk[] = [
   {
     "id": "about-me:simran-s-weaknesses-and-areas-to-grow",
     "title": "About Simran — Simran's weaknesses and areas to grow",
-    "text": "Simran's main area to grow is industry experience, which is still early: one completed internship at KnitSpace in 2025 and a current one at Havells. She makes up for it by testing her work with real users, as with Cobot and real students. She also tends to take on ambitious projects, so she plans them in versions: the Self-Healing ML Agent went from a tabular version 3 to a rebuilt multimodal version 4, and the Synapse AI Tutor started as a Streamlit prototype before being rebuilt with FastAPI and React.",
+    "text": "Simran's main area to grow is industry experience, which is still early: one completed internship at KnitSpace in 2025 and a current one at Havells. She makes up for it by testing her work with real users, as with Cobot and real students. She also tends to take on ambitious projects, so she plans them in versions: the Self-Healing ML Agent went from a tabular prototype to a rebuilt multimodal version, and the Synapse AI Tutor started as a Streamlit prototype before being rebuilt with FastAPI and React.",
     "url": "https://github.com/simran-kalkeri",
     "tags": [
       "About Simran",
@@ -96,7 +96,7 @@ export const docChunks: KnowledgeChunk[] = [
   {
     "id": "about-me:experience",
     "title": "About Simran — Experience",
-    "text": "Simran is currently a project intern at Havells, which she joined in mid-2026, working on offline appliance command parsing. The details of this work are confidential.\nFrom June to August 2025, Simran was a software engineering intern at KnitSpace, where she built a search and recommendation engine for e-commerce products: a structured query parser and a search engine with fuzzy matching, ranking and recommendations. This is the Kintsugi Search Engine project on her portfolio.",
+    "text": "Simran is currently a project intern at Havells, which she joined in mid-2026, working on offline appliance command parsing. The details of this work are confidential.\nFrom June to August 2025, Simran was a software engineering intern at KnitSpace, where she built a search and recommendation engine for e-commerce products: a structured query parser and a search engine with fuzzy matching, ranking and recommendations. This is the Kintsugi Search Engine project on her portfolio, which she rebuilt in December 2026.",
     "url": "https://github.com/simran-kalkeri",
     "tags": [
       "About Simran",
@@ -126,7 +126,7 @@ export const docChunks: KnowledgeChunk[] = [
   {
     "id": "about-me:hackathons-and-leadership",
     "title": "About Simran — Hackathons and leadership",
-    "text": "Simran was the lead organiser and technical lead of the Ignitrix Hackathon 2026 (Agent AI Hack Ignitrix), a state-level event at her college, where she also delivered a workshop on agentic AI using her Email Summarizer project as the worked example. Her team qualified in the Smart India Hackathon 2025 with TouristGuardian, a tourist-safety system for the tourism theme that uses blockchain-based digital IDs. The Synapse AI Tutor was built for a Gen AI class hackathon and assessed by the course's Gen AI teacher. Simran is also a core member of the AWS Student Builder Group, a student-led community for hands-on cloud learning, and the technical lead of her college's Data Science Club, where she organises workshops and mentors peers.",
+    "text": "Simran was the lead organiser and technical lead of the Ignitrix Hackathon 2026 (Agent AI Hack Ignitrix), a state-level event at her college, where she also delivered a workshop on agentic AI using her Email Summarizer project as the worked example. Her team qualified in the Smart India Hackathon 2025 with TouristGuardian, a tourist-safety system for the tourism theme that uses a blockchain for tamper-evident records. The Synapse AI Tutor was built for a Gen AI class hackathon and assessed by the course's Gen AI teacher. Simran is also a core member of the AWS Student Builder Group, a student-led community for hands-on cloud learning, and the technical lead of her college's Data Science Club, where she organises workshops and mentors peers.",
     "url": "https://github.com/simran-kalkeri",
     "tags": [
       "About Simran",
@@ -650,7 +650,7 @@ export const docChunks: KnowledgeChunk[] = [
   {
     "id": "dc-sam:summary",
     "title": "DC-SAM (Domain-Consistent SAM) — Summary",
-    "text": "DC-SAM (Domain-Consistent Sharpness-Aware Minimization) is a team project on domain generalisation: training an image classifier on several visual domains so that it still works on a domain it never saw. It is built on a fork of Facebook Research's DomainBed benchmark and adds a new algorithm, DCSAM, that combines Sharpness-Aware Minimization with a domain-balanced loss and CORAL feature alignment. The repository README reports DC-SAM above ERM and ERM++ on PACS and VLCS with a ResNet-18 backbone.",
+    "text": "DC-SAM is a domain generalisation algorithm added to a fork of DomainBed, the PyTorch benchmark suite from Facebook Research. It takes the CORAL objective (cross-entropy plus feature alignment between domains) and trains it with Sharpness-Aware Minimization (SAM). The project compares ERM, SAM, CORAL and DC-SAM over 96 runs on PACS and VLCS. Plain SAM had the best average on both datasets and DC-SAM came second, ahead of ERM and CORAL. It was a team project.",
     "url": "https://github.com/simran-kalkeri/domain-bed",
     "tags": [
       "DC-SAM (Domain-Consistent SAM)",
@@ -661,7 +661,7 @@ export const docChunks: KnowledgeChunk[] = [
   {
     "id": "dc-sam:why-simran-built-it",
     "title": "DC-SAM (Domain-Consistent SAM) — Why Simran built it",
-    "text": "DC-SAM was built by Simran's team as a project on domain generalisation, starting from the reasoning that vanilla Sharpness-Aware Minimization computes one perturbation from gradients pooled over all domains, so high-loss domains dominate it. The team wanted the project to show that a focused change to the training step, giving every domain equal weight and aligning features across domains, can improve accuracy on unseen domains in a same-backbone comparison on the DomainBed benchmark.",
+    "text": "DC-SAM was built by Simran's team as a project on domain generalisation. The team wanted to find out whether combining sharpness-aware training with feature alignment across domains improves accuracy on unseen domains, in a same-backbone comparison on the DomainBed benchmark.",
     "url": "https://github.com/simran-kalkeri/domain-bed",
     "tags": [
       "DC-SAM (Domain-Consistent SAM)",
@@ -672,7 +672,7 @@ export const docChunks: KnowledgeChunk[] = [
   {
     "id": "dc-sam:the-problem",
     "title": "DC-SAM (Domain-Consistent SAM) — The problem",
-    "text": "DC-SAM targets domain shift. A model trained on photos, cartoons and paintings often fails on sketches, because it learns features tied to the training domains. Domain generalisation methods try to learn features that carry over. Sharpness-Aware Minimization (SAM) looks for flat minima, which tend to generalise better, but vanilla SAM computes one perturbation from gradients pooled over all domains. The project's reasoning is that high-loss domains then dominate the perturbation direction and easier domains get little flatness regularisation. DC-SAM tries to make every domain count equally and also align features across domains.",
+    "text": "DC-SAM targets domain shift. A model trained on photos, cartoons and paintings often fails on sketches, because it learns features tied to the training domains. Two known ideas help in different ways: SAM looks for flat minima, which tend to generalise better, and CORAL pulls the feature statistics of the training domains together. The project asks whether the two are better together than apart.",
     "url": "https://github.com/simran-kalkeri/domain-bed",
     "tags": [
       "DC-SAM (Domain-Consistent SAM)",
@@ -683,7 +683,7 @@ export const docChunks: KnowledgeChunk[] = [
   {
     "id": "dc-sam:how-it-works",
     "title": "DC-SAM (Domain-Consistent SAM) — How it works",
-    "text": "DC-SAM runs this training step (the update method of the DCSAM class in domainbed/algorithms.py):\n1. Concatenate one minibatch from each training domain and run a single forward pass through the featurizer and classifier.\n2. Slice the logits and features back out by domain. Compute cross-entropy per domain and average them, so each domain has equal weight (domain-balanced CE).\n3. Compute a CORAL loss: for every pair of domains, the squared Frobenius distance between their feature covariance matrices, normalised by 4d² and averaged over pairs.\n4. Total loss = balanced CE + lambda_feat × CORAL.\n5. SAM first step: backpropagate, then move the weights a distance rho (default 0.05) along the normalised gradient.\n6. SAM second step: recompute the same loss at the perturbed weights, backpropagate, restore the original weights, and update with the base optimizer.\nThe effect is a flat minimum that is also encouraged to be domain-invariant.",
+    "text": "DC-SAM runs this training step:\n1. Take one minibatch from each training domain (32 images per domain).\n2. Compute cross-entropy, averaged over the domains.\n3. Compute the CORAL penalty: how far apart the feature means and covariances of each pair of domains are.\n4. Total loss = cross-entropy + mmd_gamma × CORAL penalty.\n5. SAM first step: move the weights a distance rho (0.05) uphill along the normalised gradient.\n6. SAM second step: recompute the same loss there, restore the original weights, and update with Adam.\nWith the CORAL weight at 0 it is exactly plain SAM, and with rho at 0 it is exactly plain CORAL. Tests check both. There is no extra re-weighting of domains.",
     "url": "https://github.com/simran-kalkeri/domain-bed",
     "tags": [
       "DC-SAM (Domain-Consistent SAM)",
@@ -694,7 +694,7 @@ export const docChunks: KnowledgeChunk[] = [
   {
     "id": "dc-sam:architecture",
     "title": "DC-SAM (Domain-Consistent SAM) — Architecture",
-    "text": "DC-SAM lives inside the DomainBed codebase. The main pieces added or changed are:\n- domainbed/sam.py: a SAM optimizer wrapper with first_step and second_step around a base optimizer.\n- domainbed/algorithms.py: the DCSAM class (subclass of ERM) and an earlier AugSAM variant (SAM plus augmentation consistency).\n- domainbed/hparams_registry.py: DC-SAM hyperparameters (rho, lambda_feat, lambda_var), ResNet-18 by default for DCSAM/AugSAM, and batch size 16 because each step needs two forward passes.\n- run_fair_comparison.py and run_vlcs_comparison.py: scripts that train ERM, ERM++ and DC-SAM with the same ResNet-18 backbone (no AugMix) on every held-out test domain and build a summary table.\n- download_pacs_hf.py: a PACS downloader from Hugging Face.\nEverything else (datasets, networks, training script, model selection) is standard DomainBed.",
+    "text": "DC-SAM lives inside the DomainBed codebase as one more algorithm, next to a plain SAM baseline and the existing ERM and CORAL. The SAM two-step update is shared code. The comparison script trains all four methods on the same data splits, and everything else (datasets, networks, training script, model selection) is standard DomainBed. The project site at https://simran-kalkeri.github.io/domain-bed/ shows the results.",
     "url": "https://github.com/simran-kalkeri/domain-bed",
     "tags": [
       "DC-SAM (Domain-Consistent SAM)",
@@ -705,7 +705,7 @@ export const docChunks: KnowledgeChunk[] = [
   {
     "id": "dc-sam:key-design-decisions",
     "title": "DC-SAM (Domain-Consistent SAM) — Key design decisions",
-    "text": "- DC-SAM averages cross-entropy per domain before the SAM ascent step, instead of pooling all samples, so no single domain dominates the perturbation.\n- CORAL alignment is computed from the same forward pass used for the loss, so it adds no extra network calls.\n- The comparison uses the same backbone for all methods (ResNet-18, no AugMix) so that differences come from the algorithm, not the network.\n- The commit history shows several versions. Earlier ones tried a feature consistency loss and a VREx-style domain-variance penalty, and an SGD base optimizer at lr 5e-5 that the scripts note was far too slow. The final version (v6) uses domain-balanced CE + CORAL with SGD-momentum SAM at lr 1e-3 in a single forward pass.\n- ResNet-18 was chosen over ResNet-50 for DC-SAM because each step does two forward passes.",
+    "text": "- A 2×2 comparison: ERM (neither idea), SAM only, CORAL only, and DC-SAM (both), so the effect of each part can be seen.\n- Three seeds for every combination of dataset, method and held-out domain, so the spread between runs is visible.\n- The same ResNet-18 backbone, learning rate (5e-5, Adam), batch size and 5,000 steps for all methods.",
     "url": "https://github.com/simran-kalkeri/domain-bed",
     "tags": [
       "DC-SAM (Domain-Consistent SAM)",
@@ -716,7 +716,7 @@ export const docChunks: KnowledgeChunk[] = [
   {
     "id": "dc-sam:results-and-evaluation",
     "title": "DC-SAM (Domain-Consistent SAM) — Results and evaluation",
-    "text": "DC-SAM results in the repository README use ResNet-18 and 5,000 training steps, with each domain held out in turn as the test domain (accuracy, %).\n\nPACS: ERM average 83.23, ERM++ 84.11, DC-SAM 85.59. Per domain for DC-SAM: Art Painting 85.34, Cartoon 81.12, Photo 96.23, Sketch 79.67.\n\nVLCS: ERM average 76.04, ERM++ 76.65, DC-SAM 77.65. Per domain for DC-SAM: Caltech101 98.12, LabelMe 64.34, SUN09 73.45, VOC2007 74.67.\n\nThat is +2.36 points over ERM on PACS and +1.61 on VLCS. The PACS script computes the score as the average of the held-out domain's out split accuracy across the four runs.\nDC-SAM's reported numbers come from one training run per held-out domain (ResNet-18, 5,000 steps, DomainBed's default hyperparameters), measuring accuracy on the held-out domain at the final checkpoint. ERM and ERM++ were trained the same way for a like-for-like comparison.",
+    "text": "DC-SAM was measured over 96 runs: 2 datasets × 4 methods × 4 held-out domains × 3 seeds, with ResNet-18 and 5,000 steps (accuracy on the held-out domain, %).\n\nPACS average: ERM 80.0 ± 1.7, SAM 82.0 ± 0.6, CORAL 80.1 ± 0.6, DC-SAM 81.2 ± 0.5. VLCS average: ERM 74.7 ± 0.6, SAM 76.2 ± 0.8, CORAL 73.8 ± 0.1, DC-SAM 75.5 ± 0.7.\n\nPlain SAM has the best average on both datasets. DC-SAM is second: 1.2 points above ERM on PACS and 0.8 on VLCS, and above CORAL on both. The gap between SAM and DC-SAM is about the size of the spread between seeds.\n\nDC-SAM was the best method on two held-out domains: PACS Sketch (79.3, against 70.1 for ERM and 77.7 for SAM) and VLCS SUN09 (71.1). Its cost is about 1.7 times the training time per step, because SAM needs two passes.",
     "url": "https://github.com/simran-kalkeri/domain-bed",
     "tags": [
       "DC-SAM (Domain-Consistent SAM)",
@@ -738,7 +738,7 @@ export const docChunks: KnowledgeChunk[] = [
   {
     "id": "dc-sam:challenges",
     "title": "DC-SAM (Domain-Consistent SAM) — Challenges",
-    "text": "The hardest part of building DC-SAM was getting training to converge at a practical speed, which was solved by replacing the slow SGD base optimizer at lr 5e-5, first with Adam and then with canonical SGD with momentum at lr 1e-3.\n\n- DC-SAM's commit history shows convergence problems: an SGD base optimizer at lr 5e-5 trained far too slowly, and the fix was first Adam, then canonical SGD with momentum at lr 1e-3.\n- An earlier multi-pass version was slow; a single-batch SAM version was about 3x faster according to the commit message.\n- Memory on CPU: batch size was cut to 16 because each step runs two forward passes.",
+    "text": "The hardest part of building DC-SAM was getting training to converge at a practical speed. An early version used SGD with a learning rate of 5e-5 and trained far too slowly; the current version uses Adam.",
     "url": "https://github.com/simran-kalkeri/domain-bed",
     "tags": [
       "DC-SAM (Domain-Consistent SAM)",
@@ -749,7 +749,7 @@ export const docChunks: KnowledgeChunk[] = [
   {
     "id": "dc-sam:next-steps",
     "title": "DC-SAM (Domain-Consistent SAM) — Next steps",
-    "text": "DC-SAM is evaluated on PACS and VLCS with ResNet-18 at 5,000 steps. Natural next steps are larger DomainBed benchmarks such as OfficeHome, TerraIncognita and DomainNet, runs across multiple seeds, and comparisons with more published DomainBed methods.",
+    "text": "DC-SAM is evaluated on PACS and VLCS with ResNet-18 at 5,000 steps. Natural next steps are larger DomainBed benchmarks such as OfficeHome, TerraIncognita and DomainNet, and comparisons with more published DomainBed methods.",
     "url": "https://github.com/simran-kalkeri/domain-bed",
     "tags": [
       "DC-SAM (Domain-Consistent SAM)",
@@ -760,7 +760,7 @@ export const docChunks: KnowledgeChunk[] = [
   {
     "id": "dc-sam:links",
     "title": "DC-SAM (Domain-Consistent SAM) — Links",
-    "text": "- Repository: https://github.com/simran-kalkeri/domain-bed\n- Upstream DomainBed: https://github.com/facebookresearch/DomainBed\n- DomainBed paper, \"In Search of Lost Domain Generalization\": https://arxiv.org/abs/2007.01434",
+    "text": "- Repository: https://github.com/simran-kalkeri/domain-bed\n- Project site: https://simran-kalkeri.github.io/domain-bed/\n- Upstream DomainBed: https://github.com/facebookresearch/DomainBed\n- DomainBed paper, \"In Search of Lost Domain Generalization\": https://arxiv.org/abs/2007.01434",
     "url": "https://github.com/simran-kalkeri/domain-bed",
     "tags": [
       "DC-SAM (Domain-Consistent SAM)",
@@ -771,7 +771,7 @@ export const docChunks: KnowledgeChunk[] = [
   {
     "id": "dc-sam:frequently-asked-questions-1",
     "title": "DC-SAM (Domain-Consistent SAM) — What is DC-SAM?",
-    "text": "A domain generalisation algorithm that combines Sharpness-Aware Minimization with a domain-balanced loss and CORAL feature alignment, implemented in a fork of DomainBed.",
+    "text": "A domain generalisation algorithm that trains the CORAL objective with Sharpness-Aware Minimization, implemented in a fork of DomainBed.",
     "url": "https://github.com/simran-kalkeri/domain-bed",
     "tags": [
       "DC-SAM (Domain-Consistent SAM)",
@@ -782,7 +782,7 @@ export const docChunks: KnowledgeChunk[] = [
   {
     "id": "dc-sam:frequently-asked-questions-2",
     "title": "DC-SAM (Domain-Consistent SAM) — How does DC-SAM differ from plain SAM?",
-    "text": "It averages the loss per domain so each domain has equal influence on the sharpness perturbation, and adds a CORAL term that aligns feature covariances across domains, evaluated at both the original and perturbed weights.",
+    "text": "It adds the CORAL penalty, which aligns feature statistics across domains, and applies SAM to the combined loss. With the CORAL weight at 0 it is plain SAM.",
     "url": "https://github.com/simran-kalkeri/domain-bed",
     "tags": [
       "DC-SAM (Domain-Consistent SAM)",
@@ -793,7 +793,7 @@ export const docChunks: KnowledgeChunk[] = [
   {
     "id": "dc-sam:frequently-asked-questions-3",
     "title": "DC-SAM (Domain-Consistent SAM) — What results did DC-SAM get?",
-    "text": "The README reports PACS average 85.59% vs ERM 83.23% and ERM++ 84.11%, and VLCS 77.65% vs ERM 76.04% and ERM++ 76.65%, with ResNet-18 and 5,000 steps.",
+    "text": "Over 96 runs with three seeds each, plain SAM came first and DC-SAM second, ahead of ERM and CORAL. PACS average: ERM 80.0 ± 1.7, SAM 82.0 ± 0.6, CORAL 80.1 ± 0.6, DC-SAM 81.2 ± 0.5. VLCS average: ERM 74.7 ± 0.6, SAM 76.2 ± 0.8, CORAL 73.8 ± 0.1, DC-SAM 75.5 ± 0.7. DC-SAM was best on PACS Sketch and VLCS SUN09.",
     "url": "https://github.com/simran-kalkeri/domain-bed",
     "tags": [
       "DC-SAM (Domain-Consistent SAM)",
@@ -804,7 +804,7 @@ export const docChunks: KnowledgeChunk[] = [
   {
     "id": "dc-sam:frequently-asked-questions-4",
     "title": "DC-SAM (Domain-Consistent SAM) — Was the comparison fair?",
-    "text": "The scripts train ERM, ERM++ and DC-SAM with the same ResNet-18 backbone, no AugMix, the same step count, and every test domain held out in turn.",
+    "text": "All four methods used the same ResNet-18, learning rate, batch size and 5,000 steps, with every domain held out in turn and three seeds each.",
     "url": "https://github.com/simran-kalkeri/domain-bed",
     "tags": [
       "DC-SAM (Domain-Consistent SAM)",
@@ -833,160 +833,6 @@ export const docChunks: KnowledgeChunk[] = [
       "faq"
     ],
     "projectId": "dc-sam"
-  },
-  {
-    "id": "e-commerce-website:summary",
-    "title": "E-commerce Store — Summary",
-    "text": "The E-commerce Store is a full-stack online store with an admin back office, built by Simran on the MERN stack (MongoDB, Express, React, Node.js). Shoppers browse a storefront, filter products, pick variant options on a product detail page and manage a cart. Admins manage products, categories and variants, track stock, move orders through their status steps, and see sales on an analytics dashboard with order trends, top products and pincode-wise demand. Socket.IO pushes product changes to open browsers without a page reload.",
-    "url": "https://github.com/simran-kalkeri/e-commerce-website",
-    "tags": [
-      "E-commerce Store",
-      "Summary"
-    ],
-    "projectId": "e-commerce-website"
-  },
-  {
-    "id": "e-commerce-website:why-simran-built-it",
-    "title": "E-commerce Store — Why Simran built it",
-    "text": "Simran built the E-commerce Store as an educational project that grew out of her earlier Inventory Management app. It started from the same code and was extended into a full e-commerce app (the backend calls this API version 2.0.0). The project shows a layered Node.js backend, variant-based product data, a cart and order flow, real-time updates with Socket.IO, and an admin analytics dashboard built on MongoDB aggregation pipelines.",
-    "url": "https://github.com/simran-kalkeri/e-commerce-website",
-    "tags": [
-      "E-commerce Store",
-      "Why Simran built it"
-    ],
-    "projectId": "e-commerce-website"
-  },
-  {
-    "id": "e-commerce-website:how-it-works-1",
-    "title": "E-commerce Store — How it works",
-    "text": "The E-commerce Store works like this:\n1. A visitor registers and picks an account type: user (shopper) or admin. Login sets a JWT in an HttpOnly cookie.\n2. A shopper browses the shop page, searches from the navbar, and filters by category, deals, new arrivals or best sellers.\n3. On a product detail page the shopper picks variant options (for example RAM, size or colour), sees similar and recommended items, and adds the product to the cart. The server checks stock for every cart change.\n4. Orders are placed through the orders API with a shipping address that must have a 6-digit Indian pincode. Each order keeps a status history: placed, shipped, delivered or cancelled. Cancelling an order puts the stock back.\n5. Admins manage stock on the inventory page, create products with category specs and variants, and change order status.\n6. The server sends Socket.IO events such as product:created, product:updated, product:deleted, order:created and order:statusUpdated, and the shop page updates without a reload.",
-    "url": "https://github.com/simran-kalkeri/e-commerce-website",
-    "tags": [
-      "E-commerce Store",
-      "How it works"
-    ],
-    "projectId": "e-commerce-website"
-  },
-  {
-    "id": "e-commerce-website:how-it-works-2",
-    "title": "E-commerce Store — How it works",
-    "text": "7. Admins see charts on the analytics page: an order-status bar chart, order trends over time (30 days by default), top-selling products and a pincode-wise delivery table.\n\nThe E-commerce Store storefront also has a rotating hero banner, a Pinterest-style masonry grid, a wishlist and a light/dark theme toggle (both saved in the browser), and a settings page for profile, delivery addresses and security preferences. The cart API supports add, update quantity, remove and clear, plus a cart-count endpoint for the navbar badge.",
-    "url": "https://github.com/simran-kalkeri/e-commerce-website",
-    "tags": [
-      "E-commerce Store",
-      "How it works"
-    ],
-    "projectId": "e-commerce-website"
-  },
-  {
-    "id": "e-commerce-website:architecture",
-    "title": "E-commerce Store — Architecture",
-    "text": "The E-commerce Store has a React frontend and a Node.js/Express backend backed by MongoDB.\n- Backend: requests flow through routes, then controllers (HTTP handling for auth, products, categories, orders and analytics), then services (business logic, database queries and analytics aggregations), then Mongoose models (User, Product with variants, Category with specs, Cart, Order, Purchase).\n- middleware/auth.js provides authenticate, optionalAuth, authorizeAdmin and authorizeUser.\n- A socket/ module manages Socket.IO rooms and emit helpers. Clients join a room with their user ID and role.\n- server.js sets up Express, the HTTP server and Socket.IO, and mounts the routes.\n- Seed scripts (scripts/seed.js and scripts/seedProducts.js) load sample categories and variant products.\n- Frontend: pages for Shop, Product Detail, Cart, Invoice, Inventory, Add Product, Analytics, Settings, Login and Register; components including a navigation bar, a dynamic header and a masonry product grid; chart components for order status, order trends and pincode stats; AuthContext and ThemeContext; and a useSocket hook.",
-    "url": "https://github.com/simran-kalkeri/e-commerce-website",
-    "tags": [
-      "E-commerce Store",
-      "Architecture"
-    ],
-    "projectId": "e-commerce-website"
-  },
-  {
-    "id": "e-commerce-website:key-design-decisions",
-    "title": "E-commerce Store — Key design decisions",
-    "text": "- The E-commerce Store backend is layered as routes, controllers, services and models, so request handling, business logic and data access live in separate places.\n- Stock is held per product variant, and each variant has its own spec map and price modifier. Categories define their spec options (select, colour or size), and each option can change the price.\n- Shoppers see stock only as a status (In Stock, Low Stock below 10, Out of Stock), never the exact quantity; admins see the numbers.\n- Authentication uses a JWT in an HttpOnly cookie with bcrypt password hashing, and role checks run both in server middleware and in protected React routes.\n- Analytics are computed in the database with MongoDB aggregation pipelines and drawn with Recharts.\n- Socket.IO events keep open browsers in sync with product and order changes without a page reload.",
-    "url": "https://github.com/simran-kalkeri/e-commerce-website",
-    "tags": [
-      "E-commerce Store",
-      "Key design decisions"
-    ],
-    "projectId": "e-commerce-website"
-  },
-  {
-    "id": "e-commerce-website:tech-stack",
-    "title": "E-commerce Store — Tech stack",
-    "text": "- React 19, React Router 7 and Vite 7: the E-commerce Store frontend.\n- Recharts 3: analytics charts.\n- Socket.IO 4 (server and client): real-time product, order and cart events.\n- React Icons and plain CSS with theme variables: styling, including a light/dark theme.\n- Node.js and Express 4: the REST API.\n- jsonwebtoken, bcryptjs and cookie-parser: authentication.\n- MongoDB with Mongoose 8: data storage and aggregation pipelines for analytics.\n- ESLint 9 and nodemon: development tooling.",
-    "url": "https://github.com/simran-kalkeri/e-commerce-website",
-    "tags": [
-      "E-commerce Store",
-      "Tech stack"
-    ],
-    "projectId": "e-commerce-website"
-  },
-  {
-    "id": "e-commerce-website:links",
-    "title": "E-commerce Store — Links",
-    "text": "- Repository: https://github.com/simran-kalkeri/e-commerce-website",
-    "url": "https://github.com/simran-kalkeri/e-commerce-website",
-    "tags": [
-      "E-commerce Store",
-      "Links"
-    ],
-    "projectId": "e-commerce-website"
-  },
-  {
-    "id": "e-commerce-website:frequently-asked-questions-1",
-    "title": "E-commerce Store — What is the E-commerce Store?",
-    "text": "A full-stack MERN online store by Simran with a shopper storefront, cart and orders, and an admin back office with inventory, variants and an analytics dashboard.",
-    "url": "https://github.com/simran-kalkeri/e-commerce-website",
-    "tags": [
-      "E-commerce Store",
-      "faq"
-    ],
-    "projectId": "e-commerce-website"
-  },
-  {
-    "id": "e-commerce-website:frequently-asked-questions-2",
-    "title": "E-commerce Store — How is it related to the Inventory Management project?",
-    "text": "The E-commerce Store started from the same code as Simran's Inventory Management app and grew into a full e-commerce app with a layered backend, variants, a cart, orders, Socket.IO and analytics.",
-    "url": "https://github.com/simran-kalkeri/e-commerce-website",
-    "tags": [
-      "E-commerce Store",
-      "faq"
-    ],
-    "projectId": "e-commerce-website"
-  },
-  {
-    "id": "e-commerce-website:frequently-asked-questions-3",
-    "title": "E-commerce Store — Does the E-commerce Store update in real time?",
-    "text": "Yes. Socket.IO events for product and order changes reach open browsers, and the shop page updates without a reload.",
-    "url": "https://github.com/simran-kalkeri/e-commerce-website",
-    "tags": [
-      "E-commerce Store",
-      "faq"
-    ],
-    "projectId": "e-commerce-website"
-  },
-  {
-    "id": "e-commerce-website:frequently-asked-questions-4",
-    "title": "E-commerce Store — What does the analytics dashboard show?",
-    "text": "Order counts by status, order trends over time, top-selling products and orders grouped by delivery pincode, computed with MongoDB aggregation pipelines and drawn with Recharts.",
-    "url": "https://github.com/simran-kalkeri/e-commerce-website",
-    "tags": [
-      "E-commerce Store",
-      "faq"
-    ],
-    "projectId": "e-commerce-website"
-  },
-  {
-    "id": "e-commerce-website:frequently-asked-questions-5",
-    "title": "E-commerce Store — How does login work in the E-commerce Store?",
-    "text": "A JWT is stored in an HttpOnly cookie, passwords are hashed with bcrypt, and admin and user roles are checked on the server and in the React routes.",
-    "url": "https://github.com/simran-kalkeri/e-commerce-website",
-    "tags": [
-      "E-commerce Store",
-      "faq"
-    ],
-    "projectId": "e-commerce-website"
-  },
-  {
-    "id": "e-commerce-website:frequently-asked-questions-6",
-    "title": "E-commerce Store — Can shoppers see exact stock numbers?",
-    "text": "No. Shoppers see In Stock, Low Stock (below 10) or Out of Stock; only admins see quantities.",
-    "url": "https://github.com/simran-kalkeri/e-commerce-website",
-    "tags": [
-      "E-commerce Store",
-      "faq"
-    ],
-    "projectId": "e-commerce-website"
   },
   {
     "id": "echolens:summary",
@@ -1211,7 +1057,7 @@ export const docChunks: KnowledgeChunk[] = [
   {
     "id": "echolens:links",
     "title": "EchoLens — Links",
-    "text": "These are the public links for EchoLens.\n\n- Repository: https://github.com/simran-kalkeri/echolens\n- Live dashboard: https://simran-kalkeri.github.io/echolens/\n- API: https://echolens-api-0ok3.onrender.com (readiness at /api/ready, Swagger docs at /docs, schema at /openapi.json)\n- Evaluation report: docs/EVALUATION.md in the repository\n- Architecture diagrams: architectures/ in the repository",
+    "text": "These are the public links for EchoLens.\n\n- Repository: https://github.com/simran-kalkeri/echolens\n- Project site: https://simran-kalkeri.github.io/echolens/\n- Live dashboard: https://simran-kalkeri.github.io/echolens/app/\n- API: https://echolens-api-0ok3.onrender.com (readiness at /api/ready, Swagger docs at /docs, schema at /openapi.json)\n- Evaluation report: docs/EVALUATION.md in the repository\n- Architecture diagrams: architectures/ in the repository",
     "url": "https://github.com/simran-kalkeri/echolens",
     "tags": [
       "EchoLens",
@@ -1376,7 +1222,7 @@ export const docChunks: KnowledgeChunk[] = [
   {
     "id": "email-summarizer:summary",
     "title": "Email Summarizer Agent — Summary",
-    "text": "The Email Summarizer Agent is a Streamlit app, built for Agent AI Hack Ignitrix, a hackathon Simran organised at her college as organiser and technical lead, that reads recent Gmail messages, labels each one IMPORTANT or NORMAL, writes a one-to-two-sentence summary with action items, and checks its own summaries with a second LLM call. It comes in three variants: a basic version, a RAG version that stores summaries in ChromaDB with sentence-transformers embeddings so you can ask questions about your inbox, and a LangChain version of the same RAG flow.",
+    "text": "The Email Summarizer Agent, also called Mailroom, is a Streamlit app that reads new Gmail messages, decides which ones matter, writes a one or two sentence summary with what to do and by when, and checks that summary before saving it. Afterwards you can ask questions about your mail. The first version was the worked example in Simran's workshop at Agent AI Hack Ignitrix, a hackathon she organised at her college as organiser and technical lead. It was rebuilt in December 2026.",
     "url": "https://github.com/simran-kalkeri/email_summarizer_agent",
     "tags": [
       "Email Summarizer Agent",
@@ -1387,7 +1233,7 @@ export const docChunks: KnowledgeChunk[] = [
   {
     "id": "email-summarizer:why-simran-built-it",
     "title": "Email Summarizer Agent — Why Simran built it",
-    "text": "Simran built the Email Summarizer Agent as the worked example for the workshop on agentic AI that she gave at Agent AI Hack Ignitrix, the hackathon she organised at her college. It takes on a familiar problem, inbox overload, and she wanted it to show the core pieces of an agent loop in a form participants could follow: fetch, classify, summarize, self-evaluate, retry and store, with retrieval added on top so past summaries can be queried. The three variants share one core module, so the basic, RAG and LangChain approaches can be compared side by side.",
+    "text": "Simran built the Email Summarizer Agent as the worked example for the workshop on agentic AI that she gave at Agent AI Hack Ignitrix, the hackathon she organised at her college. It takes on a familiar problem, inbox overload, and shows the core pieces of an agent loop in a form participants could follow: read, draft, check, retry and store, with questions over the stored mail on top.",
     "url": "https://github.com/simran-kalkeri/email_summarizer_agent",
     "tags": [
       "Email Summarizer Agent",
@@ -1398,7 +1244,7 @@ export const docChunks: KnowledgeChunk[] = [
   {
     "id": "email-summarizer:the-problem",
     "title": "Email Summarizer Agent — The problem",
-    "text": "The Email Summarizer Agent deals with inbox overload: reading every email to find what matters and what needs action takes time. The project shows a small agent loop for this (fetch, classify, summarize, self-evaluate, retry, store), and then adds retrieval so a user can ask things like \"what deadlines came up?\" across past summaries instead of rereading emails.",
+    "text": "The Email Summarizer Agent deals with inbox overload: reading every email to find what matters and what needs action takes time. A summary only helps if it can be trusted, so the agent also checks its own work.",
     "url": "https://github.com/simran-kalkeri/email_summarizer_agent",
     "tags": [
       "Email Summarizer Agent",
@@ -1409,7 +1255,7 @@ export const docChunks: KnowledgeChunk[] = [
   {
     "id": "email-summarizer:how-it-works",
     "title": "Email Summarizer Agent — How it works",
-    "text": "The Email Summarizer Agent runs these steps when you press run in the Streamlit app:\n1. Authenticate with Gmail through Google OAuth using a read-only scope (gmail.readonly).\n2. Fetch up to a user-chosen number of recent messages and decode the plain-text body, keeping the first 2,000 characters.\n3. Classify each email as IMPORTANT or NORMAL with a Groq-hosted LLM (llama-3.3-70b-versatile).\n4. Summarize it in 1-2 sentences with key action items.\n5. Evaluate the summary with another LLM call that returns JSON with a GOOD/BAD verdict and a reason. If the verdict is BAD, re-summarize, up to 2 retries.\n6. In the RAG variants, embed the summary with all-MiniLM-L6-v2 and upsert it into a local persistent Chroma collection with priority and quality metadata.\n7. Save all results to a local memory.json file.\n8. Show metric tiles (total, important, normal), summary cards with priority badges, and a live log of each step. In the RAG variants, a question box retrieves the top matching summaries (3 by default) and the LLM answers from them.",
+    "text": "The Email Summarizer Agent handles each new email in these steps:\n1. Read it from Gmail with read-only access, including HTML emails. Attachments are skipped, and emails already handled are not downloaded again.\n2. Draft a priority (IMPORTANT or NORMAL), a summary and action items with a language model.\n3. Check the figures in plain code: every figure, month and weekday in the summary has to appear in the email.\n4. Ask the model for a second opinion on the summary.\n5. If either check fails, send the draft back with the reason. After three tries the best one is kept and marked \"Check this one yourself\".\n6. Save the result to SQLite straight away.\n7. Answer questions from the saved mail, showing which emails were used.",
     "url": "https://github.com/simran-kalkeri/email_summarizer_agent",
     "tags": [
       "Email Summarizer Agent",
@@ -1420,7 +1266,7 @@ export const docChunks: KnowledgeChunk[] = [
   {
     "id": "email-summarizer:architecture",
     "title": "Email Summarizer Agent — Architecture",
-    "text": "The Email Summarizer Agent is split into small Python modules:\n- email_summarizer_core.py: shared Gmail and Groq logic (auth, fetch, classify, summarize, evaluate, JSON memory).\n- email_summarizer_ui.py: Streamlit styling and reusable render helpers (hero, pipeline steps, metric tiles, log box).\n- email_summarizer_basic.py: the basic app, no retrieval.\n- email_summarizer_rag.py: the RAG app using the chromadb and sentence-transformers libraries directly.\n- email_summarizer_langchain.py: the RAG app built with LangChain (ChatGroq, HuggingFaceEmbeddings, LangChain Chroma, a prompt template and output parser).\n- run_app.py and streamlit_bootstrap.py: a launcher that works around a Windows hang in platform.system() before Streamlit is imported.\nEverything runs locally except the Gmail API and Groq API calls.",
+    "text": "The Email Summarizer Agent is one Streamlit app over a Python package, mailroom/: gmail.py handles sign-in and fetching, parse.py turns a message into plain text, llm.py talks to the model, agent.py runs draft, check and retry, store.py keeps results in SQLite with word search, and search.py finds mail by meaning and answers with sources. A sample inbox of 30 made-up emails lets people try it without Gmail.",
     "url": "https://github.com/simran-kalkeri/email_summarizer_agent",
     "tags": [
       "Email Summarizer Agent",
@@ -1431,7 +1277,7 @@ export const docChunks: KnowledgeChunk[] = [
   {
     "id": "email-summarizer:key-design-decisions",
     "title": "Email Summarizer Agent — Key design decisions",
-    "text": "- The Email Summarizer Agent keeps one shared core module and three thin apps, so the basic, RAG and LangChain variants differ only in the retrieval layer and can be compared side by side.\n- Gmail access uses the read-only scope; the app never sends, deletes or modifies mail.\n- A self-evaluation step with limited retries was added so weak summaries get a second try, at the cost of extra LLM calls per email.\n- Only summaries, not full emails, are indexed for retrieval, which keeps the vector store small and answers short.\n- A small local embedding model (all-MiniLM-L6-v2) and a local Chroma store keep retrieval free and on the machine; Groq is used for fast hosted LLM calls.",
+    "text": "- The Email Summarizer Agent catches made-up figures with code, not with another model.\n- The retry is told what went wrong, so it can fix that problem.\n- Emails are not trusted: the model is told never to follow instructions inside an email, and everything is shown as plain text.\n- Gmail access is read-only; the app never sends, deletes or changes mail.\n- It works with any OpenAI-style service. With a local Ollama model no mail leaves the computer; with Groq the text of each new email is sent to Groq.",
     "url": "https://github.com/simran-kalkeri/email_summarizer_agent",
     "tags": [
       "Email Summarizer Agent",
@@ -1442,7 +1288,7 @@ export const docChunks: KnowledgeChunk[] = [
   {
     "id": "email-summarizer:results-and-evaluation",
     "title": "Email Summarizer Agent — Results and evaluation",
-    "text": "The Email Summarizer Agent was demonstrated live as the worked example in the agentic AI workshop Simran gave at Agent AI Hack Ignitrix, the hackathon she organised at her college.",
+    "text": "The Email Summarizer Agent has a benchmark over its sample inbox that counts right priorities, key facts kept, figures made up, and emails that managed to trick the model. The sample inbox includes HTML-only mail, fake urgency, two scams and an email that tries to give the model orders. Its tests run without a key or a Gmail account. The first version was demonstrated live in Simran's agentic AI workshop.",
     "url": "https://github.com/simran-kalkeri/email_summarizer_agent",
     "tags": [
       "Email Summarizer Agent",
@@ -1453,7 +1299,7 @@ export const docChunks: KnowledgeChunk[] = [
   {
     "id": "email-summarizer:tech-stack",
     "title": "Email Summarizer Agent — Tech stack",
-    "text": "- The Email Summarizer Agent uses Python and Streamlit for the app and UI.\n- Gmail API (google-api-python-client, google-auth-oauthlib): OAuth sign-in and reading messages.\n- Groq (groq SDK, llama-3.3-70b-versatile): classification, summarization, self-evaluation and RAG answers.\n- ChromaDB: local persistent vector store for summaries.\n- sentence-transformers (all-MiniLM-L6-v2): embeddings.\n- LangChain (langchain-groq, langchain-chroma, langchain-huggingface): the LangChain variant.\n- python-dotenv: loading the API key from a local .env file.\n- The repo also contains a Node script using pptxgenjs that builds the presentation decks that accompanied the hackathon and Simran's agentic AI workshop.",
+    "text": "- The Email Summarizer Agent uses Python 3.11+ and Streamlit.\n- Gmail API with OAuth sign-in: reading messages.\n- Groq (openai/gpt-oss-120b by default) or a local Ollama model: drafting, checking and answering.\n- SQLite: results and word search.\n- ChromaDB: search by meaning, with an optional LangChain retriever.\n- pytest and GitHub Actions: tests.",
     "url": "https://github.com/simran-kalkeri/email_summarizer_agent",
     "tags": [
       "Email Summarizer Agent",
@@ -1464,7 +1310,7 @@ export const docChunks: KnowledgeChunk[] = [
   {
     "id": "email-summarizer:challenges",
     "title": "Email Summarizer Agent — Challenges",
-    "text": "The hardest part of building the Email Summarizer Agent was getting dependable verdicts from the self-evaluation step when the LLM's output was not always clean JSON, which was solved by a parser that extracts the first {...} block and treats any failure as BAD so the summary is retried.\n\n- The Email Summarizer Agent hit a Windows-specific hang where Python's platform.system() blocked inside WMI when Streamlit was imported, so the app seemed not to run. The fix was a small launcher that patches platform.system before importing Streamlit.\n- Email bodies come in different MIME layouts; the fetcher reads the top-level body or falls back to the first text/plain part.\n- LLM evaluation output is not always clean JSON, so the parser extracts the first {...} block and treats failures as BAD.",
+    "text": "The hardest part of building the Email Summarizer Agent was getting dependable verdicts from the self-checking step when the model's output was not always clean. The first version parsed the output leniently and retried on any failure. The current version checks figures and dates in plain code and tells the retry what went wrong.\n\n- It also hit a Windows-specific hang where Python's platform.system() blocked when Streamlit was imported, so a small launcher works around it.",
     "url": "https://github.com/simran-kalkeri/email_summarizer_agent",
     "tags": [
       "Email Summarizer Agent",
@@ -1475,7 +1321,7 @@ export const docChunks: KnowledgeChunk[] = [
   {
     "id": "email-summarizer:next-steps",
     "title": "Email Summarizer Agent — Next steps",
-    "text": "The Email Summarizer Agent is a single-user local tool that reads the plain-text body (first 2,000 characters) of a small batch of recent messages per run, using a local Google OAuth client file and a Groq API key. Possible directions include support for HTML email bodies, longer emails and larger batches, and a hosted multi-user version.",
+    "text": "The Email Summarizer Agent is a tool for one person that runs on their own computer. A possible direction is a hosted version for several users.",
     "url": "https://github.com/simran-kalkeri/email_summarizer_agent",
     "tags": [
       "Email Summarizer Agent",
@@ -1486,7 +1332,7 @@ export const docChunks: KnowledgeChunk[] = [
   {
     "id": "email-summarizer:links",
     "title": "Email Summarizer Agent — Links",
-    "text": "- Repository: https://github.com/simran-kalkeri/email_summarizer_agent",
+    "text": "- Repository: https://github.com/simran-kalkeri/email_summarizer_agent\n- Project site: https://simran-kalkeri.github.io/email_summarizer_agent/",
     "url": "https://github.com/simran-kalkeri/email_summarizer_agent",
     "tags": [
       "Email Summarizer Agent",
@@ -1497,7 +1343,7 @@ export const docChunks: KnowledgeChunk[] = [
   {
     "id": "email-summarizer:frequently-asked-questions-1",
     "title": "Email Summarizer Agent — What does the Email Summarizer Agent do?",
-    "text": "It fetches recent Gmail messages, labels each IMPORTANT or NORMAL, summarizes it with action items, checks the summary with a second LLM call, and in the RAG versions lets you ask questions over the stored summaries.",
+    "text": "It reads new Gmail messages, marks each IMPORTANT or NORMAL, summarises it with action items, checks the summary, and lets you ask questions about your mail.",
     "url": "https://github.com/simran-kalkeri/email_summarizer_agent",
     "tags": [
       "Email Summarizer Agent",
@@ -1508,7 +1354,7 @@ export const docChunks: KnowledgeChunk[] = [
   {
     "id": "email-summarizer:frequently-asked-questions-2",
     "title": "Email Summarizer Agent — Can it send or delete my emails?",
-    "text": "No. It uses Gmail's read-only scope.",
+    "text": "No. It uses Gmail's read-only access.",
     "url": "https://github.com/simran-kalkeri/email_summarizer_agent",
     "tags": [
       "Email Summarizer Agent",
@@ -1519,7 +1365,7 @@ export const docChunks: KnowledgeChunk[] = [
   {
     "id": "email-summarizer:frequently-asked-questions-3",
     "title": "Email Summarizer Agent — Which LLM does it use?",
-    "text": "Groq's hosted llama-3.3-70b-versatile.",
+    "text": "Groq's openai/gpt-oss-120b by default, or any OpenAI-style service, including a local Ollama model.",
     "url": "https://github.com/simran-kalkeri/email_summarizer_agent",
     "tags": [
       "Email Summarizer Agent",
@@ -1529,8 +1375,8 @@ export const docChunks: KnowledgeChunk[] = [
   },
   {
     "id": "email-summarizer:frequently-asked-questions-4",
-    "title": "Email Summarizer Agent — What is the difference between the three versions?",
-    "text": "Basic has no retrieval. The RAG version uses ChromaDB and sentence-transformers directly. The LangChain version implements the same RAG flow with LangChain components.",
+    "title": "Email Summarizer Agent — How does it check summary quality?",
+    "text": "Code checks that every figure, month and weekday in the summary appears in the email. Then the model gives a second opinion. A rejected summary is redrafted with the reason, up to three tries.",
     "url": "https://github.com/simran-kalkeri/email_summarizer_agent",
     "tags": [
       "Email Summarizer Agent",
@@ -1540,8 +1386,8 @@ export const docChunks: KnowledgeChunk[] = [
   },
   {
     "id": "email-summarizer:frequently-asked-questions-5",
-    "title": "Email Summarizer Agent — How does it check summary quality?",
-    "text": "An LLM call grades each summary GOOD or BAD with a reason; BAD summaries are regenerated up to 2 more times.",
+    "title": "Email Summarizer Agent — What was it built for?",
+    "text": "Agent AI Hack Ignitrix, a hackathon held at Simran's college. Simran was the organiser and technical lead, and she used the first version as the worked example in her workshop on agentic AI.",
     "url": "https://github.com/simran-kalkeri/email_summarizer_agent",
     "tags": [
       "Email Summarizer Agent",
@@ -1551,19 +1397,8 @@ export const docChunks: KnowledgeChunk[] = [
   },
   {
     "id": "email-summarizer:frequently-asked-questions-6",
-    "title": "Email Summarizer Agent — What was it built for?",
-    "text": "Agent AI Hack Ignitrix, a hackathon held at Simran's college. Simran was the organiser and technical lead, and she used the Email Summarizer as the worked example in the workshop on agentic AI that she gave there.",
-    "url": "https://github.com/simran-kalkeri/email_summarizer_agent",
-    "tags": [
-      "Email Summarizer Agent",
-      "faq"
-    ],
-    "projectId": "email-summarizer"
-  },
-  {
-    "id": "email-summarizer:frequently-asked-questions-7",
     "title": "Email Summarizer Agent — Is it deployed anywhere?",
-    "text": "It runs locally with Streamlit.",
+    "text": "The app runs locally with Streamlit. Its project site shows how it works: https://simran-kalkeri.github.io/email_summarizer_agent/",
     "url": "https://github.com/simran-kalkeri/email_summarizer_agent",
     "tags": [
       "Email Summarizer Agent",
@@ -1574,7 +1409,7 @@ export const docChunks: KnowledgeChunk[] = [
   {
     "id": "faq:which-projects-should-i-look-at-first",
     "title": "Frequently asked questions — Which projects should I look at first?",
-    "text": "Simran's six featured projects are Cobot, a platform for assessing team projects and each student's own understanding; EchoLens, a customer-feedback intelligence platform with a live dashboard; the Web VLA Agent, a vision-language model that navigates real websites; the Payment Reconciliation Engine, which matches bank and UPI settlements; the Smart Helmet System, an IoT crash-detection system; and the Synapse AI Tutor, an adaptive tutor built for a Gen AI class hackathon. EchoLens has a live demo you can open, and the Web VLA Agent has an interactive project site.",
+    "text": "Simran's six featured projects are Cobot, a platform for assessing team projects and each student's own understanding; EchoLens, a customer-feedback intelligence platform with a live dashboard; the Web VLA Agent, a vision-language model that navigates real websites; the Payment Reconciliation Engine, which matches bank and UPI settlements; the Smart Helmet System, an IoT crash-detection system; and the Synapse AI Tutor, an adaptive tutor built for a Gen AI class hackathon. EchoLens has a live demo you can open, and every featured project except Cobot has its own interactive project site.",
     "url": "https://github.com/simran-kalkeri",
     "tags": [
       "Frequently asked questions",
@@ -1614,7 +1449,7 @@ export const docChunks: KnowledgeChunk[] = [
   {
     "id": "faq:which-projects-are-team-projects",
     "title": "Frequently asked questions — Which projects are team projects?",
-    "text": "Cobot, the Synapse AI Tutor, TouristGuardian, DC-SAM, Bayaan and Youth Competency Graph were built in teams. The other projects on the portfolio were built by Simran.",
+    "text": "Cobot, the Synapse AI Tutor, TouristGuardian, DC-SAM, Bayaan, Youth Competency Graph and Verdantia were built in teams. The other projects on the portfolio were built by Simran.",
     "url": "https://github.com/simran-kalkeri",
     "tags": [
       "Frequently asked questions",
@@ -1849,209 +1684,198 @@ export const docChunks: KnowledgeChunk[] = [
   },
   {
     "id": "kintsugi-search:summary",
-    "title": "Kintsugi Search Engine and Mini Parser — Summary",
-    "text": "The Kintsugi Search Engine is an e-commerce product search and recommendation system built in Python during Simran's 2025 internship at KnitSpace, together with a smaller companion tool called Mini Parser. Mini Parser filters product data with structured queries such as brand:\"Sony\" or price<5000. The Kintsugi engine takes the idea of kintsugi (repairing broken pottery with gold) and applies it to search: misspelled, partial or incomplete queries are repaired and used, not thrown away. It combines an inverted index, fuzzy matching, semantic vector search, graph-based ranking and click-based recommendations behind a command-line tool and a Flask web UI.",
+    "title": "Kintsugi Search Engine — Summary",
+    "text": "The Kintsugi Search Engine is a shop search, written in Python and Flask, that mends misspelled queries. It compares each word it does not know with the words the shop really uses, repairs it, shows the shopper what changed, and then ranks the products. It began during Simran's 2025 internship at KnitSpace and was rebuilt in December 2026 as one engine with tests, a benchmark and a project site. In the benchmark, it put a right product first for 199 of 200 deliberately broken searches.",
     "url": "https://github.com/simran-kalkeri/search-engine",
     "tags": [
-      "Kintsugi Search Engine and Mini Parser",
+      "Kintsugi Search Engine",
       "Summary"
     ],
     "projectId": "kintsugi-search"
   },
   {
     "id": "kintsugi-search:why-simran-built-it",
-    "title": "Kintsugi Search Engine and Mini Parser — Why Simran built it",
-    "text": "Simran built the Kintsugi Search Engine during her 2025 internship at KnitSpace, working on the fact that real shoppers type badly and product data is messy. She wanted the project to show how far classic information retrieval, combined with embeddings and simple behavioural signals, can go in repairing imperfect queries into useful ranked results instead of throwing them away.",
+    "title": "Kintsugi Search Engine — Why Simran built it",
+    "text": "Simran started the Kintsugi Search Engine during her 2025 internship at KnitSpace, working on the fact that real shoppers type badly and product data is messy. She wanted imperfect queries to be repaired into useful ranked results instead of being thrown away.",
     "url": "https://github.com/simran-kalkeri/search-engine",
     "tags": [
-      "Kintsugi Search Engine and Mini Parser",
+      "Kintsugi Search Engine",
       "Why Simran built it"
     ],
     "projectId": "kintsugi-search"
   },
   {
     "id": "kintsugi-search:the-problem",
-    "title": "Kintsugi Search Engine and Mini Parser — The problem",
-    "text": "The Kintsugi Search Engine deals with the fact that real shoppers type badly: \"samsng galaxy\", \"noise cancling headphones\", \"laptp gaming\". A strict keyword search returns nothing for these. Product data is also messy, with missing fields and inconsistent values. The project explores how far classic information retrieval (normalisation, indexing, TF-IDF, fuzzy and phonetic matching) plus embeddings and simple behavioural signals can go in turning imperfect queries into useful ranked results.",
+    "title": "Kintsugi Search Engine — The problem",
+    "text": "The Kintsugi Search Engine deals with the fact that real shoppers type badly. Type \"blak bootz\" and a strict keyword search comes back empty. The engine repairs the query to \"black boots\", says so, and finds the products.",
     "url": "https://github.com/simran-kalkeri/search-engine",
     "tags": [
-      "Kintsugi Search Engine and Mini Parser",
+      "Kintsugi Search Engine",
       "The problem"
     ],
     "projectId": "kintsugi-search"
   },
   {
-    "id": "kintsugi-search:how-it-works-1",
-    "title": "Kintsugi Search Engine and Mini Parser — How it works",
-    "text": "The Kintsugi Search Engine processes a query in these steps:\n1. Load and validate the product dataset (a JSON file of products; the test run used 21,000+ products).\n2. Normalise and preprocess product text (lowercasing, Unicode normalisation, tokenising, stop words, n-grams) and build an inverted index over the fields.\n3. Repair the query: the repair system fixes typos and formatting and records annotations describing what it changed.\n4. Retrieve candidates with exact, phrase, fuzzy or combined search. Fuzzy matching combines substring, word-boundary, character-sequence, SequenceMatcher similarity, phonetic and abbreviation matching.\n5. Score candidates with TF-IDF and cosine similarity plus a proximity bonus, and with semantic similarity from all-MiniLM-L6-v2 sentence embeddings.\n6. Blend scores in a unified scoring system with default weights: text search 0.25, vector search 0.20, PageRank 0.15, Polya urn click boosting 0.15, Granovetter cascade 0.10, Kintsugi repair quality 0.10 (the rest from other factors such as freshness).\n7. Return ranked results with repair notes and recommendations.",
+    "id": "kintsugi-search:how-it-works",
+    "title": "Kintsugi Search Engine — How it works",
+    "text": "The Kintsugi Search Engine handles a query in these steps:\n1. Read the filters, such as brand:norvik, color:\"navy\", price<5000, rating>=4.5, under 900 or between 1k and 2,500.\n2. Repair the remaining words. Every word the shop does not know is compared with the words it does, using an edit distance where the slips people really make are cheap: a doubled letter, two letters swapped, the key next door, one vowel for another, or spelling by ear (\"headfones\"). Words typed apart are joined and words run together are split.\n3. Rank the products with BM25 over weighted fields, so a word in the name counts for more than one in the features.\n4. Raise products that people opened for the same query, by at most half.\n5. Return the products together with each repair. One click searches for exactly what was typed.",
     "url": "https://github.com/simran-kalkeri/search-engine",
     "tags": [
-      "Kintsugi Search Engine and Mini Parser",
-      "How it works"
-    ],
-    "projectId": "kintsugi-search"
-  },
-  {
-    "id": "kintsugi-search:how-it-works-2",
-    "title": "Kintsugi Search Engine and Mini Parser — How it works",
-    "text": "Mini Parser works more simply: it parses key:value (partial match), key:\"value\" (exact match) and numeric comparisons (>, <, >=, <=), extracts numbers from strings like \"390 g\", and filters a cleaned CSV in a Streamlit app.",
-    "url": "https://github.com/simran-kalkeri/search-engine",
-    "tags": [
-      "Kintsugi Search Engine and Mini Parser",
+      "Kintsugi Search Engine",
       "How it works"
     ],
     "projectId": "kintsugi-search"
   },
   {
     "id": "kintsugi-search:architecture",
-    "title": "Kintsugi Search Engine and Mini Parser — Architecture",
-    "text": "The Kintsugi Search Engine repository has two folders.\n- mini-parser/: preprocessed.py (JSON to cleaned CSV), query_processor.py (command-line structured query processor), app.py (Streamlit filtering UI), and an index.html page.\n- search_engine/: preprocessor.py, indexer.py (inverted index, TF-IDF, phrase and fuzzy search), fuzzy_matcher.py, vector_search.py (sentence-transformer embeddings with a basic fallback), pagerank_ranker.py (a product graph with edges for shared brand 0.8, category 0.6, features 0.4 and similar price 0.3, ranked with NetworkX PageRank), polya_urn_model.py (click-based boosting), granovetter_cascade.py (threshold-based \"viral\" adoption model), recommendation_engine.py (content-based, simulated collaborative and hybrid recommendations), unified_scoring_system.py, kintsugi_repair_system.py, advanced_search_engine.py (ties it together), main.py (CLI), and web_app.py (Flask UI on localhost) with HTML templates.",
+    "title": "Kintsugi Search Engine — Architecture",
+    "text": "The Kintsugi Search Engine is a small Python package. repair.py mends queries, engine.py handles ranking, suggestions and similar products, filters.py reads filters such as price<5000, clicks.py keeps clicks in SQLite, and web.py serves the web page and a JSON API. Products can be JSON or CSV. The project site runs a JavaScript copy of the engine, and a test checks that both copies give the same answers to more than 350 queries.",
     "url": "https://github.com/simran-kalkeri/search-engine",
     "tags": [
-      "Kintsugi Search Engine and Mini Parser",
+      "Kintsugi Search Engine",
       "Architecture"
     ],
     "projectId": "kintsugi-search"
   },
   {
     "id": "kintsugi-search:key-design-decisions",
-    "title": "Kintsugi Search Engine and Mini Parser — Key design decisions",
-    "text": "- The Kintsugi Search Engine repairs queries instead of rejecting them, and keeps annotations of each repair so the user can see what changed.\n- Several cheap fuzzy strategies are layered (phonetic, abbreviation, subsequence, edit similarity) rather than relying on one, because different typos break different methods.\n- Lexical and semantic search are combined: TF-IDF catches exact product terms and model numbers, while embeddings catch meaning.\n- A product relationship graph (shared brand, category, features, price) feeds PageRank so that well-connected products rank higher when relevance is similar.\n- Behavioural signals are modelled with a Polya urn (each click makes an item more likely to be boosted again) and a Granovetter threshold cascade (adoption spreads once enough connected users adopt). In this project both run on simulated clicks and users.\n- Scoring weights are fixed defaults that can be overridden per call.",
+    "title": "Kintsugi Search Engine — Key design decisions",
+    "text": "- The Kintsugi Search Engine learns its words from the shop's own products, so there is no list of typos to maintain.\n- Every repair is shown to the shopper, letter by letter, instead of being made silently.\n- Everyday things the shop does not sell, such as \"sofa\", are left alone and named as not sold here.\n- Click learning follows Pólya's urn: each query starts with five plain balls and every click adds one. A visitor counts once per query and product.\n- Flask is the only dependency needed to run it.",
     "url": "https://github.com/simran-kalkeri/search-engine",
     "tags": [
-      "Kintsugi Search Engine and Mini Parser",
+      "Kintsugi Search Engine",
       "Key design decisions"
     ],
     "projectId": "kintsugi-search"
   },
   {
     "id": "kintsugi-search:results-and-evaluation",
-    "title": "Kintsugi Search Engine and Mini Parser — Results and evaluation",
-    "text": "The Kintsugi Search Engine's TEST_RESULTS.md records functional tests. All 6 components passed their scripted tests. The full engine loaded and indexed 21,000+ products, with indexing taking about 30 seconds and typical searches returning in under 1 second. Query repair examples: \"samsng galaxy s23\" to \"Samsung galaxy s23\", \"wireles blutooth speaker\" to \"wireless bluetooth speaker\", \"laptp gaming\" to \"laptop gaming\". Click and cascade models were tested on simulated data (for example 5 products with 20 simulated clicks).\nThe Kintsugi Search Engine was built during Simran's software engineering internship at KnitSpace from June to August 2025.",
+    "title": "Kintsugi Search Engine — Results and evaluation",
+    "text": "The Kintsugi Search Engine's benchmark breaks 200 searches with a random typing mistake in every longer word. A right product came first in 199 of 200, compared with 3 of 200 when the repair was turned off. None of the 200 correctly typed searches was changed. Of 50 misspellings written by hand after the engine was finished, 44 were mended exactly as meant. For things the shop does not sell, 38 of 40 were left alone. A broken search takes about 30 ms on a laptop. The numbers come from a made-up shop of 450 products.",
     "url": "https://github.com/simran-kalkeri/search-engine",
     "tags": [
-      "Kintsugi Search Engine and Mini Parser",
+      "Kintsugi Search Engine",
       "Results and evaluation"
     ],
     "projectId": "kintsugi-search"
   },
   {
     "id": "kintsugi-search:tech-stack",
-    "title": "Kintsugi Search Engine and Mini Parser — Tech stack",
-    "text": "- The Kintsugi Search Engine is written in Python.\n- pandas and NumPy: data handling.\n- scikit-learn, NLTK: text processing and TF-IDF-style scoring.\n- sentence-transformers (all-MiniLM-L6-v2) and PyTorch: semantic embeddings.\n- NetworkX: product graph and PageRank.\n- fuzzywuzzy, python-Levenshtein, phonetics, difflib: fuzzy and phonetic matching.\n- Flask: web interface for the search engine.\n- Streamlit: Mini Parser's filtering UI.",
+    "title": "Kintsugi Search Engine — Tech stack",
+    "text": "- The Kintsugi Search Engine is written in Python with Flask.\n- SQLite stores clicks.\n- pytest, ruff and GitHub Actions check it.\n- The project site uses JavaScript.",
     "url": "https://github.com/simran-kalkeri/search-engine",
     "tags": [
-      "Kintsugi Search Engine and Mini Parser",
+      "Kintsugi Search Engine",
       "Tech stack"
     ],
     "projectId": "kintsugi-search"
   },
   {
     "id": "kintsugi-search:challenges",
-    "title": "Kintsugi Search Engine and Mini Parser — Challenges",
-    "text": "The hardest part of building the Kintsugi Search Engine was balancing aggressive query repair against changing words that were already correct, which was solved by layering several fuzzy matching strategies and recording an annotation for every repair so each change stays visible to the user.\n\n- The Kintsugi Search Engine had to balance aggressive repair against changing words that were already correct.\n- Building embeddings and graph relationships for 21,000+ products made indexing take about 30 seconds, so components fall back gracefully when an optional library (such as sentence-transformers or NetworkX) is missing.\n- Recommendation and cascade models need user behaviour data, which did not exist, so they were exercised with simulated clicks and users.",
+    "title": "Kintsugi Search Engine — Challenges",
+    "text": "The hardest part of building the Kintsugi Search Engine was balancing aggressive query repair against changing words that were already correct. Every repair is shown to the shopper, and in the benchmark none of the 200 correctly typed searches was changed.",
     "url": "https://github.com/simran-kalkeri/search-engine",
     "tags": [
-      "Kintsugi Search Engine and Mini Parser",
+      "Kintsugi Search Engine",
       "Challenges"
     ],
     "projectId": "kintsugi-search"
   },
   {
     "id": "kintsugi-search:next-steps",
-    "title": "Kintsugi Search Engine and Mini Parser — Next steps",
-    "text": "The Kintsugi Search Engine README suggests these next steps: a root-level requirements file, a documented dataset download step, standard pytest runs, screenshots, and GitHub Actions. Further directions include relevance evaluation on labelled queries and feeding the click and cascade models with real user behaviour.",
+    "title": "Kintsugi Search Engine — Next steps",
+    "text": "The Kintsugi Search Engine was measured on a made-up shop, so the natural next step is trying it on a real product catalogue with real shoppers.",
     "url": "https://github.com/simran-kalkeri/search-engine",
     "tags": [
-      "Kintsugi Search Engine and Mini Parser",
+      "Kintsugi Search Engine",
       "Next steps"
     ],
     "projectId": "kintsugi-search"
   },
   {
     "id": "kintsugi-search:links",
-    "title": "Kintsugi Search Engine and Mini Parser — Links",
-    "text": "- Repository: https://github.com/simran-kalkeri/search-engine",
+    "title": "Kintsugi Search Engine — Links",
+    "text": "- Repository: https://github.com/simran-kalkeri/search-engine\n- Project site: https://simran-kalkeri.github.io/search-engine/",
     "url": "https://github.com/simran-kalkeri/search-engine",
     "tags": [
-      "Kintsugi Search Engine and Mini Parser",
+      "Kintsugi Search Engine",
       "Links"
     ],
     "projectId": "kintsugi-search"
   },
   {
     "id": "kintsugi-search:frequently-asked-questions-1",
-    "title": "Kintsugi Search Engine and Mini Parser — What is the Kintsugi Search Engine?",
-    "text": "A project from Simran's 2025 internship at KnitSpace: a Python e-commerce search and recommendation engine that repairs misspelled or partial queries and ranks products by blending text, semantic, graph and click-based scores.",
+    "title": "Kintsugi Search Engine — What is the Kintsugi Search Engine?",
+    "text": "A shop search in Python and Flask that repairs misspelled queries, shows the repair and ranks the products. It began during Simran's 2025 internship at KnitSpace and was rebuilt in December 2026.",
     "url": "https://github.com/simran-kalkeri/search-engine",
     "tags": [
-      "Kintsugi Search Engine and Mini Parser",
+      "Kintsugi Search Engine",
       "faq"
     ],
     "projectId": "kintsugi-search"
   },
   {
     "id": "kintsugi-search:frequently-asked-questions-2",
-    "title": "Kintsugi Search Engine and Mini Parser — Why is it called Kintsugi?",
-    "text": "Kintsugi is the Japanese art of repairing broken pottery with gold. The engine treats broken queries and messy data as something to repair and use, not discard.",
+    "title": "Kintsugi Search Engine — Why is it called Kintsugi?",
+    "text": "Kintsugi is the Japanese craft of joining broken pottery with gold instead of hiding the cracks. The engine repairs broken queries and shows where it mended them.",
     "url": "https://github.com/simran-kalkeri/search-engine",
     "tags": [
-      "Kintsugi Search Engine and Mini Parser",
+      "Kintsugi Search Engine",
       "faq"
     ],
     "projectId": "kintsugi-search"
   },
   {
     "id": "kintsugi-search:frequently-asked-questions-3",
-    "title": "Kintsugi Search Engine and Mini Parser — What is the Mini Parser?",
-    "text": "A smaller tool that filters product data with structured queries like brand:samsung, brand:\"Samsung\", price>1000 or rating>=4.5, with a Streamlit UI.",
+    "title": "Kintsugi Search Engine — How does it handle typos?",
+    "text": "It compares each unknown word with the words the shop uses, with an edit distance where common slips are cheap, and picks the closest word. Ties go to the word that is used more and that appears with the rest of the query.",
     "url": "https://github.com/simran-kalkeri/search-engine",
     "tags": [
-      "Kintsugi Search Engine and Mini Parser",
+      "Kintsugi Search Engine",
       "faq"
     ],
     "projectId": "kintsugi-search"
   },
   {
     "id": "kintsugi-search:frequently-asked-questions-4",
-    "title": "Kintsugi Search Engine and Mini Parser — How does it handle typos?",
-    "text": "A repair step fixes the query and notes the changes, then fuzzy matching (edit similarity, phonetic, abbreviation and subsequence matching) finds close terms in the index.",
+    "title": "Kintsugi Search Engine — How accurate is it?",
+    "text": "A right product came first for 199 of 200 searches broken with random typing mistakes, on a made-up shop of 450 products.",
     "url": "https://github.com/simran-kalkeri/search-engine",
     "tags": [
-      "Kintsugi Search Engine and Mini Parser",
+      "Kintsugi Search Engine",
       "faq"
     ],
     "projectId": "kintsugi-search"
   },
   {
     "id": "kintsugi-search:frequently-asked-questions-5",
-    "title": "Kintsugi Search Engine and Mini Parser — How fast is it?",
-    "text": "In the recorded test, indexing 21,000+ products took about 30 seconds and typical searches returned in under a second.",
+    "title": "Kintsugi Search Engine — How fast is it?",
+    "text": "About 30 ms for a broken search on a laptop, and about 80 ms in a trial with 21,000 made-up products.",
     "url": "https://github.com/simran-kalkeri/search-engine",
     "tags": [
-      "Kintsugi Search Engine and Mini Parser",
+      "Kintsugi Search Engine",
       "faq"
     ],
     "projectId": "kintsugi-search"
   },
   {
     "id": "kintsugi-search:frequently-asked-questions-6",
-    "title": "Kintsugi Search Engine and Mini Parser — Are the recommendations based on real users?",
-    "text": "No. The click-boosting and cascade models were tested with simulated clicks and users.",
+    "title": "Kintsugi Search Engine — What changed from the first version?",
+    "text": "The internship version blended TF-IDF, sentence embeddings, a product graph and click models. A companion tool, Mini Parser, filtered products with structured queries. The rebuilt version is one smaller engine that includes the filters, and is built around query repair and BM25 ranking, with tests and a benchmark.",
     "url": "https://github.com/simran-kalkeri/search-engine",
     "tags": [
-      "Kintsugi Search Engine and Mini Parser",
+      "Kintsugi Search Engine",
       "faq"
     ],
     "projectId": "kintsugi-search"
   },
   {
     "id": "kintsugi-search:frequently-asked-questions-7",
-    "title": "Kintsugi Search Engine and Mini Parser — Is it deployed?",
-    "text": "It runs locally as a CLI and a Flask app.",
+    "title": "Kintsugi Search Engine — Can I try it?",
+    "text": "Yes. The project site at https://simran-kalkeri.github.io/search-engine/ runs the engine in the browser.",
     "url": "https://github.com/simran-kalkeri/search-engine",
     "tags": [
-      "Kintsugi Search Engine and Mini Parser",
+      "Kintsugi Search Engine",
       "faq"
     ],
     "projectId": "kintsugi-search"
@@ -2266,9 +2090,229 @@ export const docChunks: KnowledgeChunk[] = [
     "projectId": "modernizer-agent"
   },
   {
+    "id": "one-shelf:summary",
+    "title": "One Shelf — Summary",
+    "text": "One Shelf is an online store and its inventory system in one app, built by Simran with React, Node.js and MongoDB. Shoppers get a normal store: search, filters, a cart, checkout and orders. Staff get a dashboard for stock, orders and sales. Both use the same stock count, so the store can never sell what is not there. It also keeps a fair line for things that are sold out, survives a crash in the middle of an order, and advises staff when to order more. One Shelf was previously called the E-commerce Store.",
+    "url": "https://github.com/simran-kalkeri/one-shelf",
+    "tags": [
+      "One Shelf",
+      "Summary"
+    ],
+    "projectId": "one-shelf"
+  },
+  {
+    "id": "one-shelf:why-simran-built-it",
+    "title": "One Shelf — Why Simran built it",
+    "text": "Simran built One Shelf as a rebuild of her earlier MERN e-commerce store, which had itself grown out of her Inventory Management app. The rebuild puts the shop and its stock room on one count, so what a shopper sees is what is really there.",
+    "url": "https://github.com/simran-kalkeri/one-shelf",
+    "tags": [
+      "One Shelf",
+      "Why Simran built it"
+    ],
+    "projectId": "one-shelf"
+  },
+  {
+    "id": "one-shelf:the-problem",
+    "title": "One Shelf — The problem",
+    "text": "In many small online shops, the store and the stock room keep separate counts. When the counts drift apart, or when many people order the last few of something at the same moment, the shop sells things it does not have. A crash halfway through an order can also leave the count wrong, and people who wanted something that sold out are simply turned away.",
+    "url": "https://github.com/simran-kalkeri/one-shelf",
+    "tags": [
+      "One Shelf",
+      "The problem"
+    ],
+    "projectId": "one-shelf"
+  },
+  {
+    "id": "one-shelf:how-it-works-1",
+    "title": "One Shelf — How it works",
+    "text": "For shoppers, One Shelf has:\n- Search, categories, filters by price and rating, deals, best sellers, new arrivals and a wishlist.\n- Sizes, colours or any other options, each with its own price and stock.\n- A cart, and a button to order one thing straight away. Checkout sets your things aside for ten minutes while you type your address.\n- Orders you can follow and cancel, and an invoice you can print.\n- Notify me on anything sold out: you join a line, and when it is back one is kept for you for 24 hours.\n- Reviews, only from people who received the thing.\n- Orders are paid on delivery; there is no online payment.\n\nFor staff, the dashboard shows:\n- The count of everything, changing as people order.\n- What to order, how many, and what will run out before a delivery can arrive, counting the people who are waiting for sold-out things.\n- Orders to pack and send, returns and damaged goods.\n- Deliveries, hand counts and the full history of every item.",
+    "url": "https://github.com/simran-kalkeri/one-shelf",
+    "tags": [
+      "One Shelf",
+      "How it works"
+    ],
+    "projectId": "one-shelf"
+  },
+  {
+    "id": "one-shelf:how-it-works-2",
+    "title": "One Shelf — How it works",
+    "text": "- Sales by day, product and pincode, and a stock list for a spreadsheet.\n- Adding and changing products.",
+    "url": "https://github.com/simran-kalkeri/one-shelf",
+    "tags": [
+      "One Shelf",
+      "How it works"
+    ],
+    "projectId": "one-shelf"
+  },
+  {
+    "id": "one-shelf:how-it-stays-right-1",
+    "title": "One Shelf — How it stays right",
+    "text": "- The last one is sold once. Checkout sets aside the whole basket or none of it. When 200 people go for the last 10 at the same moment, exactly 10 get one. The tests check this on every run, and with MongoDB they also let two copies of the shop sell from one shelf.\n- A crash loses nothing. The new count and the reason for it are saved in one write, then copied to a ledger, and every step can be repeated safely. A test stops the shop at each write in turn, starts it again, and checks that the ledger adds up to the shelf.\n- The line is fair. Whoever asked first gets the next one, whether it comes from a delivery, a cancelled order or somebody who did not pay. If they do not order it within 24 hours, it goes to the next person.\n- Shoppers never see the exact stock. They see \"In stock\", \"Only 3 left\" or \"Sold out\".",
+    "url": "https://github.com/simran-kalkeri/one-shelf",
+    "tags": [
+      "One Shelf",
+      "How it stays right"
+    ],
+    "projectId": "one-shelf"
+  },
+  {
+    "id": "one-shelf:how-it-stays-right-2",
+    "title": "One Shelf — How it stays right",
+    "text": "- Accounts are careful. Passwords are hashed with scrypt, the sign-in cookie cannot be read by scripts, nobody can sign up as staff, and changing a password signs out every other device.",
+    "url": "https://github.com/simran-kalkeri/one-shelf",
+    "tags": [
+      "One Shelf",
+      "How it stays right"
+    ],
+    "projectId": "one-shelf"
+  },
+  {
+    "id": "one-shelf:results",
+    "title": "One Shelf — Results",
+    "text": "One Shelf's benchmark (npm run bench) sells 400 invented products for a year. Each way of deciding when to order was tuned on 150 other products and given the same limits: about 21 days of stock on the shelf and at most 30 deliveries a year for each product.\n- Order when fewer than 10 are left: 69.3% of people found what they wanted, 110 days with an empty shelf, 20 deliveries a year.\n- Order when 18 days of it are left: 97.7% found what they wanted, 6.2 empty days, 21 deliveries a year.\n- One Shelf's advice, which also looks at how unsteady the sales are: 98.8% found what they wanted, 2.4 empty days, 27 deliveries a year.\nOne Shelf calls more deliveries than the other two to get there. The sales are invented, with weekends, seasons, festivals, growth and lumpy demand. Put another way, out of 1,000 people who wanted something over a year, 307, 23 and 12 went home with nothing.",
+    "url": "https://github.com/simran-kalkeri/one-shelf",
+    "tags": [
+      "One Shelf",
+      "Results"
+    ],
+    "projectId": "one-shelf"
+  },
+  {
+    "id": "one-shelf:architecture",
+    "title": "One Shelf — Architecture",
+    "text": "- core/: the rules for stock, orders and ordering advice, with no server and no database.\n- server/: the shop, sign-in, storage, web routes and live updates over WebSockets. It keeps everything in MongoDB, or in one file when no database is set.\n- web/: the React app with the store and the staff dashboard.\n- tests/: 45 tests run with npm test.\n- bench/: the ordering benchmark.\n- site/: the project website, which runs the same core/ and shop code in the browser.",
+    "url": "https://github.com/simran-kalkeri/one-shelf",
+    "tags": [
+      "One Shelf",
+      "Architecture"
+    ],
+    "projectId": "one-shelf"
+  },
+  {
+    "id": "one-shelf:key-design-decisions",
+    "title": "One Shelf — Key design decisions",
+    "text": "- One stock count shared by the store and the stock room, instead of two counts kept in step.\n- Whole baskets are set aside or refused together, so nobody pays for half an order.\n- Every change of stock is written together with its reason and copied to a ledger, so a crash can be put right on the next start.\n- Days when the shelf stood empty are not counted as days when nobody wanted the thing, so the ordering advice is not fooled by sell-outs.\n- Shoppers see only \"In stock\", \"Only 3 left\" or \"Sold out\", never the exact count.",
+    "url": "https://github.com/simran-kalkeri/one-shelf",
+    "tags": [
+      "One Shelf",
+      "Key design decisions"
+    ],
+    "projectId": "one-shelf"
+  },
+  {
+    "id": "one-shelf:tech-stack",
+    "title": "One Shelf — Tech stack",
+    "text": "- React 19 and Vite: the store and the dashboard.\n- Node.js and Express: the server.\n- MongoDB, or a single file: storage.\n- WebSockets (ws): live updates of the count.\n- JSON Web Tokens in a script-proof cookie, and scrypt: sign-in.\n- Node's built-in test runner: the tests.\n- GitHub Actions and GitHub Pages: tests and the project website.",
+    "url": "https://github.com/simran-kalkeri/one-shelf",
+    "tags": [
+      "One Shelf",
+      "Tech stack"
+    ],
+    "projectId": "one-shelf"
+  },
+  {
+    "id": "one-shelf:links",
+    "title": "One Shelf — Links",
+    "text": "- Website: https://simran-kalkeri.github.io/one-shelf/\n- Repository: https://github.com/simran-kalkeri/one-shelf",
+    "url": "https://github.com/simran-kalkeri/one-shelf",
+    "tags": [
+      "One Shelf",
+      "Links"
+    ],
+    "projectId": "one-shelf"
+  },
+  {
+    "id": "one-shelf:frequently-asked-questions-1",
+    "title": "One Shelf — What is One Shelf?",
+    "text": "An online store and its inventory system in one app, so the store can never sell what is not there.",
+    "url": "https://github.com/simran-kalkeri/one-shelf",
+    "tags": [
+      "One Shelf",
+      "faq"
+    ],
+    "projectId": "one-shelf"
+  },
+  {
+    "id": "one-shelf:frequently-asked-questions-2",
+    "title": "One Shelf — Is One Shelf the same as Simran's E-commerce Store?",
+    "text": "Yes. One Shelf is the new name of the E-commerce Store, rebuilt so the shop and the stock room share one count.",
+    "url": "https://github.com/simran-kalkeri/one-shelf",
+    "tags": [
+      "One Shelf",
+      "faq"
+    ],
+    "projectId": "one-shelf"
+  },
+  {
+    "id": "one-shelf:frequently-asked-questions-3",
+    "title": "One Shelf — What happens when many people order the last item at once?",
+    "text": "Checkout sets aside the whole basket or none of it. When 200 people go for the last 10 at the same moment, exactly 10 get one, and the tests check this on every run.",
+    "url": "https://github.com/simran-kalkeri/one-shelf",
+    "tags": [
+      "One Shelf",
+      "faq"
+    ],
+    "projectId": "one-shelf"
+  },
+  {
+    "id": "one-shelf:frequently-asked-questions-4",
+    "title": "One Shelf — What happens if the shop crashes during an order?",
+    "text": "Nothing is lost. Each change of stock and its reason are saved in one write and copied to a ledger, and a test stops the shop at every write and checks that the ledger still adds up.",
+    "url": "https://github.com/simran-kalkeri/one-shelf",
+    "tags": [
+      "One Shelf",
+      "faq"
+    ],
+    "projectId": "one-shelf"
+  },
+  {
+    "id": "one-shelf:frequently-asked-questions-5",
+    "title": "One Shelf — What does Notify me do?",
+    "text": "On anything sold out, you join a line. When it is back, one is kept for you for 24 hours, then it goes to the next person.",
+    "url": "https://github.com/simran-kalkeri/one-shelf",
+    "tags": [
+      "One Shelf",
+      "faq"
+    ],
+    "projectId": "one-shelf"
+  },
+  {
+    "id": "one-shelf:frequently-asked-questions-6",
+    "title": "One Shelf — How good is the ordering advice?",
+    "text": "In a benchmark of 400 invented products over a year, 98.8% of people found what they wanted with One Shelf's advice, against 97.7% when ordering at 18 days of stock left and 69.3% when ordering at fewer than 10 left. It uses more deliveries to get there.",
+    "url": "https://github.com/simran-kalkeri/one-shelf",
+    "tags": [
+      "One Shelf",
+      "faq"
+    ],
+    "projectId": "one-shelf"
+  },
+  {
+    "id": "one-shelf:frequently-asked-questions-7",
+    "title": "One Shelf — Can I try One Shelf?",
+    "text": "Yes. The project website lets you shop from a shelf, send 200 people after 10 kites and pull the plug mid-order. To run the full app, clone the repository and run npm install and npm run demo, which opens with a month of made-up sales.",
+    "url": "https://github.com/simran-kalkeri/one-shelf",
+    "tags": [
+      "One Shelf",
+      "faq"
+    ],
+    "projectId": "one-shelf"
+  },
+  {
+    "id": "one-shelf:frequently-asked-questions-8",
+    "title": "One Shelf — Does One Shelf take online payments?",
+    "text": "No. Orders are paid on delivery.",
+    "url": "https://github.com/simran-kalkeri/one-shelf",
+    "tags": [
+      "One Shelf",
+      "faq"
+    ],
+    "projectId": "one-shelf"
+  },
+  {
     "id": "payment-reconciliation:summary",
     "title": "Payment Reconciliation Engine — Summary",
-    "text": "The Payment Reconciliation Engine is a Python and PostgreSQL project that compares expected collections (a ledger) against synthetic bank and UPI settlement files and decides which settlement pays which ledger entry. It runs exact matching first, then a constrained fuzzy match on references using RapidFuzz, and sends anything uncertain to a human review workbench instead of guessing. On the fixed-seed held-out benchmark in the repository it linked 12,248 of 12,260 true pairs with zero false links. It also produces daily reports, keeps an audit history of review decisions, and can replay the same input files without creating duplicate records. All data is synthetic.",
+    "text": "The Payment Reconciliation Engine is a Python and PostgreSQL project that compares expected collections (a ledger) against synthetic bank and UPI settlement files and decides which settlement pays which ledger entry. It matches in passes, strongest evidence first (bank UTR, exact reference, split payments, similar references scored by a small match-probability model, batch payouts), and sends anything uncertain to a human review workbench instead of guessing. On the fixed-seed held-out benchmark in the repository it linked 12,248 of 12,260 true pairs with zero false links. It also produces daily reports, keeps an audit history of review decisions, and can replay the same input files without creating duplicate records. All data is synthetic.",
     "url": "https://github.com/simran-kalkeri/payment-reconciliation-engine",
     "tags": [
       "Payment Reconciliation Engine",
@@ -2312,7 +2356,7 @@ export const docChunks: KnowledgeChunk[] = [
   {
     "id": "payment-reconciliation:how-it-works-2",
     "title": "Payment Reconciliation Engine — How it works",
-    "text": "4. Match. Settlements are only eligible if they arrived before the run cutoff. Candidates are blocked by merchant, account, currency and a forward date window from the collection date (4 calendar days in the frozen configuration). The matcher runs three passes in order: exact, diagnostic, then fuzzy (details in \"Key design decisions\").\n5. Classify and publish. Each ledger entry becomes matched, or is flagged as missing, duplicate, amount mismatch, late, reference mismatch, ambiguous, or data quality; unowned settlements become \"unexpected\". Results are published atomically with matched and unmatched totals and financial exposure by category.\n6. Review. Exceptions appear in a workbench with the source rows as evidence. A reviewer resolves or reopens an item with their name and a reason, and every change goes into an audit history.\n7. Evaluate. Only after publication, an offline evaluator compares the exported results with the answer key and reports precision and recall per error type, false matches per pass, and an explanation for each missed link.",
+    "text": "4. Match. Settlements are only eligible if they arrived before the run cutoff. Candidates are blocked by merchant, account, currency and a forward date window from the collection date (4 calendar days in the frozen configuration). The matcher runs its passes strongest evidence first: bank UTR (the 12-digit bank reference), exact reference and gross amount, split payments (several credits that add up to one), diagnostic (same reference, different amount), similar references scored by a small logistic model that gives a match probability, and batch payouts covering several ledger entries. A link must be unique from both sides.\n5. Classify and publish. Each ledger entry becomes matched, or is flagged as missing, duplicate, amount mismatch, late, reference mismatch, ambiguous, or data quality; unowned settlements become \"unexpected\". Results are published atomically with matched and unmatched totals and financial exposure by category.\n6. Review. Exceptions appear in a workbench with the source rows as evidence. A reviewer resolves or reopens an item with their name and a reason, and every change goes into an audit history.",
     "url": "https://github.com/simran-kalkeri/payment-reconciliation-engine",
     "tags": [
       "Payment Reconciliation Engine",
@@ -2323,7 +2367,7 @@ export const docChunks: KnowledgeChunk[] = [
   {
     "id": "payment-reconciliation:how-it-works-3",
     "title": "Payment Reconciliation Engine — How it works",
-    "text": "8. Replay. Re-delivering the same files is recognised by file fingerprints and stable transaction IDs; the result hash is checked and the existing report and review history are reused.",
+    "text": "7. Evaluate. Only after publication, an offline evaluator compares the exported results with the answer key and reports precision and recall per error type, false matches per pass, and an explanation for each missed link.\n8. Replay. Re-delivering the same files is recognised by file fingerprints and stable transaction IDs; the result hash is checked and the existing report and review history are reused.",
     "url": "https://github.com/simran-kalkeri/payment-reconciliation-engine",
     "tags": [
       "Payment Reconciliation Engine",
@@ -2422,7 +2466,7 @@ export const docChunks: KnowledgeChunk[] = [
   {
     "id": "payment-reconciliation:results-and-evaluation-4",
     "title": "Payment Reconciliation Engine — Results and evaluation",
-    "text": "Tests: the committed JUnit report (artifacts/evidence/test-results.xml) shows 32 passing tests with zero failures, 18 of which used real PostgreSQL, run on Python 3.14.4 and PostgreSQL 17.12 on Windows. A GitHub Actions workflow also runs the PostgreSQL suite and the full demo with the matcher in its restricted Compose container.\n\nAll results are on synthetic data generated to the documented input contract.",
+    "text": "On a harder stress benchmark with 9,062 true links, fixed rules found 97.76% (8,859) and the match-probability model found 99.53% (9,019), both with no false links; items held for review fell from 162 to 62. It includes split payments, batch payouts, undeclared fees and mistyped references.\n\nScale: matching 1,000,000 ledger rows against 983,054 settlements took 17.5 seconds on a GitHub Actions runner.\n\nTests: the project has 51 tests covering units, scenarios and PostgreSQL integration. A GitHub Actions workflow also runs the PostgreSQL suite and the full demo with the matcher in its restricted Compose container.\n\nAll results are on synthetic data generated to the documented input contract.",
     "url": "https://github.com/simran-kalkeri/payment-reconciliation-engine",
     "tags": [
       "Payment Reconciliation Engine",
@@ -2477,7 +2521,7 @@ export const docChunks: KnowledgeChunk[] = [
   {
     "id": "payment-reconciliation:links",
     "title": "Payment Reconciliation Engine — Links",
-    "text": "- Repository: https://github.com/simran-kalkeri/payment-reconciliation-engine\n- Benchmark write-up: docs/write-up.md in the repository\n- Architecture and design decisions: docs/architecture.md and docs/decisions/\n- Business rules and input contract: docs/business-rules.md\n- Runbook, backup and restore: docs/runbook.md\n- One-page project write-up (PDF): docs/project-write-up.pdf\n- Verification evidence index: artifacts/evidence/README.md",
+    "text": "- Repository: https://github.com/simran-kalkeri/payment-reconciliation-engine\n- Project site: https://simran-kalkeri.github.io/payment-reconciliation-engine/\n- Benchmark write-up: docs/write-up.md in the repository\n- Architecture and design decisions: docs/architecture.md and docs/decisions/\n- Business rules and input contract: docs/business-rules.md\n- Runbook, backup and restore: docs/runbook.md\n- One-page project write-up (PDF): docs/project-write-up.pdf\n- Verification evidence index: artifacts/evidence/README.md",
     "url": "https://github.com/simran-kalkeri/payment-reconciliation-engine",
     "tags": [
       "Payment Reconciliation Engine",
@@ -2509,6 +2553,28 @@ export const docChunks: KnowledgeChunk[] = [
   },
   {
     "id": "payment-reconciliation:frequently-asked-questions-3",
+    "title": "Payment Reconciliation Engine — How does it do on harder data?",
+    "text": "On a harder stress benchmark with 9,062 true links, fixed rules found 97.76% (8,859) and the match-probability model found 99.53% (9,019), both with no false links; items held for review fell from 162 to 62.",
+    "url": "https://github.com/simran-kalkeri/payment-reconciliation-engine",
+    "tags": [
+      "Payment Reconciliation Engine",
+      "faq"
+    ],
+    "projectId": "payment-reconciliation"
+  },
+  {
+    "id": "payment-reconciliation:frequently-asked-questions-4",
+    "title": "Payment Reconciliation Engine — Which bank file formats does it read?",
+    "text": "CSV, SWIFT MT940 and ISO 20022 camt.053 statements. It also handles reversals.",
+    "url": "https://github.com/simran-kalkeri/payment-reconciliation-engine",
+    "tags": [
+      "Payment Reconciliation Engine",
+      "faq"
+    ],
+    "projectId": "payment-reconciliation"
+  },
+  {
+    "id": "payment-reconciliation:frequently-asked-questions-5",
     "title": "Payment Reconciliation Engine — How was the benchmark built?",
     "text": "A generator created a seeded synthetic ledger and settlement dataset with deliberately injected errors (missing, duplicate, late, amount mismatch, reference mismatch, invalid rows, mixed date formats, fees) and a separate answer key. Thresholds were chosen on development seed 4242 and frozen before scoring the separate seed 90125. The evaluator only reads the published results and the answer key after matching.",
     "url": "https://github.com/simran-kalkeri/payment-reconciliation-engine",
@@ -2519,7 +2585,7 @@ export const docChunks: KnowledgeChunk[] = [
     "projectId": "payment-reconciliation"
   },
   {
-    "id": "payment-reconciliation:frequently-asked-questions-4",
+    "id": "payment-reconciliation:frequently-asked-questions-6",
     "title": "Payment Reconciliation Engine — How does fuzzy matching avoid false links?",
     "text": "Fuzzy matching only runs after exact and diagnostic passes, and only among settlements with exactly the same gross amount, the same merchant, account and currency, and a date within a 4-day forward window. The reference similarity must be at least 80, and the match must lead the runner-up by at least 6 points from both the ledger's side and the settlement's side. If either side has a close competitor, the link is not made.",
     "url": "https://github.com/simran-kalkeri/payment-reconciliation-engine",
@@ -2530,7 +2596,7 @@ export const docChunks: KnowledgeChunk[] = [
     "projectId": "payment-reconciliation"
   },
   {
-    "id": "payment-reconciliation:frequently-asked-questions-5",
+    "id": "payment-reconciliation:frequently-asked-questions-7",
     "title": "Payment Reconciliation Engine — What happens to ambiguous matches?",
     "text": "They are not forced. The ledger entry is marked as an ambiguous match and the contested settlements are kept as review evidence in the exception workbench, where a person can inspect the source rows and resolve the case with a name and reason.",
     "url": "https://github.com/simran-kalkeri/payment-reconciliation-engine",
@@ -2541,7 +2607,7 @@ export const docChunks: KnowledgeChunk[] = [
     "projectId": "payment-reconciliation"
   },
   {
-    "id": "payment-reconciliation:frequently-asked-questions-6",
+    "id": "payment-reconciliation:frequently-asked-questions-8",
     "title": "Payment Reconciliation Engine — What happened to the 12 links that were not made?",
     "text": "The benchmark contained 12 deliberately ambiguous pairs of ledger entries. In each pair one settlement scored exactly the same against both ledgers, so the reciprocal margin rule made the matcher abstain rather than guess, and it sent all 24 entries to human review.",
     "url": "https://github.com/simran-kalkeri/payment-reconciliation-engine",
@@ -2552,7 +2618,7 @@ export const docChunks: KnowledgeChunk[] = [
     "projectId": "payment-reconciliation"
   },
   {
-    "id": "payment-reconciliation:frequently-asked-questions-7",
+    "id": "payment-reconciliation:frequently-asked-questions-9",
     "title": "Payment Reconciliation Engine — How is replay idempotent?",
     "text": "Files are identified by content hash and rows by source plus row ID, so an identical redelivery maps to the same canonical records. A replay recomputes the business result hash and compares it with the stored one before reusing the existing report, and review history is preserved. In the evidence run, redelivering all four files and reprocessing 24,844 rows left every count and the result hash unchanged.",
     "url": "https://github.com/simran-kalkeri/payment-reconciliation-engine",
@@ -2563,7 +2629,7 @@ export const docChunks: KnowledgeChunk[] = [
     "projectId": "payment-reconciliation"
   },
   {
-    "id": "payment-reconciliation:frequently-asked-questions-8",
+    "id": "payment-reconciliation:frequently-asked-questions-10",
     "title": "Payment Reconciliation Engine — What happens if a worker crashes mid-batch?",
     "text": "The worker's claim, canonical writes and staging completion happen in one PostgreSQL transaction, so a crash rolls them all back and another worker picks the rows up. If the commit succeeded but the acknowledgement was lost, the rows are already marked complete and are skipped.",
     "url": "https://github.com/simran-kalkeri/payment-reconciliation-engine",
@@ -2574,7 +2640,7 @@ export const docChunks: KnowledgeChunk[] = [
     "projectId": "payment-reconciliation"
   },
   {
-    "id": "payment-reconciliation:frequently-asked-questions-9",
+    "id": "payment-reconciliation:frequently-asked-questions-11",
     "title": "Payment Reconciliation Engine — What happens to bad input rows?",
     "text": "Rows with invalid amounts, dates, fields or unsupported currencies are quarantined with a code and reason, kept as evidence, and shown as data-quality exceptions. A file with an invalid header, malformed quoting or invalid UTF-8 is rejected entirely.",
     "url": "https://github.com/simran-kalkeri/payment-reconciliation-engine",
@@ -2585,7 +2651,7 @@ export const docChunks: KnowledgeChunk[] = [
     "projectId": "payment-reconciliation"
   },
   {
-    "id": "payment-reconciliation:frequently-asked-questions-10",
+    "id": "payment-reconciliation:frequently-asked-questions-12",
     "title": "Payment Reconciliation Engine — How are amounts handled?",
     "text": "Amounts are parsed with Python Decimal, limited to two decimal places, and stored as integer paise. Settlement gross is reconstructed as net plus declared fee before comparing with the ledger's gross.",
     "url": "https://github.com/simran-kalkeri/payment-reconciliation-engine",
@@ -2596,7 +2662,7 @@ export const docChunks: KnowledgeChunk[] = [
     "projectId": "payment-reconciliation"
   },
   {
-    "id": "payment-reconciliation:frequently-asked-questions-11",
+    "id": "payment-reconciliation:frequently-asked-questions-13",
     "title": "Payment Reconciliation Engine — What does a daily report contain?",
     "text": "Input file hashes, source completeness attestation, run and configuration IDs, matched and unmatched counts and amounts, exact, fuzzy and diagnostic match counts, exception counts by category, separate exposure measures (outstanding, duplicate, late-settled, unexplained discrepancy, unresolved review) in INR paise, and conservation checks. Reports download as CSV, JSON or Markdown.",
     "url": "https://github.com/simran-kalkeri/payment-reconciliation-engine",
@@ -2607,7 +2673,7 @@ export const docChunks: KnowledgeChunk[] = [
     "projectId": "payment-reconciliation"
   },
   {
-    "id": "payment-reconciliation:frequently-asked-questions-12",
+    "id": "payment-reconciliation:frequently-asked-questions-14",
     "title": "Payment Reconciliation Engine — Why PostgreSQL instead of a message queue?",
     "text": "So a worker can write canonical records and mark the staged row complete in one transaction, using FOR UPDATE SKIP LOCKED claims that the database releases automatically on disconnect. That removed the need to coordinate a separate broker.",
     "url": "https://github.com/simran-kalkeri/payment-reconciliation-engine",
@@ -2618,7 +2684,7 @@ export const docChunks: KnowledgeChunk[] = [
     "projectId": "payment-reconciliation"
   },
   {
-    "id": "payment-reconciliation:frequently-asked-questions-13",
+    "id": "payment-reconciliation:frequently-asked-questions-15",
     "title": "Payment Reconciliation Engine — How is the evaluation kept separate from matching?",
     "text": "The answer key is generated separately and never given to the matcher. In isolated mode the matcher runs in a container without generator or evaluator code and with a database role that cannot read evaluation tables or raw payloads; an integration test checks this.",
     "url": "https://github.com/simran-kalkeri/payment-reconciliation-engine",
@@ -2629,9 +2695,9 @@ export const docChunks: KnowledgeChunk[] = [
     "projectId": "payment-reconciliation"
   },
   {
-    "id": "payment-reconciliation:frequently-asked-questions-14",
+    "id": "payment-reconciliation:frequently-asked-questions-16",
     "title": "Payment Reconciliation Engine — Is it tested?",
-    "text": "Yes. The committed test report shows 32 passing tests, 18 of them against real PostgreSQL, and a GitHub Actions workflow runs the PostgreSQL suite and the full isolated demo.",
+    "text": "Yes. The project has 51 tests covering units, scenarios and PostgreSQL integration, and a GitHub Actions workflow runs the PostgreSQL suite and the full isolated demo.",
     "url": "https://github.com/simran-kalkeri/payment-reconciliation-engine",
     "tags": [
       "Payment Reconciliation Engine",
@@ -2741,7 +2807,7 @@ export const docChunks: KnowledgeChunk[] = [
   {
     "id": "portfolio:next-steps",
     "title": "This portfolio — Next steps",
-    "text": "A planned addition to this portfolio is short workflow demo videos for the featured project cards, which already have a slot for them.",
+    "text": "Sixteen projects on this portfolio have a 30-second demo video, checked against the latest version of its repository.",
     "url": "https://github.com/simran-kalkeri/portfolio",
     "tags": [
       "This portfolio",
@@ -2829,7 +2895,7 @@ export const docChunks: KnowledgeChunk[] = [
   {
     "id": "self-healing-ml-agent:summary",
     "title": "Self-Healing ML Agent — Summary",
-    "text": "The Self-Healing ML Agent is an agent that detects, diagnoses and repairs data and model failures in a machine learning pipeline, then measures how well it did on a benchmark of planted faults. It exists in two versions. Version 3 (tag v3-tabular, kept in legacy/v3) is a working LangGraph + Groq loop over a synthetic tabular dataset. Version 4, the current one, rebuilds the project around a multimodal (image + text + tabular) pipeline and is in progress: week 1 of an 8-week plan is done.",
+    "text": "The Self-Healing ML Agent detects, diagnoses and repairs data and model failures in a machine learning pipeline that uses images, text and tabular data, and measures how well it does that on planted faults. In a 264-run benchmark it located all 21 planted faults in every seed, including eight it had never been built for. Repair is harder: its rule-based version won back 17% of the lost score on known faults and 26% on unseen ones. It rolls back repairs that do not help and hands over to a person when it is stuck. Version 1.0.0 is complete, with an app, a service and a project website.",
     "url": "https://github.com/simran-kalkeri/self-healing-pipeline-agent",
     "tags": [
       "Self-Healing ML Agent",
@@ -2840,7 +2906,7 @@ export const docChunks: KnowledgeChunk[] = [
   {
     "id": "self-healing-ml-agent:why-simran-built-it",
     "title": "Self-Healing ML Agent — Why Simran built it",
-    "text": "Simran built the Self-Healing ML Agent to explore whether an agent can take over a manual loop in machine learning work: finding out why a model that trained fine started doing badly because its data broke, fixing it without leaking the test set, and knowing when to stop. She wanted the project to show both a working agent loop and a fair measurement of it. Version 3 is a complete LangGraph and Groq loop on tabular data, and version 4 rebuilds the project around a multimodal pipeline with a locked test split and simple baselines to compare against.",
+    "text": "Simran built the Self-Healing ML Agent to explore whether an agent can take over a manual loop in machine learning work: finding out why a model that trained fine started doing badly because its data broke, fixing it without leaking the test set, and knowing when to stop. She wanted the project to show both a working agent loop and a fair measurement of it.",
     "url": "https://github.com/simran-kalkeri/self-healing-pipeline-agent",
     "tags": [
       "Self-Healing ML Agent",
@@ -2851,7 +2917,7 @@ export const docChunks: KnowledgeChunk[] = [
   {
     "id": "self-healing-ml-agent:the-problem",
     "title": "Self-Healing ML Agent — The problem",
-    "text": "The Self-Healing ML Agent targets a common situation: a model that trained fine starts doing badly because the data broke, through label noise, corrupted images, a missing modality, a renamed column, train/test leakage or distribution shift. Finding which of these happened, fixing it without leaking the test set, and knowing when to stop is manual work. The project asks whether an agent can do that loop on its own, and, in v4, measures it against simple baselines.",
+    "text": "The Self-Healing ML Agent targets failures that raise no error: label noise, leaked validation rows, a missing group of examples, or a shortcut the model learns to cheat with. Finding which of these happened, fixing it without leaking the test set, and knowing when to stop is manual work. The project asks whether an agent can do that loop on its own.",
     "url": "https://github.com/simran-kalkeri/self-healing-pipeline-agent",
     "tags": [
       "Self-Healing ML Agent",
@@ -2862,7 +2928,7 @@ export const docChunks: KnowledgeChunk[] = [
   {
     "id": "self-healing-ml-agent:how-it-works-1",
     "title": "Self-Healing ML Agent — How it works",
-    "text": "The Self-Healing ML Agent works differently in its two versions.\n\nVersion 3 (tabular, complete):\n1. A failure is injected into a synthetic tabular dataset (for example a missing column, type mismatch, 30% nulls, class imbalance, label noise, or a compound failure).\n2. detector checks schema, types, null rate and signal strength.\n3. trainer fits Logistic Regression or Random Forest; evaluator computes F1 and the distance to the 0.80 F1 goal.\n4. decision asks a Groq-hosted LLM for a repair action, giving it history and a ranked list of actions by past score. Near the goal, a hard rule forces hyperparameter tuning without calling the LLM.\n5. fix_executor applies the action (SMOTE, type casting, schema restore, model switch, feature selection, or GridSearchCV tuning).\n6. memory_agent updates weighted action scores, gives retroactive credit to structural fixes, and marks actions that failed twice as ineffective.\n7. validator stops on STOP, GOAL_REACHED, CLOSE_ENOUGH, MAX_ATTEMPTS (7) or STAGNATION, or loops back.\n\nVersion 4 (multimodal, week 1 done):",
+    "text": "The Self-Healing ML Agent runs a LangGraph loop:\n1. Check the data against a written contract.\n2. Run eight diagnostic tools: schema, missing inputs, class balance, label issues, image quality, leakage, drift and shortcuts.\n3. Train the model and score it on validation data.\n4. Choose one of 12 typed repairs, using fixed rules, an LLM, or at random as a baseline.\n5. Apply the repair to a new version of the data. If it does not help, roll it back exactly.\n6. Stop when the pipeline is healthy, nothing is left to try, or a budget runs out. The locked test split is scored once, at the end.\n\nFor faults it has no tool for, it compares the data and model with a profile of the clean pipeline. It can then investigate with an LLM, write a repair that runs in a sandbox, save it as a reusable skill, or escalate to a person with an incident report.",
     "url": "https://github.com/simran-kalkeri/self-healing-pipeline-agent",
     "tags": [
       "Self-Healing ML Agent",
@@ -2873,7 +2939,7 @@ export const docChunks: KnowledgeChunk[] = [
   {
     "id": "self-healing-ml-agent:how-it-works-2",
     "title": "Self-Healing ML Agent — How it works",
-    "text": "1. Download the Fashion Product Images (Small) dataset at a pinned revision; each item has an image, a product name and tabular attributes. The target is articleType, top 12 classes.\n2. Validate data against a YAML dataset contract.\n3. Make stratified 60/20/20 splits and lock the test split by hashing its ids.\n4. Embed images and text with open_clip ViT-B-32, cached by content hash.\n5. Train a late-fusion MLP and LightGBM and record clean baselines.\nPlanned next: a fault bench, diagnostics, the agent loop, held-out unseen faults, a benchmark, user uploads, and a production service.",
+    "text": "It also works on your own data. You upload a table, with images and training code if you have them. It proposes how to read the table and asks before it changes anything. You get back the repaired data, a cell-by-cell list of changes, a report and the model.",
     "url": "https://github.com/simran-kalkeri/self-healing-pipeline-agent",
     "tags": [
       "Self-Healing ML Agent",
@@ -2884,7 +2950,7 @@ export const docChunks: KnowledgeChunk[] = [
   {
     "id": "self-healing-ml-agent:architecture",
     "title": "Self-Healing ML Agent — Architecture",
-    "text": "The Self-Healing ML Agent v3 is a single pipeline.py LangGraph state graph with seven nodes and a shared PipelineState TypedDict, plus a Streamlit dashboard (streamlit_app.py). The v4 code is a Python package, shagent, with data/ (contract, download, prepare, locked splits), features/ (content-addressed embedding cache, CLIP embedder, tabular encoder), models/ (fusion MLP, LightGBM, metrics), baseline.py and a CLI (python -m shagent.cli all runs download, prepare, split, embed, baseline). The fusion MLP gives each modality its own projection layer before a shared classifier head, so modality dropout and per-modality fallbacks can be added later. The planned v4 graph is contract_check → diagnose → train_eval → decide → repair → record → validate, with a final_report that scores the locked test set once.",
+    "text": "The Self-Healing ML Agent is a Python package, shagent, with separate parts for data and locked splits, cached embeddings, models, fault injectors, diagnostics, repairs, the LangGraph agent and the fault-agnostic layer. The model joins image and text embeddings from open_clip ViT-B-32 with tabular features in a small neural network; LightGBM is the second model.\n\nAround it there is a FastAPI service with a database queue and a worker, and a Streamlit app that replays eight recorded runs, including ones that fail. Uploaded code and generated repairs run in a new Docker container per call, with no network and a read-only root. An earlier tabular version, v3, is kept in legacy/v3.",
     "url": "https://github.com/simran-kalkeri/self-healing-pipeline-agent",
     "tags": [
       "Self-Healing ML Agent",
@@ -2895,7 +2961,7 @@ export const docChunks: KnowledgeChunk[] = [
   {
     "id": "self-healing-ml-agent:key-design-decisions",
     "title": "Self-Healing ML Agent — Key design decisions",
-    "text": "- The Self-Healing ML Agent v4 locks the test split. Faults and repairs only touch train and val; test is scored once per run. This is because the agent will loop on validation many times and could overfit to it.\n- One dataset where every row has all three modalities, chosen over three separate toy tasks, so \"multimodal\" means one model using all inputs.\n- Embeddings are cached by content hash, so a fault or repair that changes one image or text only re-embeds that row, and training a model on cached features takes seconds. That makes many agent loops affordable on CPU.\n- masterCategory and subCategory are excluded in the contract because they are parent categories of the target and would leak the label.\n- The v4 plan uses Pydantic schemas for LLM output, and has the LLM read only a compact diagnostic report, never raw data, to keep it cheap and explainable.",
+    "text": "- The Self-Healing ML Agent locks the test split by hashing its ids. Faults and repairs never touch it, and it is scored once per run.\n- Repairs never change the version they start from, so a rollback is exact.\n- At most 20% of the training rows can be dropped and no class can be removed, so the agent cannot improve its score by deleting hard examples.\n- Near-duplicate products are grouped before splitting, and category words are removed from product titles, so the model cannot get easy answers.\n- The LLM reads only a compact diagnostic report, never the raw data, and a rule-based agent is the baseline it has to beat.",
     "url": "https://github.com/simran-kalkeri/self-healing-pipeline-agent",
     "tags": [
       "Self-Healing ML Agent",
@@ -2904,9 +2970,9 @@ export const docChunks: KnowledgeChunk[] = [
     "projectId": "self-healing-ml-agent"
   },
   {
-    "id": "self-healing-ml-agent:results-and-evaluation",
+    "id": "self-healing-ml-agent:results-and-evaluation-1",
     "title": "Self-Healing ML Agent — Results and evaluation",
-    "text": "The Self-Healing ML Agent v4 results so far are clean baselines. On the locked test split (5,457 rows; 3 seeds), macro-F1 is 0.9947 ± 0.0003 for the fusion MLP and 0.9925 ± 0.0002 for LightGBM using all modalities. Validation macro-F1 by modality for the MLP: text only 0.9855, image only 0.9548, image + tabular 0.9739, tabular only 0.5655. Product titles carry most of the signal. In v3, the README's sample NEAR_GOAL run on synthetic data reached F1 0.7723 against a 0.80 goal after 7 attempts. Planned v4 metrics are detection precision/recall, recovery of lost macro-F1 on the locked test set, efficiency and safety, compared against no-fix, random-fix, rule-based and no-memory baselines.",
+    "text": "The Self-Healing ML Agent is measured on 37,390 fashion products in 30 classes, with images, titles and attributes. The clean model reaches 0.953 test macro-F1. The benchmark is 22 scenarios, 4 policies and 3 seeds: 264 runs.\n\n- Detection: all 13 known fault scenarios were caught by the right tool, and all 8 held-out faults were located in all 3 seeds. No fault tool fired on clean data.\n- Repair is modest and is the agent's weak side: the rules won back only 17% of the lost score on known faults and 26% on unseen faults. Random repairs won back 19% and 8%. A pipeline crashed by a renamed column was restored in all 3 seeds.\n- Safety: with the rules, 2 of 66 runs ended worse than not repairing, and clean data was never changed.\n- No policy clearly beat another on test score. The LLM tied with the rules, so what the agent buys here is safety more than score.",
     "url": "https://github.com/simran-kalkeri/self-healing-pipeline-agent",
     "tags": [
       "Self-Healing ML Agent",
@@ -2915,9 +2981,31 @@ export const docChunks: KnowledgeChunk[] = [
     "projectId": "self-healing-ml-agent"
   },
   {
+    "id": "self-healing-ml-agent:results-and-evaluation-2",
+    "title": "Self-Healing ML Agent — Results and evaluation",
+    "text": "- A model check that raised false alarms on 6 of 9 healthy retrained models was fixed, and now raises 0 of 9. The published benchmark was run before that fix.",
+    "url": "https://github.com/simran-kalkeri/self-healing-pipeline-agent",
+    "tags": [
+      "Self-Healing ML Agent",
+      "Results and evaluation"
+    ],
+    "projectId": "self-healing-ml-agent"
+  },
+  {
+    "id": "self-healing-ml-agent:tests-on-real-data",
+    "title": "Self-Healing ML Agent — Tests on real data",
+    "text": "The Self-Healing ML Agent was also tried on two datasets it was not built on. On 97,094 rows of network traffic it read the columns correctly and rightly made no repair. On 900 book covers with 24% of the training labels changed, it won back none of the lost score: it noticed the problem but could not tell which labels were wrong. It rolled back the repairs that hurt.",
+    "url": "https://github.com/simran-kalkeri/self-healing-pipeline-agent",
+    "tags": [
+      "Self-Healing ML Agent",
+      "Tests on real data"
+    ],
+    "projectId": "self-healing-ml-agent"
+  },
+  {
     "id": "self-healing-ml-agent:tech-stack",
     "title": "Self-Healing ML Agent — Tech stack",
-    "text": "- The Self-Healing ML Agent v3: LangGraph (agent graph), Groq via langchain_groq with llama-3.3-70b-versatile (repair decisions), scikit-learn (Logistic Regression, Random Forest, GridSearchCV, SelectKBest), imbalanced-learn (SMOTE), pandas/numpy, Streamlit and matplotlib (dashboard), python-dotenv.\n- v4: Python 3.11/3.12, PyTorch (fusion MLP), open_clip ViT-B-32 (image and text embeddings), LightGBM, scikit-learn, pandas/pyarrow, Pydantic, PyYAML (contract), Hugging Face Hub (dataset download), pytest and ruff, GitHub Actions CI. Planned: LangGraph, cleanlab, Optuna, FastAPI, Docker Compose.",
+    "text": "- The Self-Healing ML Agent uses Python 3.11+, PyTorch, LightGBM, scikit-learn and open_clip ViT-B-32.\n- LangGraph runs the agent loop and Pydantic types its decisions. The LLM is optional: Groq or a self-hosted model.\n- FastAPI, SQLAlchemy, Postgres and Docker Compose run the service. Streamlit is the app.\n- pandas and pyarrow store the data. pytest, ruff and GitHub Actions check the code.",
     "url": "https://github.com/simran-kalkeri/self-healing-pipeline-agent",
     "tags": [
       "Self-Healing ML Agent",
@@ -2928,7 +3016,7 @@ export const docChunks: KnowledgeChunk[] = [
   {
     "id": "self-healing-ml-agent:challenges",
     "title": "Self-Healing ML Agent — Challenges",
-    "text": "The hardest part of building the Self-Healing ML Agent was keeping structural fixes from looking like failures, because casting a column fixes the error in one loop while F1 only rises in the next, which was solved by having the memory node give retroactive credit to structural fixes.\n\n- The Self-Healing ML Agent v3 had to stop structural fixes from looking like failures: casting a column fixes the error in one loop but F1 only rises in the next, so the memory node gives retroactive credit.\n- v3 also had to avoid thrashing near the goal; a CLOSE_ENOUGH stop accepts the current F1 when it is within 0.06 of the goal and stagnating.\n- LLM output was sometimes malformed JSON; v3 used a three-layer parse fallback and stops safely on API failure.\n- In v4, the first embedding pass over about 30k images is slow, so the cache is written in shards and resumes after interruption.",
+    "text": "The hardest part of building the Self-Healing ML Agent was keeping structural fixes from looking like failures, because casting a column fixes the error in one loop while the score only rises in the next. It now judges every repair in the next loop, against the version it was applied to, and judges some repairs by whether the fault is gone and not by the score.\n\n- Removing watermarked photos lost useful images, so the agent rolled that repair back. Painting the watermark out instead kept the photos and won back part of the loss.\n- Knowing where a fault is did not always tell the agent what to do about it. Finding faults is its strong part, and mending them is the harder half.",
     "url": "https://github.com/simran-kalkeri/self-healing-pipeline-agent",
     "tags": [
       "Self-Healing ML Agent",
@@ -2939,7 +3027,7 @@ export const docChunks: KnowledgeChunk[] = [
   {
     "id": "self-healing-ml-agent:next-steps",
     "title": "Self-Healing ML Agent — Next steps",
-    "text": "The Self-Healing ML Agent v4 has week 1 (data, contract, splits, embeddings, models, baselines) done. Next is week 2 (fault bench F1–F8 with ground truth, and diagnostics), then the agent core, an unseen-fault layer, the benchmark, user uploads, and a production service. The dataset is a mirror of a Kaggle dataset; the repo commits code and result numbers only, not data.",
+    "text": "Next for the Self-Healing ML Agent: rerun the full benchmark with the latest fixes, try a larger LLM and more seeds, and improve recovery from wrong labels.",
     "url": "https://github.com/simran-kalkeri/self-healing-pipeline-agent",
     "tags": [
       "Self-Healing ML Agent",
@@ -2950,7 +3038,7 @@ export const docChunks: KnowledgeChunk[] = [
   {
     "id": "self-healing-ml-agent:links",
     "title": "Self-Healing ML Agent — Links",
-    "text": "- Repository: https://github.com/simran-kalkeri/self-healing-pipeline-agent\n- v3 version: tag v3-tabular, folder legacy/v3\n- Dataset: https://huggingface.co/datasets/ashraq/fashion-product-images-small",
+    "text": "- Website: https://simran-kalkeri.github.io/self-healing-pipeline-agent/\n- Repository: https://github.com/simran-kalkeri/self-healing-pipeline-agent\n- Dataset: https://huggingface.co/datasets/ashraq/fashion-product-images-small",
     "url": "https://github.com/simran-kalkeri/self-healing-pipeline-agent",
     "tags": [
       "Self-Healing ML Agent",
@@ -2961,7 +3049,7 @@ export const docChunks: KnowledgeChunk[] = [
   {
     "id": "self-healing-ml-agent:frequently-asked-questions-1",
     "title": "Self-Healing ML Agent — Is the Self-Healing ML Agent finished?",
-    "text": "No. v3 (tabular) is complete; v4 (multimodal) is in progress with week 1 of 8 done.",
+    "text": "Yes. Version 1.0.0 is complete: the agent, the 264-run benchmark, uploads for your own data, the service, the Streamlit app and a project website.",
     "url": "https://github.com/simran-kalkeri/self-healing-pipeline-agent",
     "tags": [
       "Self-Healing ML Agent",
@@ -2971,8 +3059,8 @@ export const docChunks: KnowledgeChunk[] = [
   },
   {
     "id": "self-healing-ml-agent:frequently-asked-questions-2",
-    "title": "Self-Healing ML Agent — What does the Self-Healing ML Agent v3 do?",
-    "text": "It injects a failure into a synthetic tabular dataset, then a LangGraph loop detects the problem, trains a model, asks a Groq LLM for a fix, applies it, scores the action, and stops when F1 reaches 0.80 or another stop condition hits.",
+    "title": "Self-Healing ML Agent — How good is the Self-Healing ML Agent at finding and repairing faults?",
+    "text": "It is very good at finding faults: it located all 21 planted faults in all 3 seeds, including eight it had never been built for. It is only modest at repairing them: the rules won back 17% of the lost score on known faults and 26% on unseen ones.",
     "url": "https://github.com/simran-kalkeri/self-healing-pipeline-agent",
     "tags": [
       "Self-Healing ML Agent",
@@ -2982,8 +3070,8 @@ export const docChunks: KnowledgeChunk[] = [
   },
   {
     "id": "self-healing-ml-agent:frequently-asked-questions-3",
-    "title": "Self-Healing ML Agent — What dataset does v4 use?",
-    "text": "Fashion Product Images (Small), with an image, product name and tabular attributes per item, predicting articleType over 12 classes.",
+    "title": "Self-Healing ML Agent — Does the LLM do better than the rules?",
+    "text": "No. In the benchmark the LLM, the rules and random repairs could not be separated on test score. The rules were the safest: they never changed clean data and ended worse in the fewest runs. The LLM tested was a small self-hosted one, gpt-oss:20b, so a larger one may do better.",
     "url": "https://github.com/simran-kalkeri/self-healing-pipeline-agent",
     "tags": [
       "Self-Healing ML Agent",
@@ -2993,8 +3081,8 @@ export const docChunks: KnowledgeChunk[] = [
   },
   {
     "id": "self-healing-ml-agent:frequently-asked-questions-4",
-    "title": "Self-Healing ML Agent — What are the current v4 results?",
-    "text": "Clean baselines so far: test macro-F1 0.9947 for the fusion MLP and 0.9925 for LightGBM.",
+    "title": "Self-Healing ML Agent — What does the Self-Healing ML Agent do when it cannot fix something?",
+    "text": "It rolls back repairs that did not help, stops, and writes an incident report for a person: what changed, where, the evidence and what it tried.",
     "url": "https://github.com/simran-kalkeri/self-healing-pipeline-agent",
     "tags": [
       "Self-Healing ML Agent",
@@ -3004,8 +3092,8 @@ export const docChunks: KnowledgeChunk[] = [
   },
   {
     "id": "self-healing-ml-agent:frequently-asked-questions-5",
-    "title": "Self-Healing ML Agent — Why is the test set locked?",
-    "text": "The agent evaluates itself on validation many times, so test is kept clean and scored once per run to give an honest recovery number.",
+    "title": "Self-Healing ML Agent — Can I use the Self-Healing ML Agent on my own data?",
+    "text": "Yes. You upload a table, with images if you have them, and it asks before it changes anything. It handles classification only.",
     "url": "https://github.com/simran-kalkeri/self-healing-pipeline-agent",
     "tags": [
       "Self-Healing ML Agent",
@@ -3015,8 +3103,8 @@ export const docChunks: KnowledgeChunk[] = [
   },
   {
     "id": "self-healing-ml-agent:frequently-asked-questions-6",
-    "title": "Self-Healing ML Agent — Which LLM does it use?",
-    "text": "v3 uses Groq with llama-3.3-70b-versatile. v4's decision node is planned for a later stage of the 8-week plan.",
+    "title": "Self-Healing ML Agent — What dataset does the Self-Healing ML Agent use?",
+    "text": "Fashion Product Images (Small): 37,390 products with an image, a title and attributes, sorted into 30 product types.",
     "url": "https://github.com/simran-kalkeri/self-healing-pipeline-agent",
     "tags": [
       "Self-Healing ML Agent",
@@ -3026,8 +3114,19 @@ export const docChunks: KnowledgeChunk[] = [
   },
   {
     "id": "self-healing-ml-agent:frequently-asked-questions-7",
-    "title": "Self-Healing ML Agent — How will success be measured in v4?",
-    "text": "Detection of planted faults and recovery of lost macro-F1 on the locked test set, compared with no-fix, random-fix, rule-based and no-memory baselines.",
+    "title": "Self-Healing ML Agent — Why is the test set locked?",
+    "text": "The agent evaluates itself on validation data many times, so the test set is kept clean and scored once per run to give an honest number.",
+    "url": "https://github.com/simran-kalkeri/self-healing-pipeline-agent",
+    "tags": [
+      "Self-Healing ML Agent",
+      "faq"
+    ],
+    "projectId": "self-healing-ml-agent"
+  },
+  {
+    "id": "self-healing-ml-agent:frequently-asked-questions-8",
+    "title": "Self-Healing ML Agent — What was version 3 of the Self-Healing ML Agent?",
+    "text": "An earlier, tabular-only version. It put a failure into a synthetic dataset, and a LangGraph loop asked a Groq LLM for a fix until F1 reached 0.80 or another stop condition was met.",
     "url": "https://github.com/simran-kalkeri/self-healing-pipeline-agent",
     "tags": [
       "Self-Healing ML Agent",
@@ -3071,7 +3170,7 @@ export const docChunks: KnowledgeChunk[] = [
   {
     "id": "smart-helmet:how-it-works-1",
     "title": "Smart Helmet System — How it works",
-    "text": "The Smart Helmet System's main path, with the ESP32 helmet and the phone app working together, is:\n\n1. The ESP32 reads the MPU6050 accelerometer and gyroscope continuously. The ML detector samples at 50 Hz into a 100-sample (2-second) ring buffer.\n2. Every 5 new samples (100 ms) the firmware normalizes the window with the training scaler and runs the TensorFlow Lite Micro model, which outputs a crash probability.\n3. A crash is reported only when the probability is at least 0.80 for 2 inferences in a row and the window also contains a real impact (the largest jump in acceleration magnitude from the window mean must be at least 0.75 sensor units). If the model fails to load, a threshold detector is used instead.\n4. On a crash the firmware's state machine moves from MONITOR to PENDING, turns the LED on, and publishes an ACCIDENT_PENDING message to the MQTT topic helmet/H001/event.",
+    "text": "The Smart Helmet System's main path, with the ESP32 helmet and the phone app working together, is:\n\n1. The ESP32 reads the MPU6050 accelerometer and gyroscope continuously. The ML detector samples at 50 Hz into a 100-sample (2-second) ring buffer.\n2. Every 5 new samples (100 ms) the firmware normalizes the window with the training scaler and runs the TensorFlow Lite Micro model, which outputs a crash probability.\n3. A crash is reported only when the probability is at least 0.80 for 2 inferences in a row and the window also contains a real impact (a jump of at least 1.5 g inside the window). If the model fails to load, a threshold detector is used instead.\n4. On a crash the firmware's state machine moves from MONITOR to PENDING, turns the LED on, and publishes an ACCIDENT_PENDING message to the MQTT topic helmet/H001/event.\n5. The phone app, subscribed to helmet/+/event, shows the alert and, if the event came from the ESP32, publishes its own ACCIDENT_PENDING with the phone's GPS location. The server caches that location per helmet.",
     "url": "https://github.com/simran-kalkeri/smart-helmet-system",
     "tags": [
       "Smart Helmet System",
@@ -3082,7 +3181,7 @@ export const docChunks: KnowledgeChunk[] = [
   {
     "id": "smart-helmet:how-it-works-2",
     "title": "Smart Helmet System — How it works",
-    "text": "5. The phone app, subscribed to helmet/+/event, shows the alert and, if the event came from the ESP32, publishes its own ACCIDENT_PENDING with the phone's GPS location. The server caches that location per helmet.\n6. The rider has 10 seconds. Pressing the helmet's button publishes CRASH_CANCELLED (reason USER_OVERRIDE) and the server logs a low-severity, cancelled event.\n7. If the window expires, the ESP32 publishes CRASH_CONFIRMED with g-force, tilt and x/y/z acceleration. The server merges this with the cached location, logs a high-severity event, and sends an emergency email if a location is available.\n8. Events are written to a JSON log file and, if enabled, to MongoDB. The dashboard reads that log to show alerts, history and analytics.\n\nThe phone can also trigger the flow: its own detector publishes ACCIDENT_PENDING (with location) over MQTT, the ESP32 receives it and enters the same PENDING state, and the cancel or timeout decision is still made on the helmet. The app code notes that only the ESP32 cancels or times out in this mode.",
+    "text": "6. The rider has 10 seconds. Pressing the helmet's button publishes CRASH_CANCELLED (reason USER_OVERRIDE) and the server logs a low-severity, cancelled event.\n7. If the window expires, the ESP32 publishes CRASH_CONFIRMED with g-force, tilt and x/y/z acceleration. The server merges this with the cached location, logs a high-severity event, and sends an emergency email with the location when it has one.\n8. Events are written to a JSON log file and, if enabled, to MongoDB. The dashboard reads that log to show alerts, history and analytics.\n\nThe phone can also trigger the flow: its own detector publishes ACCIDENT_PENDING (with location) over MQTT, the ESP32 receives it and enters the same PENDING state, and the cancel or timeout decision is still made on the helmet. The app code notes that only the ESP32 cancels or times out in this mode.",
     "url": "https://github.com/simran-kalkeri/smart-helmet-system",
     "tags": [
       "Smart Helmet System",
@@ -3104,7 +3203,7 @@ export const docChunks: KnowledgeChunk[] = [
   {
     "id": "smart-helmet:architecture-2",
     "title": "Smart Helmet System — Architecture",
-    "text": "- Phone app (helmet-sensor-app/, Expo SDK 54, React Native 0.81, TypeScript): reads the phone accelerometer and gyroscope at 10 Hz, tracks GPS, connects to the server by auto-discovery, QR scan or a typed URL, streams sensor data, publishes MQTT events, and shows a live map and cancel UI.\n- Dashboard (smart-helmet-dashboard/, Next.js 16, React 19): live monitoring page, alerts, history, analytics, map, notifications and settings. Its API routes read the server's logs/accidents.json from the same machine.\n- ML training (ml-data/, Python): data_collector.py records labelled sensor sessions from the ESP32 over serial at 115200 baud, a Colab notebook trains the model, and make_tflm_model.py converts it for TensorFlow Lite Micro.",
+    "text": "- Phone app (helmet-sensor-app/, Expo SDK 54, React Native 0.81, TypeScript): reads the phone accelerometer and gyroscope at 10 Hz, tracks GPS, connects to the server by auto-discovery, QR scan or a typed URL, streams sensor data, publishes MQTT events, and shows a live map and cancel UI.\n- Dashboard (smart-helmet-dashboard/, Next.js 16, React 19): live monitoring page, alerts, history, analytics, map, notifications and settings. Every page reads the same records from the server's GET /api/accidents, and helmet events appear live over Socket.IO.\n- ML training (ml-data/, Python): data_collector.py records labelled sensor sessions from the ESP32 over serial at 115200 baud, a Colab notebook trains the model, and make_tflm_model.py converts it for TensorFlow Lite Micro.",
     "url": "https://github.com/simran-kalkeri/smart-helmet-system",
     "tags": [
       "Smart Helmet System",
@@ -3137,7 +3236,7 @@ export const docChunks: KnowledgeChunk[] = [
   {
     "id": "smart-helmet:results-and-evaluation",
     "title": "Smart Helmet System — Results and evaluation",
-    "text": "The Smart Helmet System is exercised with manual test scenarios described in the README: dropping a phone onto a soft surface from about 30 cm, quickly tilting the phone, pressing the cancel button, letting the 10-second timer expire, and shaking or dropping the helmet to check that the LED turns on and MQTT messages are published.\n\n- The training notebook (ml-data/Smart_Helmet_ML_Training.ipynb) reports test accuracy on a held-out 20% split when it is run.\n- The firmware can print the model probability and inference time on every run (ML_DEBUG 1).",
+    "text": "The Smart Helmet System was measured on recordings the model had not trained on. All 27 of the 27 replayed accident recordings raised an alarm, with a median of 4.5 seconds to the first alarm. Accuracy on two-second windows was 86.5%. False alarms fell to 1.0 a minute, from 4.2 a minute with the simple threshold rule. One model run takes 79 ms on the ESP32, and an alert reaches the dashboard in a median of 223 ms. The data is six lab recordings by one person, with the helmet hit and shaken by hand, so these are lab results and not real crashes.\n\nThe Smart Helmet System is exercised with manual test scenarios described in the README: dropping a phone onto a soft surface from about 30 cm, quickly tilting the phone, pressing the cancel button, letting the 10-second timer expire, and shaking or dropping the helmet to check that the LED turns on and MQTT messages are published.\n\n- 19 server tests, dashboard and app checks and a firmware build run on every push.",
     "url": "https://github.com/simran-kalkeri/smart-helmet-system",
     "tags": [
       "Smart Helmet System",
@@ -3181,7 +3280,7 @@ export const docChunks: KnowledgeChunk[] = [
   {
     "id": "smart-helmet:next-steps",
     "title": "Smart Helmet System — Next steps",
-    "text": "Next steps for the Smart Helmet System, as listed in the README, include adding user login, SMS (Twilio) and Telegram alerts, geofencing, emergency services integration, ride analytics, an offline mode, and running the ML model on the phone.",
+    "text": "Next steps for the Smart Helmet System, as listed in the README, include cutting the inference time, recording real riding sessions, a phone-only mode, real sign-in for the dashboard, a private MQTT broker and SMS alerts.",
     "url": "https://github.com/simran-kalkeri/smart-helmet-system",
     "tags": [
       "Smart Helmet System",
@@ -3192,7 +3291,7 @@ export const docChunks: KnowledgeChunk[] = [
   {
     "id": "smart-helmet:links",
     "title": "Smart Helmet System — Links",
-    "text": "- Repository: https://github.com/simran-kalkeri/smart-helmet-system\n- Firmware: SmartHelmet/ in the repository (thresholds in SmartHelmet/config.h)\n- ML training notebook: ml-data/Smart_Helmet_ML_Training.ipynb\n- Server, app and dashboard: helmet-server/, helmet-sensor-app/, smart-helmet-dashboard/",
+    "text": "- Repository: https://github.com/simran-kalkeri/smart-helmet-system\n- Project site: https://simran-kalkeri.github.io/smart-helmet-system/\n- Firmware: SmartHelmet/ in the repository (thresholds in SmartHelmet/config.h)\n- ML training notebook: ml-data/Smart_Helmet_ML_Training.ipynb\n- Server, app and dashboard: helmet-server/, helmet-sensor-app/, smart-helmet-dashboard/",
     "url": "https://github.com/simran-kalkeri/smart-helmet-system",
     "tags": [
       "Smart Helmet System",
@@ -3225,7 +3324,7 @@ export const docChunks: KnowledgeChunk[] = [
   {
     "id": "smart-helmet:frequently-asked-questions-3",
     "title": "Smart Helmet System — What thresholds are used?",
-    "text": "In config.h: ML probability 0.80, 2 consecutive hits, inference every 5 samples, impact gate 0.75, and a 10,000 ms cancel window. The fallback threshold detector uses 4.5 g for a crash, 3.5 g as an immediate hard impact (any reading above 3.5 g triggers at once), 60 degrees tilt, a trigger confidence of 0.7 and a 3-second cooldown. The phone app's detector uses 2.0 g, 3.5 g and 60 degrees with a 30-second cooldown.",
+    "text": "In config.h: ML probability 0.80, 2 consecutive hits, inference every 5 samples, impact gate 1.5 g, and a 10,000 ms cancel window. The fallback threshold detector uses 2.5 g for an impact, 3.5 g as a hard impact that triggers at once, 60 degrees of tilt, a trigger confidence of 0.7 and a 3-second cooldown. The phone app uses the same numbers with a 30-second cooldown.",
     "url": "https://github.com/simran-kalkeri/smart-helmet-system",
     "tags": [
       "Smart Helmet System",
@@ -3236,7 +3335,7 @@ export const docChunks: KnowledgeChunk[] = [
   {
     "id": "smart-helmet:frequently-asked-questions-4",
     "title": "Smart Helmet System — How does the fallback threshold detector score a crash?",
-    "text": "It keeps a confidence value that decays by 0.85 each reading. G-force above 4.5 g adds 0.4, pitch or roll above 60 degrees adds 0.4, and g-force above 3.5 g sets confidence to 1.0. A crash is flagged when confidence reaches 0.7.",
+    "text": "An impact above 2.5 g adds 0.4 and a tilt above 60 degrees adds 0.4. A crash is flagged at 0.7, so it needs both. An impact above 3.5 g triggers at once.",
     "url": "https://github.com/simran-kalkeri/smart-helmet-system",
     "tags": [
       "Smart Helmet System",
@@ -3291,7 +3390,7 @@ export const docChunks: KnowledgeChunk[] = [
   {
     "id": "smart-helmet:frequently-asked-questions-9",
     "title": "Smart Helmet System — What does the dashboard show?",
-    "text": "A live page with g-force, tilt, location and pop-up notices for helmet events; an alerts page with filters (all, active, high, low), alerts marked active for 24 hours, and CSV export; an event history table with impact and whether an alert was sent or cancelled; a 10-day analytics chart of high and low severity events; a Leaflet map; a notifications page; and a dark/light theme. It also has a \"Simulate Accident\" button that runs a 10-second SOS countdown.",
+    "text": "A live page with g-force, tilt, location and pop-up notices for helmet events; an alerts page with filters (all, active, high, low), alerts marked active for 24 hours, and CSV export; an event history table with impact and whether an alert was sent or cancelled; a 10-day analytics chart of high and low severity events; a Leaflet map; a notifications page; and a dark/light theme. It also has a \"Simulate crash\" button that runs the 10-second cancel flow and marks the record as a simulation.",
     "url": "https://github.com/simran-kalkeri/smart-helmet-system",
     "tags": [
       "Smart Helmet System",
@@ -3390,7 +3489,7 @@ export const docChunks: KnowledgeChunk[] = [
   {
     "id": "synapse-ai-tutor:how-it-works-2",
     "title": "Synapse AI Tutor — How it works",
-    "text": "5. Generate. The LLM client tries the configured providers in order and falls back if one fails. If all fail, a built-in fallback answer is assembled from the retrieved passages.\n6. Stream the answer. The answer streams to the client in small batches over SSE: text in chunks, then the sources (book and page), then metadata (provider, model, level), then a done event. The exchange is saved to the student's memory.\n7. Go further. The student can open animated visualizations, a D3 knowledge-graph view, notes, a learning roadmap, spaced-repetition review, an AI mentor with goals and a daily brief, and a dashboard.",
+    "text": "5. Generate. The LLM client tries the configured providers in order and falls back if one fails. If all fail, a built-in fallback answer is assembled from the retrieved passages.\n6. Stream the answer. The answer streams to the client over SSE as the model writes it: text token by token, then the sources (book and page), then metadata (provider, model, level), then a done event. The exchange is saved to the student's memory.\n7. Go further. The student can open animated visualizations, a D3 knowledge-graph view, notes, a learning roadmap, spaced-repetition review, an AI mentor with goals and a daily brief, and a dashboard.",
     "url": "https://github.com/simran-kalkeri/synapse-ai-tutor",
     "tags": [
       "Synapse AI Tutor",
@@ -3423,7 +3522,7 @@ export const docChunks: KnowledgeChunk[] = [
   {
     "id": "synapse-ai-tutor:how-graphrag-works-here-2",
     "title": "Synapse AI Tutor — How GraphRAG works here",
-    "text": "5. Concept reranking. Each chunk's score gets +0.08 for every graph concept that appears in its text, and the top k (5 for the tutor) are kept.\n6. Prompt injection. The chunks go into the tutor prompt as \"Reference Material (from textbooks)\" with source and page, and are returned to the frontend as citations.\n\nThere is also a hybrid retriever (ai/rag/hybrid_retriever.py): FAISS dense search plus BM25 keyword search, merged with Reciprocal Rank Fusion, then reranked with the cross-encoder ms-marco-MiniLM-L-6-v2. The chat endpoint uses this hybrid path, combining dense and keyword retrieval with the knowledge-graph expansion above.\n\nThe knowledge graph also powers learning paths: for a knowledge gap, the shortest path from the topic to the concept becomes a \"study A -> B -> C\" recommendation.",
+    "text": "5. Concept reranking. Each chunk's score gets +0.08 for every graph concept that appears in its text, and the top k (5 for the tutor) are kept.\n6. Prompt injection. The chunks go into the tutor prompt as \"Reference Material (from textbooks)\" with source and page, and are returned to the frontend as citations.\n\nEvery route (tutor, agent, chat and search) uses this same pipeline, with plain vector search as the fallback, and chat replies list the passages they drew on.\n\nThe knowledge graph also powers learning paths: for a knowledge gap, the shortest path from the topic to the concept becomes a \"study A -> B -> C\" recommendation.",
     "url": "https://github.com/simran-kalkeri/synapse-ai-tutor",
     "tags": [
       "Synapse AI Tutor",
@@ -3478,7 +3577,7 @@ export const docChunks: KnowledgeChunk[] = [
   {
     "id": "synapse-ai-tutor:key-design-decisions-1",
     "title": "Synapse AI Tutor — Key design decisions",
-    "text": "- JSON files instead of a database by default, so the project runs with no setup during a hackathon. PostgreSQL and Redis are an optional add-on.\n- Several LLM providers with fallback. The client tries Ollama first when it is enabled, then Groq, then NVIDIA NIM. A query router picks the model by question type: short \"what is\" questions go to Groq llama-3.1-8b-instant, code, math and complex questions go to llama-3.3-70b-versatile, and \"research\"-style questions go to NVIDIA's Nemotron model.\n- Graph-guided retrieval rather than plain vector search, so a question about one concept also pulls in passages about its prerequisites and related concepts.\n- Fixed answer structure. Every tutor answer must have four sections (Explanation, Analogy, Worked Example, Practice Questions), which the backend parses so the UI can show them separately.\n- Six explain modes on top of the level: eli5, high_school, college, researcher, exam and interview, each adding its own tone instructions.\n- SSE for streaming, so answers stream to the client in small batches and text shows up progressively.",
+    "text": "- JSON files instead of a database by default, so the project runs with no setup during a hackathon. PostgreSQL and Redis are an optional add-on.\n- Several LLM providers with fallback. A learner can pick a provider in the tutor. The default order is Ollama when it is enabled, then Groq, then NVIDIA NIM. If one fails before answering, the next takes over, and each answer says which model wrote it. A query router picks the model by question type: short \"what is\" questions go to Groq llama-3.1-8b-instant, code, math and complex questions go to llama-3.3-70b-versatile, and \"research\"-style questions go to NVIDIA's Nemotron model.\n- Graph-guided retrieval rather than plain vector search, so a question about one concept also pulls in passages about its prerequisites and related concepts.\n- Fixed answer structure. Every tutor answer must have four sections (Explanation, Analogy, Worked Example, Practice Questions), which the backend parses so the UI can show them separately.\n- Six explain modes on top of the level: eli5, high_school, college, researcher, exam and interview, each adding its own tone instructions.",
     "url": "https://github.com/simran-kalkeri/synapse-ai-tutor",
     "tags": [
       "Synapse AI Tutor",
@@ -3489,7 +3588,7 @@ export const docChunks: KnowledgeChunk[] = [
   {
     "id": "synapse-ai-tutor:key-design-decisions-2",
     "title": "Synapse AI Tutor — Key design decisions",
-    "text": "- Graceful degradation everywhere. If retrieval, a provider or memory loading fails, the request still returns something.",
+    "text": "- SSE for streaming, so an answer appears word by word as the model writes it.\n- Graceful degradation everywhere. If retrieval, a provider or memory loading fails, the request still returns something.",
     "url": "https://github.com/simran-kalkeri/synapse-ai-tutor",
     "tags": [
       "Synapse AI Tutor",
@@ -3511,7 +3610,7 @@ export const docChunks: KnowledgeChunk[] = [
   {
     "id": "synapse-ai-tutor:tech-stack",
     "title": "Synapse AI Tutor — Tech stack",
-    "text": "- React 19, TypeScript, Vite, Tailwind CSS v4, Framer Motion: the frontend. Zustand, TanStack Query, React Router v7: state, data and routing. D3.js, Recharts: graph view and charts.\n- FastAPI, Uvicorn, Pydantic v2: REST and SSE API. python-jose, bcrypt: JWT and password hashing, with a small rate limiter on login and registration.\n- FAISS + sentence-transformers (BAAI/bge-large-en-v1.5): vector search. rank_bm25 + cross-encoder ms-marco-MiniLM-L-6-v2: hybrid search and reranking. NetworkX: knowledge graph. PyMuPDF: reading PDFs.\n- Groq SDK, OpenAI SDK (for NVIDIA NIM), Ollama: LLM providers.\n- Faster-Whisper (local, int8; optional Groq Whisper): speech-to-text. gTTS, optional ElevenLabs: text-to-speech; the React tutor page also uses the browser's SpeechSynthesis.\n- Matplotlib, Pillow: the visual engine. Streamlit: the original prototype UI.\n- Docker Compose, Nginx, PostgreSQL, Redis, SQLAlchemy, Alembic: deployment and optional database.",
+    "text": "- React 19, TypeScript, Vite, Tailwind CSS v4, Framer Motion: the frontend. Zustand, TanStack Query, React Router v7: state, data and routing. D3.js, Recharts: graph view and charts.\n- FastAPI, Uvicorn, Pydantic v2: REST and SSE API. python-jose, bcrypt: JWT and password hashing, with a small rate limiter on login and registration.\n- FAISS + sentence-transformers (BAAI/bge-large-en-v1.5): vector search. NetworkX: knowledge graph. PyMuPDF: reading PDFs.\n- Groq SDK, OpenAI SDK (for NVIDIA NIM), Ollama: LLM providers.\n- Faster-Whisper (local, int8; optional Groq Whisper): speech-to-text. gTTS, optional ElevenLabs: text-to-speech; the React tutor page also uses the browser's SpeechSynthesis.\n- Matplotlib, Pillow: the visual engine. Streamlit: the original prototype UI.\n- Docker Compose, Nginx, PostgreSQL, Redis, SQLAlchemy, Alembic: deployment and optional database.",
     "url": "https://github.com/simran-kalkeri/synapse-ai-tutor",
     "tags": [
       "Synapse AI Tutor",
@@ -3533,7 +3632,7 @@ export const docChunks: KnowledgeChunk[] = [
   {
     "id": "synapse-ai-tutor:next-steps",
     "title": "Synapse AI Tutor — Next steps",
-    "text": "Next steps for Synapse AI Tutor, from the README roadmap, include adding animation frames inside the Concepts and Tutor pages, a voice button and microphone input in the React app, deeper PostgreSQL integration, more visualizers (CNNs, GANs, diffusion models), and non-English voice and answers.",
+    "text": "Next steps for Synapse AI Tutor, from the README roadmap, include deeper PostgreSQL integration, a background worker for longer jobs, more visualizers (CNNs, GANs, diffusion models), broader tests, and voice and answers in more languages.",
     "url": "https://github.com/simran-kalkeri/synapse-ai-tutor",
     "tags": [
       "Synapse AI Tutor",
@@ -3544,7 +3643,7 @@ export const docChunks: KnowledgeChunk[] = [
   {
     "id": "synapse-ai-tutor:links",
     "title": "Synapse AI Tutor — Links",
-    "text": "- Repository: https://github.com/simran-kalkeri/synapse-ai-tutor\n- When run locally, FastAPI serves interactive API docs at /docs (Swagger) and /redoc.",
+    "text": "- Repository: https://github.com/simran-kalkeri/synapse-ai-tutor\n- Project site: https://simran-kalkeri.github.io/synapse-ai-tutor/\n- When run locally, FastAPI serves interactive API docs at /docs (Swagger) and /redoc.",
     "url": "https://github.com/simran-kalkeri/synapse-ai-tutor",
     "tags": [
       "Synapse AI Tutor",
@@ -3587,8 +3686,8 @@ export const docChunks: KnowledgeChunk[] = [
   },
   {
     "id": "synapse-ai-tutor:frequently-asked-questions-4",
-    "title": "Synapse AI Tutor — Where do BM25 and FAISS fit in?",
-    "text": "FAISS (with BGE-large embeddings) handles meaning-based search. A hybrid retriever adds BM25 keyword search, merges both lists with Reciprocal Rank Fusion, and reranks with a cross-encoder.",
+    "title": "Synapse AI Tutor — Where does FAISS fit in?",
+    "text": "FAISS (with BGE-large embeddings) finds textbook passages by meaning. The knowledge graph expands the question first and helps rank the passages afterwards.",
     "url": "https://github.com/simran-kalkeri/synapse-ai-tutor",
     "tags": [
       "Synapse AI Tutor",
@@ -3665,7 +3764,7 @@ export const docChunks: KnowledgeChunk[] = [
   {
     "id": "synapse-ai-tutor:frequently-asked-questions-11",
     "title": "Synapse AI Tutor — How does streaming work?",
-    "text": "The tutor endpoint streams answers to the client in small batches over Server-Sent Events: answer text in chunks, then sources with book and page, then metadata, then a done signal.",
+    "text": "The tutor endpoint streams answers over Server-Sent Events as the model writes them: answer text token by token, then sources with book and page, then metadata, then a done signal.",
     "url": "https://github.com/simran-kalkeri/synapse-ai-tutor",
     "tags": [
       "Synapse AI Tutor",
@@ -3698,7 +3797,7 @@ export const docChunks: KnowledgeChunk[] = [
   {
     "id": "tourist-guardian:summary",
     "title": "TouristGuardian — Summary",
-    "text": "TouristGuardian is a full-stack tourist safety and incident response system built by a team for Smart India Hackathon (SIH). Tourists register with face verification and get an on-chain ID on a local Ethereum blockchain; their movement is tracked on a live map (simulated IoT updates every 5 seconds), they can raise an SOS, and admins and police see alerts, risk zones and analytics on dashboards. It combines a React web app, a React Native mobile app, a Node/Express + MongoDB backend, a Solidity smart contract, and a small Python ML service for safety scores and anomaly detection.",
+    "text": "TouristGuardian looks out for people travelling in remote places. It follows a trip against its plan, notices when something goes wrong, and gets the right people looking. It has a phone app with an SOS button, a live control room, a trained detector and a blockchain registry that shows if a report was changed. A team first built it for Smart India Hackathon 2025, where the team qualified, and Simran rebuilt it in December 2026.",
     "url": "https://github.com/simran-kalkeri/tourist-guardian",
     "tags": [
       "TouristGuardian",
@@ -3720,7 +3819,7 @@ export const docChunks: KnowledgeChunk[] = [
   {
     "id": "tourist-guardian:the-problem",
     "title": "TouristGuardian — The problem",
-    "text": "TouristGuardian addresses tourist safety in remote or unfamiliar areas, with seed locations in Northeast India such as Kaziranga, Tawang and Kohima. When a tourist goes missing or gets into trouble, authorities often lack a verified identity, a last known location and a quick way to raise and track an incident. The project tries to put identity, live location, geofenced risk zones, SOS handling and incident reports in one system, with identity records stored on a blockchain so they are tamper-evident.",
+    "text": "TouristGuardian addresses safety in remote areas, and is set in North-East India. A traveller can get lost, be hurt, be taken away or go quiet, and it can take a long time before anyone notices. When they do, the authorities may not know who the person is or where they were last seen.",
     "url": "https://github.com/simran-kalkeri/tourist-guardian",
     "tags": [
       "TouristGuardian",
@@ -3731,7 +3830,7 @@ export const docChunks: KnowledgeChunk[] = [
   {
     "id": "tourist-guardian:how-it-works-1",
     "title": "TouristGuardian — How it works",
-    "text": "TouristGuardian handles a tourist's trip in these steps:\n1. The tourist registers in the mobile app (name, Aadhaar or passport, trip dates, emergency contact, itinerary) and completes face verification with a photo; registration is refused without it. The blockchain registration job redacts the raw ID number and emergency contact and carries SHA-256 hashes instead, and the contract stores only a hash of the ID number.\n2. The backend assigns a wallet from a pool and registers the tourist on the TouristRegistry smart contract through a transaction queue with retries.\n3. Location updates arrive every 5 seconds from a server-side IoT simulation (or from the mobile app). Each update is checked against geofenced risk zones (circles or polygons stored in MongoDB); entering a high-risk zone creates a geofence alert.\n4. An anomaly detector flags GPS dropouts, long inactivity, route deviation, speed anomalies and location anomalies, with a severity and confidence.\n5. An SOS can be triggered from the app, by API, or by voice: a browser speech-recognition component listens for words like \"help\", \"emergency\" or \"police\".",
+    "text": "TouristGuardian handles a trip in these steps:\n1. The traveller starts a trip in the phone app with a name, an ID number, an emergency contact, dates and the places they plan to visit.\n2. The phone shares its position once a minute. Without signal it keeps everything and sends it later, with any SOS first.\n3. Walking into a risk zone warns the traveller and, for moderate and high risk zones, the control room.\n4. Every minute a detector compares the trip with its plan: how long since the last signal, how far off the route, whether the person is moving away, and whether they are standing still where nobody stops. An alarm comes with its reason in words.\n5. The big SOS button puts the person at the top of the control room with their last position and nearest police station. Only staff can close an SOS.\n6. Staff close alerts with a note and write incident reports. Each registration, SOS and report leaves a fingerprint on a blockchain.",
     "url": "https://github.com/simran-kalkeri/tourist-guardian",
     "tags": [
       "TouristGuardian",
@@ -3742,7 +3841,7 @@ export const docChunks: KnowledgeChunk[] = [
   {
     "id": "tourist-guardian:how-it-works-2",
     "title": "TouristGuardian — How it works",
-    "text": "6. Alerts reach the admin and police dashboards in real time over WebSockets. Police can work with electronic FIR (E-FIR) records with statuses from pending to closed, assigned to a police station.\n7. Admins reset SOS states and can delete tourist records after the trip. The mobile app also shows nearby attractions fetched from OpenStreetMap's Overpass API.",
+    "text": "7. When the trip ends, the track, the last position and the emergency contact are deleted.",
     "url": "https://github.com/simran-kalkeri/tourist-guardian",
     "tags": [
       "TouristGuardian",
@@ -3753,7 +3852,7 @@ export const docChunks: KnowledgeChunk[] = [
   {
     "id": "tourist-guardian:architecture",
     "title": "TouristGuardian — Architecture",
-    "text": "TouristGuardian has five parts:\n- frontend/: React with Tailwind and Leaflet. Admin dashboard, police dashboard, analytics (KPIs, density heatmap, SOS timeline), risk zone editor, wallet pool and transaction queue admin pages, a blockchain status banner, voice SOS, and a language selector.\n- mobile/: a React Native app on Expo with registration (camera and gallery for face verification), a map screen and a recommendations screen.\n- backend/: Node/Express with MongoDB (Mongoose). Services for geofencing, anomaly detection, IoT simulation, wallet pool, wallet queue, transaction queue, blockchain status and recommendations; JWT authentication with role checks (admin, police, tourism department); audit middleware for registrations, SOS events and access to personal data; a WebSocket server; and cron cleanup jobs.\n- contracts/ and blockchain/: the Solidity TouristRegistry contract (Solidity ^0.8.19), deployed with Truffle to a local Ganache chain, accessed from the backend with ethers.js.\n- ml/: a Python FastAPI service on a local port with a LightGBM safety-score model and an anomaly detector, trained on synthetic data.",
+    "text": "TouristGuardian has these parts:\n- app/: the phone app, built with Expo and React Native for Android, iOS and the web, in eight languages.\n- web/: the control room, built with React and Leaflet, with a live map, alerts, drawn risk zones and reports.\n- server/: a Node.js and Express API with a WebSocket live feed. Records go to MongoDB, or to a file when no database is set.\n- core/: distances, places, the trip simulator and the detector, shared by the server, the app and the project site.\n- contracts/: the Solidity TouristRegistry contract on an Ethereum chain, reached with ethers.\n- ml/: Python code that trains the LightGBM detector, and a benchmark.",
     "url": "https://github.com/simran-kalkeri/tourist-guardian",
     "tags": [
       "TouristGuardian",
@@ -3764,7 +3863,7 @@ export const docChunks: KnowledgeChunk[] = [
   {
     "id": "tourist-guardian:key-design-decisions",
     "title": "TouristGuardian — Key design decisions",
-    "text": "- TouristGuardian stores tourist identity and SOS state on a blockchain so records are tamper-evident, while keeping bulk and query-heavy data (locations, alerts, zones, E-FIRs) in MongoDB.\n- Only hashes of sensitive fields such as the ID number and emergency contact are stored with the on-chain record, and contract read functions for all tourists are admin-only.\n- A wallet pool and a transaction queue with retries were added so many registrations and SOS events don't fail on nonce clashes or a busy local chain.\n- A local Ganache chain was chosen over a public testnet for speed and zero cost during the hackathon.\n- Movement comes from an IoT simulation because real tracking devices were not available.\n- Face verification is called through a backend proxy so the verification service's key stays on the server.\n- The interface supports English and several Indian languages, including Hindi, Tamil, Punjabi, Telugu, Kannada and Assamese.",
+    "text": "- TouristGuardian keeps no passport or Aadhaar numbers. It stores a salted fingerprint, enough to check a number somebody shows.\n- No names, numbers or positions go on the blockchain, only fingerprints and dates.\n- Only police and admins can see an emergency contact, and every look is logged.\n- The trained model is a small set of trees that runs inside the Node.js server, so no separate Python service is needed.\n- The detector learned from trips in one set of places and is tested in places it had never seen.\n- If the blockchain is unreachable, stamps wait and arrive once it is back.\n- A face check at registration is optional and needs an outside service. Without one, people show as \"not checked\".",
     "url": "https://github.com/simran-kalkeri/tourist-guardian",
     "tags": [
       "TouristGuardian",
@@ -3775,7 +3874,7 @@ export const docChunks: KnowledgeChunk[] = [
   {
     "id": "tourist-guardian:results-and-evaluation",
     "title": "TouristGuardian — Results and evaluation",
-    "text": "TouristGuardian's recorded metrics are for the ML service, trained on synthetic data. The LightGBM safety score model (0-100) reached test RMSE 5.03, MAE 4.00 and R² 0.936. The anomaly detection models (Isolation Forest and One-Class SVM) were set to flag about 10% of records as outliers.\nTouristGuardian's team qualified in the Smart India Hackathon 2025.\nTouristGuardian addressed the Smart India Hackathon 2025 tourism-theme problem of smart tourist safety monitoring and incident response, where a blockchain-based digital ID for tourists was a requirement.",
+    "text": "TouristGuardian's detector was tested on 1,200 simulated trips in places it had never seen, half of them with something going wrong.\n- It noticed 561 of 600 people in trouble, compared with 470 for fixed limits.\n- The typical time to notice was 24 minutes, compared with 55.\n- It raised 24 false alarms on 600 calm trips, compared with 388.\n- Fixed limits were quicker for a vehicle that speeds away: 7 minutes against 17. Somebody hurt was the hardest case, with 111 of 150 noticed.\nThese are simulated trips, not real travellers. The team qualified in the Smart India Hackathon 2025.",
     "url": "https://github.com/simran-kalkeri/tourist-guardian",
     "tags": [
       "TouristGuardian",
@@ -3786,7 +3885,7 @@ export const docChunks: KnowledgeChunk[] = [
   {
     "id": "tourist-guardian:tech-stack",
     "title": "TouristGuardian — Tech stack",
-    "text": "- TouristGuardian's web frontend uses React, Tailwind CSS and Leaflet (maps, heatmaps).\n- Mobile: React Native with Expo (camera, image picker, location, notifications).\n- Backend: Node.js, Express, MongoDB with Mongoose, ws (WebSockets), node-cron, JWT auth, axios.\n- Blockchain: Solidity, Truffle, Ganache, ethers.js.\n- ML: Python, FastAPI, LightGBM, scikit-learn (Isolation Forest, One-Class SVM), pandas, NumPy.\n- External data: OpenStreetMap Overpass API for nearby attractions; an external face verification service.\nTouristGuardian verifies a tourist's identity by sending a live photo from the mobile app to a separate face-verification service through the backend; the service returns a match score, which is compared against a threshold before registration completes.",
+    "text": "- TouristGuardian's control room uses React, Vite and Leaflet.\n- Phone app: React Native with Expo.\n- Server: Node.js, Express, WebSockets, and MongoDB or a file.\n- Blockchain: Solidity, Hardhat and ethers.\n- Detector: LightGBM, trained in Python and run in JavaScript.\n- Places nearby come from OpenStreetMap.",
     "url": "https://github.com/simran-kalkeri/tourist-guardian",
     "tags": [
       "TouristGuardian",
@@ -3797,7 +3896,7 @@ export const docChunks: KnowledgeChunk[] = [
   {
     "id": "tourist-guardian:challenges",
     "title": "TouristGuardian — Challenges",
-    "text": "The hardest part of building TouristGuardian was keeping MongoDB and the blockchain in sync under a high volume of location updates and SOS events, which was solved by re-registering tourists missing on chain and adding a wallet pool and a transaction queue with retries.\n\n- TouristGuardian's README troubleshooting notes describe several problems solved during the build: the admin wallet having 0 ETH when Ganache restarted with different keys, solved by a fixed development mnemonic; \"could not decode result data\" errors when the backend used a stale contract address or ABI after redeploying; and MongoDB duplicate-key errors from old unique indexes, fixed by dropping them on startup.\n- Keeping MongoDB and the chain in sync: a tourist could exist in MongoDB but not on chain, so the backend re-registers them.\n- High transaction volume from frequent location updates and SOS events led to the wallet pool and transaction queue.",
+    "text": "The hardest part of building TouristGuardian was keeping MongoDB and the blockchain in sync under a high volume of location updates and SOS events. The hackathon version solved it by re-registering tourists missing on chain and adding a wallet pool and a transaction queue with retries. The rebuilt version keeps positions off the chain, and stamps that cannot be sent wait and arrive once when the chain is back.",
     "url": "https://github.com/simran-kalkeri/tourist-guardian",
     "tags": [
       "TouristGuardian",
@@ -3808,7 +3907,7 @@ export const docChunks: KnowledgeChunk[] = [
   {
     "id": "tourist-guardian:next-steps",
     "title": "TouristGuardian — Next steps",
-    "text": "TouristGuardian runs on a local development blockchain with simulated location data and ML models trained on synthetic data. Its README roadmap includes on-chain event indexing for analytics and an offline-first mobile client; WebSocket updates, geofencing and JWT role-based access from the same roadmap are already in the project. Further directions include deployment beyond the local chain, real tracking devices, and training the ML models on real-world data.",
+    "text": "TouristGuardian has only been measured on simulated trips, so the natural next step is trying it with real travellers. The five risk zones that come with it are examples and need replacing with official ones before anyone relies on them.",
     "url": "https://github.com/simran-kalkeri/tourist-guardian",
     "tags": [
       "TouristGuardian",
@@ -3819,7 +3918,7 @@ export const docChunks: KnowledgeChunk[] = [
   {
     "id": "tourist-guardian:links",
     "title": "TouristGuardian — Links",
-    "text": "- Repository: https://github.com/simran-kalkeri/tourist-guardian",
+    "text": "- Repository: https://github.com/simran-kalkeri/tourist-guardian\n- Project site: https://simran-kalkeri.github.io/tourist-guardian/",
     "url": "https://github.com/simran-kalkeri/tourist-guardian",
     "tags": [
       "TouristGuardian",
@@ -3830,7 +3929,7 @@ export const docChunks: KnowledgeChunk[] = [
   {
     "id": "tourist-guardian:frequently-asked-questions-1",
     "title": "TouristGuardian — What is TouristGuardian?",
-    "text": "A team project for Smart India Hackathon: a tourist safety system with on-chain tourist IDs, live location tracking, geofenced risk zones, SOS alerts, and admin and police dashboards.",
+    "text": "A safety system for people travelling in remote places: a phone app with an SOS button, a live control room, a detector that notices when a trip goes wrong, and tamper-evident records.",
     "url": "https://github.com/simran-kalkeri/tourist-guardian",
     "tags": [
       "TouristGuardian",
@@ -3841,7 +3940,7 @@ export const docChunks: KnowledgeChunk[] = [
   {
     "id": "tourist-guardian:frequently-asked-questions-2",
     "title": "TouristGuardian — Why use a blockchain?",
-    "text": "To keep tourist identity and SOS records tamper-evident. It runs on a local Ganache chain via a Solidity contract; detailed data lives in MongoDB.",
+    "text": "To show whether an SOS or a report was changed later. Each one leaves a fingerprint on an Ethereum contract, and an edited report stops matching. The hackathon theme also required blockchain.",
     "url": "https://github.com/simran-kalkeri/tourist-guardian",
     "tags": [
       "TouristGuardian",
@@ -3852,7 +3951,7 @@ export const docChunks: KnowledgeChunk[] = [
   {
     "id": "tourist-guardian:frequently-asked-questions-3",
     "title": "TouristGuardian — Is the location tracking real?",
-    "text": "Movement comes from a server-side IoT simulation updating every 5 seconds, and the mobile app can also send locations.",
+    "text": "The phone app shares the phone's real position once a minute. The demo and the benchmark simulate tourist movement with made-up travellers.",
     "url": "https://github.com/simran-kalkeri/tourist-guardian",
     "tags": [
       "TouristGuardian",
@@ -3863,7 +3962,7 @@ export const docChunks: KnowledgeChunk[] = [
   {
     "id": "tourist-guardian:frequently-asked-questions-4",
     "title": "TouristGuardian — How can a tourist raise an SOS?",
-    "text": "From the app, through the API, or by voice: the web app listens for keywords such as \"help\", \"emergency\", \"SOS\" or \"police\".",
+    "text": "With the big SOS button in the phone app. Without signal the SOS is kept, even if the app closes, and is sent first when the signal returns.",
     "url": "https://github.com/simran-kalkeri/tourist-guardian",
     "tags": [
       "TouristGuardian",
@@ -3874,7 +3973,7 @@ export const docChunks: KnowledgeChunk[] = [
   {
     "id": "tourist-guardian:frequently-asked-questions-5",
     "title": "TouristGuardian — What does the ML part do?",
-    "text": "A FastAPI service gives a 0-100 safety score (LightGBM, test R² 0.936 on synthetic data) and flags anomalies like GPS dropouts, inactivity or route deviation.",
+    "text": "A LightGBM model of 120 small trees watches how each trip compares with its plan. In simulated tests it noticed 561 of 600 people in trouble, with 24 false alarms on 600 calm trips.",
     "url": "https://github.com/simran-kalkeri/tourist-guardian",
     "tags": [
       "TouristGuardian",
@@ -3884,8 +3983,8 @@ export const docChunks: KnowledgeChunk[] = [
   },
   {
     "id": "tourist-guardian:frequently-asked-questions-6",
-    "title": "TouristGuardian — Is it deployed?",
-    "text": "It runs locally.",
+    "title": "TouristGuardian — How good or accurate is the TouristGuardian detector?",
+    "text": "On 1,200 simulated trips it noticed 561 of 600 people in trouble, typically within 24 minutes, and raised 24 false alarms on 600 calm trips. Fixed limits noticed 470, typically within 55 minutes, with 388 false alarms.",
     "url": "https://github.com/simran-kalkeri/tourist-guardian",
     "tags": [
       "TouristGuardian",
@@ -3895,8 +3994,41 @@ export const docChunks: KnowledgeChunk[] = [
   },
   {
     "id": "tourist-guardian:frequently-asked-questions-7",
+    "title": "TouristGuardian — What happens to people's data?",
+    "text": "ID numbers are never stored, and the track, last position and emergency contact are deleted when the trip ends.",
+    "url": "https://github.com/simran-kalkeri/tourist-guardian",
+    "tags": [
+      "TouristGuardian",
+      "faq"
+    ],
+    "projectId": "tourist-guardian"
+  },
+  {
+    "id": "tourist-guardian:frequently-asked-questions-8",
+    "title": "TouristGuardian — Is it deployed?",
+    "text": "The project site is live at https://simran-kalkeri.github.io/tourist-guardian/. The full system runs on your own computer with one demo command.",
+    "url": "https://github.com/simran-kalkeri/tourist-guardian",
+    "tags": [
+      "TouristGuardian",
+      "faq"
+    ],
+    "projectId": "tourist-guardian"
+  },
+  {
+    "id": "tourist-guardian:frequently-asked-questions-9",
     "title": "TouristGuardian — Was it built alone?",
-    "text": "No, it was a team project for Smart India Hackathon.",
+    "text": "The first version was a team project for Smart India Hackathon 2025. Simran rebuilt it in December 2026.",
+    "url": "https://github.com/simran-kalkeri/tourist-guardian",
+    "tags": [
+      "TouristGuardian",
+      "faq"
+    ],
+    "projectId": "tourist-guardian"
+  },
+  {
+    "id": "tourist-guardian:frequently-asked-questions-10",
+    "title": "TouristGuardian — What changed in the rebuild?",
+    "text": "The detector is now trained and tested against fixed limits, the app works without signal, personal data is kept to a minimum, and the server is tested against a real private blockchain. The voice SOS and the separate Python service from the hackathon version were removed.",
     "url": "https://github.com/simran-kalkeri/tourist-guardian",
     "tags": [
       "TouristGuardian",
@@ -3907,7 +4039,7 @@ export const docChunks: KnowledgeChunk[] = [
   {
     "id": "verdantia:summary",
     "title": "Verdantia — Summary",
-    "text": "Verdantia is a static website for Simran's Design and Analysis of Algorithms (DAA) course project at KLE Technological University. The project plans a fictional smart city, Verdantia, near the Malaprabha river, designs its railway network, and uses classic algorithms and data structures to solve the network's problems: supply-chain routing, fare calculation, security, route planning, train scheduling and a lost-and-found system. The site presents the city blueprint, the business cases, a budget, links to the UN Sustainable Development Goals, a complexity analysis and reflections.",
+    "text": "Verdantia is the website of a four-person Design and Analysis of Algorithms (DAA) course project at KLE Technological University, which Simran was part of. The project plans a fictional smart city, Verdantia, near the Malaprabha river, designs its railway network, and uses classic algorithms and data structures to solve the network's problems: supply-chain routing, fare calculation, security, route planning, train scheduling and a lost-and-found system. The home page is a playable 3D model of the city that grows out of the team's hand-drawn plan. The other pages present the city blueprint, the business cases, a budget, links to the UN Sustainable Development Goals, a complexity analysis and reflections.",
     "url": "https://github.com/simran-kalkeri/verdantia",
     "tags": [
       "Verdantia",
@@ -3918,7 +4050,7 @@ export const docChunks: KnowledgeChunk[] = [
   {
     "id": "verdantia:why-simran-built-it",
     "title": "Verdantia — Why Simran built it",
-    "text": "Simran built Verdantia for her Design and Analysis of Algorithms course at KLE Technological University. The course objectives it covers are algorithm analysis, optimised problem solving and practical application: the project takes classic algorithms and applies them to the planning problems of a city railway network.",
+    "text": "Simran worked on Verdantia with Rishi P Kulkarni, Amaanali Doddamani and Sparsh S Naik for their Design and Analysis of Algorithms course at KLE Technological University. The course objectives it covers are algorithm analysis, optimised problem solving and practical application: the project takes classic algorithms and applies them to the planning problems of a city railway network.",
     "url": "https://github.com/simran-kalkeri/verdantia",
     "tags": [
       "Verdantia",
@@ -3940,7 +4072,7 @@ export const docChunks: KnowledgeChunk[] = [
   {
     "id": "verdantia:how-it-works-1",
     "title": "Verdantia — How it works",
-    "text": "The Verdantia website has eight pages that share a navigation bar:\n1. Home: the course objectives and course details.\n2. Course Project: the problem statement, causes of the railway problems, the AHP evaluation method, the selected cases, brainstormed ideas and reference links.\n3. Business Case Studies: the six business cases and the algorithm planned for each.\n4. SDG: links to SDG 9 (Industry, Innovation and Infrastructure), SDG 11 (Sustainable Cities) and SDG 13 (Climate Action).\n5. Budget: a city overview, jobs, population, revenue model, sustainability measures and the sector budget.\n6. Technical Aspects: the time and space complexity of each algorithm, plus scalability and performance notes.\n7. Blueprint (linked from Home): the city plan and railway network maps, and a 27 × 27 station distance matrix in kilometres, taken from a hand-drawn railway network with numbered stations and the distances between them.\n8. Reflections: theory and course-project reflections and future improvements.\n\nVerdantia's Technical Aspects page gives the complexity of each algorithm used:\n- Dijkstra's: O(V²) time with an adjacency matrix, O((V+E) log V) with a min-heap; O(V+E) space.",
+    "text": "Verdantia's home page lets you try the ideas:\n- The city: tap any of the 27 stations and the train finds the shortest way there with Dijkstra's algorithm.\n- Lay the track: Prim's algorithm starts at station 1 and keeps adding the shortest link to somewhere new, choosing among 351 possible pairs of stations. It gives back the network the team drew: 26 links and 69 km.\n- Departures: sort a board by time or by distance. The times are samples.\n- Lockers: a name is hashed to a number that picks one of 12 lockers, so the same name always opens the same locker.\n- Lost and found: a brute-force search slides a word along the text and checks every place it could fit.\n- Budget: the city budget drawn as a skyline, where each window is ₹100 crore.\n\nThe Verdantia website has eight pages; the original course pages are linked from the home page's footer:\n1. Home: the city model, the railway cases as things to try, and the budget.",
     "url": "https://github.com/simran-kalkeri/verdantia",
     "tags": [
       "Verdantia",
@@ -3951,7 +4083,18 @@ export const docChunks: KnowledgeChunk[] = [
   {
     "id": "verdantia:how-it-works-2",
     "title": "Verdantia — How it works",
-    "text": "- Hash tables: O(1) average and O(n) worst-case time; O(n) space.\n- Kruskal's: O(E log V) time; O(E+V) space.\n- Prim's: O((V+E) log V) time; O(V+E) space.\n- Sorting: O(n log n) time; O(n) space for merge sort and O(log n) for quick sort.\n- Brute-force string search: O(nm) time; O(1) space.\n\nVerdantia's Budget page proposes a city budget of ₹78,300 crore a year, rising 2% each year, for an initial population of about 20 lakh. The largest items are residential (₹25,000 crore), education, sports, arts and culture (₹21,000 crore), health (₹10,000 crore) and public transport (₹7,000 crore).",
+    "text": "2. Course Project: the problem statement, causes of the railway problems, the AHP evaluation method, the selected cases, brainstormed ideas and reference links.\n3. Business Case Studies: the six business cases and the algorithm planned for each.\n4. SDG: links to SDG 9 (Industry, Innovation and Infrastructure), SDG 11 (Sustainable Cities) and SDG 13 (Climate Action).\n5. Budget: a city overview, jobs, population, revenue model, sustainability measures and the sector budget.\n6. Technical Aspects: the time and space complexity of each algorithm, plus scalability and performance notes.\n7. Blueprint: the city plan and railway network maps, and a 27 × 27 station distance matrix in kilometres, taken from a hand-drawn railway network with numbered stations and the distances between them.\n8. Reflections: theory and course-project reflections and future improvements.\n\nVerdantia's Technical Aspects page gives the complexity of each algorithm used:\n- Dijkstra's: O(V²) time with an adjacency matrix, O((V+E) log V) with a min-heap; O(V+E) space.\n- Hash tables: O(1) average and O(n) worst-case time; O(n) space.\n- Kruskal's: O(E log V) time; O(E+V) space.",
+    "url": "https://github.com/simran-kalkeri/verdantia",
+    "tags": [
+      "Verdantia",
+      "How it works"
+    ],
+    "projectId": "verdantia"
+  },
+  {
+    "id": "verdantia:how-it-works-3",
+    "title": "Verdantia — How it works",
+    "text": "- Prim's: O((V+E) log V) time; O(V+E) space.\n- Sorting: O(n log n) time; O(n) space for merge sort and O(log n) for quick sort.\n- Brute-force string search: O(nm) time; O(1) space.\n\nVerdantia's Budget page proposes a city budget of ₹78,300 crore a year, rising 2% each year, for an initial population of about 20 lakh. The largest items are residential (₹25,000 crore), education, sports, arts and culture (₹21,000 crore), health (₹10,000 crore) and public transport (₹7,000 crore).",
     "url": "https://github.com/simran-kalkeri/verdantia",
     "tags": [
       "Verdantia",
@@ -3962,7 +4105,7 @@ export const docChunks: KnowledgeChunk[] = [
   {
     "id": "verdantia:architecture",
     "title": "Verdantia — Architecture",
-    "text": "Verdantia is a static site with no backend or database. Each page is one HTML file with its own CSS file (for example index.html with index.css, blueprint.html with blueprint.css). A small vanilla JavaScript snippet toggles the mobile navigation menu. A GitHub Actions workflow (.github/workflows/static.yml) uploads the repository as a GitHub Pages artifact and deploys it on every push to main, and it can also be run by hand.",
+    "text": "Verdantia is a static site with no backend or database. The home page keeps its code in assets/: plan.js holds the station positions, distances, Dijkstra and Prim, city.js draws the 3D city with Three.js, and app.js runs the rest. Each course page is one HTML file, most with their own CSS file (for example blueprint.html with blueprint.css). A GitHub Actions workflow (.github/workflows/static.yml) uploads the repository as a GitHub Pages artifact and deploys it on every push to main, and it can also be run by hand.",
     "url": "https://github.com/simran-kalkeri/verdantia",
     "tags": [
       "Verdantia",
@@ -3984,7 +4127,7 @@ export const docChunks: KnowledgeChunk[] = [
   {
     "id": "verdantia:tech-stack",
     "title": "Verdantia — Tech stack",
-    "text": "- HTML5 and CSS3: the Verdantia pages, with one stylesheet per page.\n- Vanilla JavaScript: the mobile navigation toggle.\n- Typed.js: typing animation.\n- Font Awesome, Feather Icons and Google Fonts (Poppins): icons and typography.\n- GitHub Actions and GitHub Pages: automatic deployment.",
+    "text": "- HTML5 and CSS3: the Verdantia pages.\n- Vanilla JavaScript: the algorithms and everything you can try on the home page.\n- Three.js: the 3D city on the home page.\n- Typed.js: typing animation.\n- Font Awesome, Feather Icons and Google Fonts (Poppins): icons and typography.\n- GitHub Actions and GitHub Pages: automatic deployment.",
     "url": "https://github.com/simran-kalkeri/verdantia",
     "tags": [
       "Verdantia",
@@ -4006,7 +4149,7 @@ export const docChunks: KnowledgeChunk[] = [
   {
     "id": "verdantia:links",
     "title": "Verdantia — Links",
-    "text": "- Repository: https://github.com/simran-kalkeri/verdantia",
+    "text": "- Website: https://simran-kalkeri.github.io/verdantia/\n- Repository: https://github.com/simran-kalkeri/verdantia\n- Team site: https://geeky-rish.github.io/proj-verdantia.github.io/",
     "url": "https://github.com/simran-kalkeri/verdantia",
     "tags": [
       "Verdantia",
@@ -4017,7 +4160,7 @@ export const docChunks: KnowledgeChunk[] = [
   {
     "id": "verdantia:frequently-asked-questions-1",
     "title": "Verdantia — What is Verdantia?",
-    "text": "A static website for Simran's Design and Analysis of Algorithms course project at KLE Technological University, about planning the railway network of a fictional smart city near the Malaprabha river.",
+    "text": "A website for a four-person Design and Analysis of Algorithms course project at KLE Technological University, about planning the railway network of a fictional smart city near the Malaprabha river.",
     "url": "https://github.com/simran-kalkeri/verdantia",
     "tags": [
       "Verdantia",
@@ -4061,7 +4204,7 @@ export const docChunks: KnowledgeChunk[] = [
   {
     "id": "verdantia:frequently-asked-questions-5",
     "title": "Verdantia — How big is Verdantia's railway network?",
-    "text": "The blueprint has 27 stations, with a 27 × 27 distance matrix in kilometres.",
+    "text": "It has 27 stations joined by 26 links and 69 km of track, with a 27 × 27 distance matrix in kilometres.",
     "url": "https://github.com/simran-kalkeri/verdantia",
     "tags": [
       "Verdantia",
@@ -4071,6 +4214,39 @@ export const docChunks: KnowledgeChunk[] = [
   },
   {
     "id": "verdantia:frequently-asked-questions-6",
+    "title": "Verdantia — Was Verdantia a team project?",
+    "text": "Yes, a team of four: Simran Kalkeri, Rishi P Kulkarni, Amaanali Doddamani and Sparsh S Naik.",
+    "url": "https://github.com/simran-kalkeri/verdantia",
+    "tags": [
+      "Verdantia",
+      "faq"
+    ],
+    "projectId": "verdantia"
+  },
+  {
+    "id": "verdantia:frequently-asked-questions-7",
+    "title": "Verdantia — What can I try on the Verdantia website?",
+    "text": "Tap a station to see the shortest route, lay the metro with Prim's algorithm, sort a departure board, find the locker for a name, search the lost and found, and explore the budget as a skyline.",
+    "url": "https://github.com/simran-kalkeri/verdantia",
+    "tags": [
+      "Verdantia",
+      "faq"
+    ],
+    "projectId": "verdantia"
+  },
+  {
+    "id": "verdantia:frequently-asked-questions-8",
+    "title": "Verdantia — Is Verdantia a real city?",
+    "text": "No, it is a made-up city that the team planned for their course.",
+    "url": "https://github.com/simran-kalkeri/verdantia",
+    "tags": [
+      "Verdantia",
+      "faq"
+    ],
+    "projectId": "verdantia"
+  },
+  {
+    "id": "verdantia:frequently-asked-questions-9",
     "title": "Verdantia — How is Verdantia deployed?",
     "text": "As a static site on GitHub Pages, deployed by a GitHub Actions workflow on every push to main.",
     "url": "https://github.com/simran-kalkeri/verdantia",
@@ -4457,7 +4633,7 @@ export const docChunks: KnowledgeChunk[] = [
   {
     "id": "youth-competency-graph:why-simran-built-it",
     "title": "Youth Competency Graph — Why Simran built it",
-    "text": "Youth Competency Graph was built as a team project that included Simran.\nYouth Competency Graph shows how a graph of skill dependencies can turn \"what should I learn next?\" into a concrete, ordered learning path towards a target role, instead of a flat checklist of skills.",
+    "text": "Youth Competency Graph was built as a team project by Rishi P Kulkarni (geeky-rish, who created it), Simran Kalkeri, Amaanali Doddamani and Sparsh S Naik.\nYouth Competency Graph shows how a graph of skill dependencies can turn \"what should I learn next?\" into a concrete, ordered learning path towards a target role, instead of a flat checklist of skills.",
     "url": "https://github.com/simran-kalkeri/Youth-Competency-Graph",
     "tags": [
       "Youth Competency Graph",
@@ -4477,9 +4653,20 @@ export const docChunks: KnowledgeChunk[] = [
     "projectId": "youth-competency-graph"
   },
   {
-    "id": "youth-competency-graph:how-it-works",
+    "id": "youth-competency-graph:how-it-works-1",
     "title": "Youth Competency Graph — How it works",
-    "text": "Youth Competency Graph works like this:\n- Intelligent skill mapping: skill dependencies are stored as a directed graph (DAG), and a topological sort produces the order of the learning path.\n- Role readiness tracker: the platform shows a live percentage of readiness for the user's target role based on the skills they have acquired.\n- Interactive dashboard: analytics showing aptitude scores, skill progress and career insights, with the skill graph drawn as an interactive diagram.\n- Psychometric assessment: a cognitive test module (numerical, verbal, abstract and more) with immediate graphical feedback.\n- Smart recommendations: algorithmic suggestions for learning resources based on each user's skill gaps.\n- Authentication: sign-up and login with JWT, bcrypt password hashing and email OTP verification.",
+    "text": "Youth Competency Graph works like this:\n- Intelligent skill mapping: skill dependencies are stored as a directed graph (DAG), and a topological sort produces the order of the learning path.\n- Role readiness tracker: the platform shows a live percentage of readiness for the user's target role based on the skills they have acquired.\n- Interactive dashboard: analytics showing aptitude scores, skill progress and career insights, with the skill graph drawn as an interactive diagram.\n- Psychometric assessment: a cognitive test module (numerical, verbal, abstract and more) with immediate graphical feedback.\n- Smart recommendations: algorithmic suggestions for learning resources based on each user's skill gaps.\n\nYouth Competency Graph uses small, readable rules rather than a black box:\n- Role readiness = mastered required skills ÷ required skills × 100. Optional skills do not change the score.\n- Next-best skill priority = 10 × the number of target roles that need it − 2 × its difficulty, plus 20 if its prerequisites are already mastered. So skills you are ready to learn jump the queue and harder skills sink a little.",
+    "url": "https://github.com/simran-kalkeri/Youth-Competency-Graph",
+    "tags": [
+      "Youth Competency Graph",
+      "How it works"
+    ],
+    "projectId": "youth-competency-graph"
+  },
+  {
+    "id": "youth-competency-graph:how-it-works-2",
+    "title": "Youth Competency Graph — How it works",
+    "text": "- Resources for a missing skill are ranked by 10 × the skills they cover, plus bonuses when the difficulty fits and for docs or courses, minus 10 when an advanced resource is offered to a beginner.\n- The psychometric suite has a 40-question bank across six sections: numerical, verbal, logical and abstract reasoning, situational judgement, and spatial or mechanical reasoning.\n- Authentication: sign-up and login with JWT, bcrypt password hashing and email OTP verification.",
     "url": "https://github.com/simran-kalkeri/Youth-Competency-Graph",
     "tags": [
       "Youth Competency Graph",
@@ -4512,7 +4699,7 @@ export const docChunks: KnowledgeChunk[] = [
   {
     "id": "youth-competency-graph:links",
     "title": "Youth Competency Graph — Links",
-    "text": "- Repository: https://github.com/simran-kalkeri/Youth-Competency-Graph",
+    "text": "- Website: https://sparshsunilnaik.github.io/Youth-Competency-Graph/ (made by teammate Sparsh S Naik; you can explore the graph, see the rules work live and try a six-question aptitude sample, all in the browser)\n- Repository: https://github.com/simran-kalkeri/Youth-Competency-Graph\n- Team's original repository: https://github.com/geeky-rish/Youth-Competency-Graph",
     "url": "https://github.com/simran-kalkeri/Youth-Competency-Graph",
     "tags": [
       "Youth Competency Graph",
@@ -4523,7 +4710,7 @@ export const docChunks: KnowledgeChunk[] = [
   {
     "id": "youth-competency-graph:frequently-asked-questions-1",
     "title": "Youth Competency Graph — How does Youth Competency Graph decide the learning path?",
-    "text": "It stores skill dependencies as a directed acyclic graph and topologically sorts it, so prerequisite skills always come before the skills that depend on them.",
+    "text": "It stores skill dependencies as a directed acyclic graph and topologically sorts it, so prerequisite skills always come before the skills that depend on them. Separately, the dashboard's Next best skill list ranks missing skills by priority: 10 × the number of target roles that need the skill − 2 × its difficulty, plus 20 if its prerequisites are already mastered.",
     "url": "https://github.com/simran-kalkeri/Youth-Competency-Graph",
     "tags": [
       "Youth Competency Graph",
@@ -4546,6 +4733,28 @@ export const docChunks: KnowledgeChunk[] = [
     "id": "youth-competency-graph:frequently-asked-questions-3",
     "title": "Youth Competency Graph — How is the skill graph shown?",
     "text": "As an interactive diagram drawn with React Flow and laid out automatically with Dagre.js.",
+    "url": "https://github.com/simran-kalkeri/Youth-Competency-Graph",
+    "tags": [
+      "Youth Competency Graph",
+      "faq"
+    ],
+    "projectId": "youth-competency-graph"
+  },
+  {
+    "id": "youth-competency-graph:frequently-asked-questions-4",
+    "title": "Youth Competency Graph — Does Youth Competency Graph have a website or demo?",
+    "text": "Yes. Teammate Sparsh S Naik made a project website at https://sparshsunilnaik.github.io/Youth-Competency-Graph/ where you can explore the competency graph, watch the priority rules recalculate and try a six-question aptitude sample. It runs in the browser, with no sign-in.",
+    "url": "https://github.com/simran-kalkeri/Youth-Competency-Graph",
+    "tags": [
+      "Youth Competency Graph",
+      "faq"
+    ],
+    "projectId": "youth-competency-graph"
+  },
+  {
+    "id": "youth-competency-graph:frequently-asked-questions-5",
+    "title": "Youth Competency Graph — Who built Youth Competency Graph?",
+    "text": "A team of four: Rishi P Kulkarni, who created the project, Simran Kalkeri, Amaanali Doddamani and Sparsh S Naik.",
     "url": "https://github.com/simran-kalkeri/Youth-Competency-Graph",
     "tags": [
       "Youth Competency Graph",

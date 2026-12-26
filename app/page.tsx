@@ -1,291 +1,208 @@
 "use client";
+// The portfolio as a reading room. Projects are books on two shelves; pulling one out opens it.
+// An open book is also an address (?project=<slug>), so every project can be linked to.
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
-import { ArrowUpRight, Check, Moon, Sun, CodeXml, Copy, Mail, MessageCircle, Play, Send, X } from "lucide-react";
-import { trackStyle, flows, Thread, type ChatResponse, type Message } from "../components/shared";
-import { HeroScene, HeroCritters } from "../components/landing/hero-scene";
-import { ProjectShelf } from "../components/landing/project-shelf";
-import ProjectPage from "../components/project/project-page";
-import { currentProjectSlug } from "../components/project/nav";
-import { initPixelTheme, setThemeMode, currentMode, type ThemeMode } from "../lib/pixel-theme";
-import { profile, skillGroups, repositoryUrl, sourceUrl, type MinorProject, type Project } from "../lib/portfolio-data";
+import { books, booksUsing, shelves, type Book } from "../lib/books";
+import { bySlug } from "../lib/project-catalog";
+import { profile, skillGroups } from "../lib/portfolio-data";
+import { readingList } from "../lib/reading-list";
+import { createReader, spineMarkup, type Reader } from "../components/library/reader";
+import { Cat, Clock, Lamp, Pictures, Plant, Tea, useLamp, Window } from "../components/library/room";
+import { Librarian } from "../components/library/librarian";
+import { BELL } from "../components/library/room-art";
 
+const PHONE = "(max-width: 760px)";
+const usePhone = () => useSyncExternalStore((notify) => { const m = matchMedia(PHONE); m.addEventListener("change", notify); return () => m.removeEventListener("change", notify); }, () => matchMedia(PHONE).matches, () => false);
+const slugInAddress = () => { const s = new URLSearchParams(location.search).get("project"); return s ? bySlug(s)?.slug ?? null : null; };
 
-const suggestions = ["What do you build?", "Show me AI projects", "How does the smart helmet work?", "What's your tech stack?"];
-const sectionTeasers = {
-  about: "What technologies do you use?",
-  work: "How does the smart helmet work?",
-  contact: "What have you built with AI?",
-};
-const welcome ="Hi! I'm Simran's project guide. Ask me about her data pipelines, AI agents or the hardware she's wired up, and I'll answer from her project notes.";
+/** Milestones for the date slip, oldest first. */
+const DATES: [when: string, what: string][] = [
+  ["2023", "Starts Computer Science, specialising in AI, at KLE Technological University"],
+  ["Jun 2025", "Software engineering intern at KnitSpace, building product search and recommendations"],
+  ["2025", "17th in the world at the WiDS Datathon, among more than 1,000 teams"],
+  ["2025", "Qualifies in the Smart India Hackathon with TouristGuardian"],
+  ["2026", "Best Paper award at ComSIA, for reinforcement learning in dynamic pricing"],
+  ["2026", "Lead organiser and technical lead of the Ignitrix Hackathon"],
+  ["2026", "Selected for the Amazon ML Summer School"],
+  ["Mid 2026", "Project intern at Havells"],
+  ["Aug 2027", "Graduates"],
+];
 
-/* Brand marks (Simple Icons paths); lucide has no brand icons. */
-function GitHubMark() {
-  return <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="currentColor"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12" /></svg>;
-}
-function LinkedInMark() {
-  return <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 1 1 0-4.125 2.062 2.062 0 0 1 0 4.125zM7.119 20.452H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z" /></svg>;
-}
+const HEIGHTS = [326, 306, 340, 314, 334, 298, 320, 344, 308, 330];
+type Group = { label: string; books: Book[] };
+/** Phones get four books to a shelf. */
+const phoneShelves: Group[][] = shelves.flat().flatMap((g) => {
+  const rows: Group[][] = [];
+  for (let i = 0; i < g.books.length; i += 4) rows.push([{ label: g.label + (i ? ", continued" : ""), books: g.books.slice(i, i + 4) }]);
+  return rows;
+});
+const heightOf = new Map(shelves.flat().flatMap((g) => g.books).map((b, i) => [b.slug, HEIGHTS[i % HEIGHTS.length]]));
 
-/** A browser-style frame for each project's workflow demo. Shows the workflow steps until a video is added. */
-function DemoFrame({ project }: { project: Project }) {
-  const { tone, Icon } = trackStyle[project.track];
-  const [reduce] = useState(() => typeof window !== "undefined" && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
-  return <div className={"demo-frame tone-" + tone}>
-    <div className="frame-bar" aria-hidden="true"><i /><i /><i /><span>{project.title}</span></div>
-    {project.video
-      ? <video src={project.video} muted loop playsInline autoPlay={!reduce} controls={reduce} aria-label={"Workflow demo of " + project.title} />
-      : <div className="frame-placeholder">
-        <Icon className="frame-icon" size={34} strokeWidth={1.5} aria-hidden="true" />
-        <ol className="frame-flow" aria-label={project.title + " workflow"}>{flows[project.visual].map(s => <li key={s}><span>{s}</span></li>)}</ol>
-        <span className="frame-note"><Play size={13} aria-hidden="true" />Workflow demo coming soon</span>
-      </div>}
-  </div>;
-}
-
-
-function onAddressChange(notify: () => void) {
-  addEventListener("popstate", notify); addEventListener("app-navigate", notify);
-  return () => { removeEventListener("popstate", notify); removeEventListener("app-navigate", notify); };
+function Spine({ book, phone, last, picked, onOpen, onPoint }: { book: Book; phone: boolean; last: boolean; picked: string[] | null; onOpen: (b: Book, el: HTMLElement) => void; onPoint: (b: Book | null) => void }) {
+  const k = phone ? .78 : 1, height = Math.round(heightOf.get(book.slug)! * k), width = Math.round((60 + Math.min(1, book.words / 3000) * 40) * k * (phone ? .86 : 1));
+  const state = !picked ? "" : picked.includes(book.slug) ? " picked" : " faded";
+  return <button type="button" className={"spine" + (last ? " lean" : "") + state} data-slug={book.slug} style={{ width, height }} aria-label={`Open ${book.title}: ${book.short}`}
+    onClick={(e) => onOpen(book, e.currentTarget)} onMouseEnter={() => onPoint(book)} onFocus={() => onPoint(book)} onMouseLeave={() => onPoint(null)} onBlur={() => onPoint(null)}
+    dangerouslySetInnerHTML={{ __html: spineMarkup(book, height) }} />;
 }
 
-/** Shows a project's page when the address has ?project=<slug>, the home page otherwise. */
-export default function Portfolio() {
-  // The server has no address to read, so it renders the home page; the client switches on hydration.
-  const slug = useSyncExternalStore(onAddressChange, currentProjectSlug, () => null);
-  return slug ? <ProjectPage key={slug} slug={slug} /> : <Home />;
+function Shelf({ groups, phone, before, after, ...rest }: { groups: Group[]; phone: boolean; before?: React.ReactNode; after?: React.ReactNode; picked: string[] | null; onOpen: (b: Book, el: HTMLElement) => void }) {
+  const [pointed, setPointed] = useState<Book | null>(null);
+  return <section className={"bay row" + (pointed ? " hov" : "")} aria-label={groups.map((g) => g.label).join(" and ")}>
+    <div className="stand">
+      {before && <div className="fill">{before}</div>}
+      {groups.map((g) => <div className="group" key={g.label}>
+        {g.books.map((b, i) => <Spine key={b.slug} book={b} phone={phone} last={i === g.books.length - 1 && g.books.length > 3} onPoint={setPointed} {...rest} />)}
+        <h2 className="lb">{g.label}</h2>
+      </div>)}
+      {after && <div className="fill">{after}</div>}
+    </div>
+    <div className="plank"><span className="say" aria-hidden="true">{pointed?.short}</span></div>
+  </section>;
 }
 
-function Home() {
-  const [selected, setSelected] = useState<Project | MinorProject | null>(null);
-  const [panelOpen, setPanelOpen] = useState(false);
-  const [greeted, setGreeted] = useState(false);
-  const [question, setQuestion] = useState("");
-  const [loading, setLoading] = useState(false);
-  const [messages, setMessages] = useState<Message[]>([]);
-  const dialog = useRef<HTMLDialogElement>(null);
-  const hero = useRef<HTMLElement>(null);
-  const panelEnd = useRef<HTMLDivElement>(null);
-  const panelInput = useRef<HTMLTextAreaElement>(null);
-  const launcher = useRef<HTMLButtonElement>(null);
-  const busy = useRef(false);
-  const lastTrigger = useRef<HTMLElement | null>(null);
+function Shelves({ phone, ...rest }: { phone: boolean; picked: string[] | null; onOpen: (b: Book, el: HTMLElement) => void }) {
+  if (!phone) return <>
+    <Shelf groups={shelves[0]} phone={false} after={<><Window /><Tea /></>} {...rest} />
+    <Shelf groups={shelves[1]} phone={false} before={<><Clock /><Plant /><Cat /></>} {...rest} />
+  </>;
+  // Shelves that aren't full get something to look at.
+  const things = [<><Window /><Tea /></>, <Plant key="p" />, <Cat key="c" />, <Clock key="t" />];
+  const short = phoneShelves.filter((r) => r[0].books.length < 4);
+  return <>{phoneShelves.map((r) => <Shelf key={r[0].label} groups={r} phone after={r[0].books.length < 4 ? things[short.indexOf(r) % things.length] : undefined} {...rest} />)}</>;
+}
+
+/** Skills as a card catalogue. Picking one pulls out the books that use it. */
+const skillBooks = new Map(skillGroups.flatMap((g) => g.skills).map((s) => [s, booksUsing(s)]));
+function Catalogue({ skill, onPick }: { skill: string | null; onPick: (s: string) => void }) {
+  return <section className="bay catalogue" id="skills" aria-labelledby="skills-title">
+    <h2 id="skills-title">Card catalogue</h2>
+    <div className="cabinet">{skillGroups.map((g) => <div className="drawer" key={g.title}>
+      <div className="card"><h3>{g.title}</h3><ul>{g.skills.map((s) => <li key={s}>{skillBooks.get(s)!.length
+        ? <button type="button" aria-pressed={skill === s} onClick={() => onPick(s)}>{s}</button> : <span>{s}</span>}</li>)}</ul></div>
+      <i className="pull" aria-hidden="true" />
+    </div>)}</div>
+    <div className="plank"><span>Pick a skill to find the books that use it</span></div>
+  </section>;
+}
+
+const CLOTHS = [["#5b3620", "#fbeed3"], ["#1d6148", "#f5b324"], ["#f5b324", "#1f1730"], ["#641f4b", "#fbeed3"], ["#e4452b", "#fbeed3"], ["#fbeed3", "#1d6148"], ["#1f1730", "#f5b324"]];
+const BLANKS = [[46, 220], [58, 200], [40, 232], [66, 210], [50, 224], [44, 196], [60, 228]];
+function ReadingShelf() {
+  return <section className="bay reading" id="reading" aria-labelledby="reading-title">
+    <h2 className="wall" id="reading-title">What I read</h2>
+    <div className="stand">{readingList.length
+      ? <ul className="favourites">{readingList.map((b, i) => { const [c, f] = CLOTHS[i % CLOTHS.length]; return <li key={b.title} style={{ background: c, color: f, height: 196 + (i * 17) % 40 }}><b>{b.title}</b><span>{b.author}</span></li>; })}</ul>
+      : <div className="blanks" aria-hidden="true">{BLANKS.map(([w, h], i) => <i key={i} style={{ width: w, height: h }} />)}</div>}</div>
+    <div className="plank"><span>{readingList.length ? "Favourites, in no particular order" : "This shelf is still being filled"}</span></div>
+    <Pictures />
+  </section>;
+}
+
+function LibraryCard() {
   const [copied, setCopied] = useState(false);
-  // Pixel theme: light = Forest Quest, dark = Matrix. The boot script in <head> already picked the mode.
-  useEffect(() => { initPixelTheme(); }, []);
-  function toggleMode() {
-    const next: ThemeMode = currentMode() === "dark" ? "light" : "dark";
-    setThemeMode(next);
-  }
-  async function copyEmail() {
+  async function copy() {
     try { await navigator.clipboard.writeText(profile.email); setCopied(true); setTimeout(() => setCopied(false), 2000); }
-    catch { window.location.href = "mailto:" + profile.email; }
+    catch { location.href = "mailto:" + profile.email; }
   }
-  const [teaser, setTeaser] = useState(sectionTeasers.about);
-  const [teaserDismissed, setTeaserDismissed] = useState(false);
+  return <article className="lcard" id="contact">
+    <h2>Library card</h2><p className="nm">{profile.name}</p>
+    <dl>
+      <div><dt>Email</dt><dd><a href={"mailto:" + profile.email}>{profile.email}</a> <button type="button" onClick={copy}>{copied ? "Copied" : "Copy"}</button></dd></div>
+      <div><dt>LinkedIn</dt><dd><a href={profile.linkedin} target="_blank" rel="noreferrer">simran-kalkeri</a></dd></div>
+      <div><dt>GitHub</dt><dd><a href={profile.github} target="_blank" rel="noreferrer">simran-kalkeri</a></dd></div>
+    </dl>
+    <span className="sr-only" role="status">{copied ? "Email address copied" : ""}</span>
+  </article>;
+}
 
-  // The launcher's speech bubble suggests a question that fits whatever section is on screen.
+export default function Portfolio() {
+  const phone = usePhone(), night = useLamp();
+  const [reading, setReading] = useState<Book | null>(null);
+  const [asking, setAsking] = useState(false);
+  const [skill, setSkill] = useState<string | null>(null);
+  const room = useRef<HTMLDivElement>(null), desk = useRef<HTMLDivElement>(null), prev = useRef<HTMLButtonElement>(null), next = useRef<HTMLButtonElement>(null);
+  const bell = useRef<HTMLButtonElement>(null), askBook = useRef<HTMLButtonElement>(null), reader = useRef<Reader | null>(null), askingNow = useRef(false);
+  useEffect(() => { askingNow.current = asking; }, [asking]);
+
   useEffect(() => {
-    if (!window.IntersectionObserver) return;
-    const io = new IntersectionObserver(entries => {
-      for (const e of entries) if (e.isIntersecting) setTeaser(sectionTeasers[e.target.id as keyof typeof sectionTeasers]);
-    }, { rootMargin: "-45% 0px -45% 0px" });
-    Object.keys(sectionTeasers).forEach(id => { const el = document.getElementById(id); if (el) io.observe(el); });
-    return () => io.disconnect();
+    const title = document.title;
+    const r = createReader({ desk: desk.current!, room: room.current!, prev: prev.current!, next: next.current!, blocked: () => askingNow.current,
+      onChange(book) {
+        setReading(book); document.title = book ? `${book.title}, Simran Kalkeri` : title;
+        if (book || slugInAddress() === null) return;
+        // Closing the book leaves its address: step back if opening it added one.
+        setAsking(false);
+        if (history.state?.book) history.back(); else history.replaceState(null, "", location.pathname);
+      } });
+    reader.current = r;
+    const fromAddress = () => {
+      const slug = slugInAddress(), now = r.current();
+      if (!slug) { if (now) { setAsking(false); void r.shut(); } return; }
+      const el = room.current?.querySelector<HTMLElement>(`[data-slug="${slug}"]`), book = books.find((b) => b.slug === slug);
+      if (now || !el || !book) return;
+      el.scrollIntoView({ block: "center", behavior: "instant" }); void r.open(book, el, "scrap");
+    };
+    let alive = true;
+    void document.fonts.ready.then(() => { if (alive) fromAddress(); });
+    addEventListener("popstate", fromAddress);
+    return () => { alive = false; removeEventListener("popstate", fromAddress); r.destroy(); };
   }, []);
 
-  /** Every "ask" entry point opens the chat panel. */
-  function openGuide(prompt?: string) {
-    setTeaserDismissed(true);
-    lastTrigger.current = null;
-    setPanelOpen(true);
-    if (prompt) ask(prompt);
+  function openBook(book: Book, el: HTMLElement) {
+    if (reader.current?.current()) return;
+    history.pushState({ book: book.slug }, "", "?project=" + book.slug); void reader.current?.open(book, el, "scrap");
   }
-
-  // The guide "types" its hello on load.
-  useEffect(() => {
-    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    const t = setTimeout(() => { setMessages([{ id: "welcome", role: "assistant", text: welcome }]); setGreeted(true); }, reduce ? 0 : 1100);
-    return () => clearTimeout(t);
-  }, []);
-
-  useEffect(() => {
-    const behavior = window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth";
-    const box = panelEnd.current?.parentElement;
-    if (box && messages.length > 1) box.scrollTo({ top: box.scrollHeight, behavior });
-  }, [messages, loading, panelOpen]);
-
-  useEffect(() => {
-    if (panelOpen) panelInput.current?.focus();
-    const esc = (e: KeyboardEvent) => { if (e.key === "Escape" && panelOpen && !dialog.current?.open) { setPanelOpen(false); launcher.current?.focus(); } };
-    document.addEventListener("keydown", esc); return () => document.removeEventListener("keydown", esc);
-  }, [panelOpen]);
-
-  useEffect(() => {
-    const d = dialog.current;
-    if (selected && d && !d.open) { lastTrigger.current = document.activeElement as HTMLElement; d.showModal(); document.body.style.overflow = "hidden"; }
-    else if (!selected && d?.open) { d.close(); document.body.style.overflow = ""; lastTrigger.current?.focus(); }
-    return () => { document.body.style.overflow = ""; };
-  }, [selected]);
-
-  async function ask(value: string) {
-    const text = value.trim(); if (!text || busy.current || text.length > 1000) return;
-    busy.current = true; setLoading(true); setQuestion("");
-    const history = messages.filter(m => m.role === "user").slice(-4).map(m => m.text);
-    setMessages(old => [...old, { id: crypto.randomUUID(), role: "user", text }]);
-    try {
-      const response = await fetch("/api/chat", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ message: text, history }), signal: AbortSignal.timeout(20_000) });
-      const r = await response.json() as ChatResponse;
-      setMessages(old => [...old, { id: crypto.randomUUID(), role: "assistant", text: response.ok ? r.answer : (r.error || "The guide is offline right now. The projects below are all still here."), sources: response.ok ? r.sources : [], mode: r.mode, notice: r.notice }]);
-    } catch { setMessages(old => [...old, { id: crypto.randomUUID(), role: "assistant", text: "The guide couldn't connect. Try again in a moment, or browse the projects below." }]); }
-    finally { busy.current = false; setLoading(false); }
+  function pickSkill(s: string) {
+    if (s === skill) { setSkill(null); return; }
+    setSkill(s); document.getElementById("shelf")?.scrollIntoView();
   }
-
-  const composer = (id: string, inputRef?: React.RefObject<HTMLTextAreaElement | null>) =>
-    <form className="composer" onSubmit={e => { e.preventDefault(); ask(question); }}>
-      <label className="sr-only" htmlFor={id}>Ask about Simran&rsquo;s work</label>
-      <textarea ref={inputRef} id={id} rows={1} value={question} maxLength={1000} onChange={e => setQuestion(e.target.value)} placeholder="Ask about a project…" disabled={loading}
-        onKeyDown={e => { if (e.key === "Enter" && !e.shiftKey && !e.nativeEvent.isComposing) { e.preventDefault(); e.currentTarget.form?.requestSubmit(); } }} />
-      <button type="submit" disabled={loading || !question.trim()} aria-label="Send question"><Send size={18} /></button>
-    </form>;
-
-  const chips = messages.length <= 1 && <div className="chips">{suggestions.map(s => <button key={s} onClick={() => ask(s)} disabled={loading || !greeted}>{s}</button>)}</div>;
-
+  function closeLibrarian() { setAsking(false); requestAnimationFrame(() => (reading ? askBook : bell).current?.focus()); }
+  const picked = skill ? skillBooks.get(skill)! : null;
 
   return <>
-    <a className="skip-link" href="#main">Skip to content</a>
-    <header className="site-header">
-      <div className="shell header-inner">
-        <a className="wordmark" href="#home">simran kalkeri</a>
-        <nav aria-label="Main"><a href="#about">About</a><a href="#work">Projects</a><a href="#contact">Contact</a></nav>
-        <button className="header-ask" onClick={() => openGuide()}><MessageCircle size={17} />Ask about me</button>
-        <button className="mode-toggle" onClick={toggleMode} aria-label="Switch between light and dark mode" title="Light / dark mode">
-          <Moon className="icon-moon" size={18} aria-hidden="true" />
-          <Sun className="icon-sun" size={18} aria-hidden="true" />
-        </button>
-      </div>
-    </header>
+    <a className="skip-link" href="#shelf">Skip to the projects</a>
+    <div id="room" ref={room}>
+      <nav aria-label="Main"><a href="#shelf">Projects</a><a href="#skills">Skills</a><a href="#reading">What I read</a><a href="#author">About</a><a href="#contact">Contact</a><button type="button" onClick={() => setAsking(true)}>Ask the librarian</button></nav>
+      <header className="bay hero" id="top">
+        <div className="stand">
+          <div className="words"><p className="tag"><span className="lit">I read fiction.</span><span className="fn">I write functions();</span></p><h1>Simran Kalkeri</h1></div>
+          <Lamp />
+        </div>
+        <div className="plank"><span>Pull a book out to open it</span><span className="r">{night ? "Click the lamp for daylight" : "Click the lamp for night reading"}</span></div>
+      </header>
 
-    <main id="main">
-      <section ref={hero} className="hero hd-hero" id="home" aria-labelledby="hero-title">
-        <HeroCritters host={hero} />
-        <div className="shell hero-grid">
-          <div className="hero-intro">
-            <h1 id="hero-title">Hi, I&rsquo;m <span className="nowrap">Simran.<span className="hero-caret" aria-hidden="true" /></span></h1>
-            <p className="lede">I build data pipelines, AI agents and small connected devices, mostly to find out how they work.</p>
+      <main>
+        <div id="shelf"><Shelves phone={phone} picked={picked} onOpen={openBook} /></div>
+        <Catalogue skill={skill} onPick={pickSkill} />
+        <ReadingShelf />
+        <div className="lower">
+          <div>
+            <article className="author" id="author"><h2>About the author</h2>
+              <p>Simran Kalkeri is a computer science student at KLE Technological University, specialising in artificial intelligence and graduating in 2027.</p>
+              <p>She builds complete systems end to end: data pipelines with tests and evaluation, AI agents with guardrails and human review, and hardware connected to real dashboards.</p>
+              <p>She leads her college&rsquo;s Data Science Club on the technical side, where she runs workshops and mentors peers. Outside of building things, she is a keen reader with a particular love for literature.</p></article>
+            <LibraryCard />
           </div>
-
-          <HeroScene openProject={p => setSelected(p)} askGuide={q => openGuide(q)} />
+          <article className="slip" aria-labelledby="dates-title"><h2 id="dates-title">Date slip</h2>
+            <ol>{DATES.map(([when, what]) => <li key={what}><time>{when}</time><span>{what}</span></li>)}</ol></article>
         </div>
-        <svg className="hero-edge" viewBox="0 0 1440 40" preserveAspectRatio="none" aria-hidden="true"><path d="M0 22C200-6 420 38 700 20S1180 36 1440 8V40H0Z" /></svg>
-      </section>
-
-      <section className="about" id="about" aria-labelledby="about-title">
-        <div className="shell about-grid">
-          <img className="about-art" src="assets/about-girl-v2.png" alt="Illustration of Simran coding on a yellow beanbag beside a plant and books" width="1482" height="1062" loading="lazy" />
-          <div className="about-copy">
-            <h2 id="about-title">About me</h2>
-            <p>{profile.about}</p>
-            <div className="toolbox">
-              {skillGroups.map(g => <div key={g.title}><h3>{g.title}</h3><ul>{g.skills.map(s => <li key={s}>{s}</li>)}</ul></div>)}
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <section className="work shell" id="work" aria-labelledby="work-title">
-        <div className="work-head">
-          <h2 id="work-title">Things I&rsquo;ve built</h2>
-          <p className="work-sub">Start with my top six, or browse everything by area. Pick a cartridge to load it.</p>
-        </div>
-
-        <ProjectShelf flows={flows} trackStyle={trackStyle} github={profile.github} />
-      </section>
-
-      <section className="contact" id="contact" aria-labelledby="contact-title">
-        <div className="shell contact-inner">
-          <h2 id="contact-title">Got an idea, a question, or just want to connect?</h2>
-          <p className="contact-sub">Pick whichever is easiest.</p>
-          <ul className="contact-tiles">
-            <li className="contact-tile">
-              <a className="tile-main" href={"mailto:" + profile.email}>
-                <span className="tile-icon"><Mail size={22} aria-hidden="true" /></span>
-                <span className="tile-text"><strong>Email</strong><span>{profile.email}</span></span>
-              </a>
-              <button className="tile-copy" onClick={copyEmail} aria-label={copied ? "Email address copied" : "Copy email address"}>
-                {copied ? <Check size={18} aria-hidden="true" /> : <Copy size={18} aria-hidden="true" />}
-              </button>
-              <span className="sr-only" role="status">{copied ? "Email address copied" : ""}</span>
-            </li>
-            <li className="contact-tile">
-              <a className="tile-main" href={profile.linkedin} target="_blank" rel="noreferrer">
-                <span className="tile-icon"><LinkedInMark /></span>
-                <span className="tile-text"><strong>LinkedIn</strong><span>in/simran-kalkeri</span></span>
-                <ArrowUpRight className="tile-arrow" size={18} aria-hidden="true" />
-              </a>
-            </li>
-            <li className="contact-tile">
-              <a className="tile-main" href={profile.github} target="_blank" rel="noreferrer">
-                <span className="tile-icon"><GitHubMark /></span>
-                <span className="tile-text"><strong>GitHub</strong><span>@simran-kalkeri</span></span>
-                <ArrowUpRight className="tile-arrow" size={18} aria-hidden="true" />
-              </a>
-            </li>
-          </ul>
-          <button className="contact-guide" onClick={() => openGuide()}><MessageCircle size={18} />Or ask the project guide first</button>
-        </div>
-      </section>
-      <footer className="shell footer"><span>Simran Kalkeri, {new Date().getFullYear()}</span><span>Illustrations are concept art, not photos.</span></footer>
-    </main>
-
-    <div className={"launcher-wrap" + (panelOpen ? " is-hidden" : "")} inert={panelOpen}>
-      {!teaserDismissed && <div className="teaser">
-        <button className="teaser-ask" onClick={() => openGuide(teaser)}>{teaser}</button>
-        <button className="teaser-close" onClick={() => setTeaserDismissed(true)} aria-label="Hide suggestion"><X size={14} /></button>
-      </div>}
-      <button ref={launcher} className="launcher" onClick={() => openGuide()} aria-expanded={panelOpen} aria-controls="chat-panel">
-        <span className="launcher-face" aria-hidden="true" />
-        <span className="launcher-text"><strong>Ask about me</strong><small>Project guide</small></span>
-      </button>
+      </main>
+      <footer>Simran Kalkeri, {new Date().getFullYear()}. The portrait is an illustration.</footer>
     </div>
-    {panelOpen && <aside id="chat-panel" className="chat-card panel" role="dialog" aria-modal="false" aria-label="Project guide">
-      <div className="chat-head"><span className="status-dot" aria-hidden="true" />Project guide
-        <button className="icon-btn" onClick={() => { setPanelOpen(false); launcher.current?.focus(); }} aria-label="Close project guide"><X size={18} /></button></div>
-      <Thread messages={messages} loading={loading} endRef={panelEnd} />
-      {chips}
-      {composer("panel-question", panelInput)}
-    </aside>}
 
-    <dialog className="project-dialog" ref={dialog} aria-labelledby="dialog-title" onCancel={e => { e.preventDefault(); setSelected(null); }} onClick={e => { if (e.target === e.currentTarget) setSelected(null); }}>
-      {selected && <div className={"dialog-inner tone-" + trackStyle[selected.track].tone + ("visual" in selected ? "" : " dialog-mini")}>
-        <button className="icon-btn dialog-close" onClick={() => setSelected(null)} aria-label="Close project details"><X size={20} /></button>
-        {"visual" in selected ? <DemoFrame project={selected} /> : <div className="mini-band" aria-hidden="true" />}
-        <div className="dialog-body">
-          <span className="card-kind"><i aria-hidden="true" />{trackStyle[selected.track].label}{"tag" in selected && selected.tag && <em>{selected.tag}</em>}</span>
-          <h2 id="dialog-title">{selected.title}</h2>
-          {"confidential" in selected && selected.confidential && <h3>Problem statement</h3>}
-          <p className="dialog-overview">{selected.overview}</p>
-          {"objectives" in selected && selected.objectives && <>
-            <h3>Objectives</h3>
-            <ul className="highlights">{selected.objectives.map(o => <li key={o}>{o}</li>)}</ul>
-          </>}
-          {"highlights" in selected && <>
-            <h3>How it works</h3>
-            <ul className="highlights">{selected.highlights.map(h => <li key={h}>{h}</li>)}</ul>
-          </>}
-          {selected.stack && selected.stack.length > 0 && <>
-            <h3>Built with</h3>
-            <div className="card-stack">{selected.stack.map(s => <span key={s}>{s}</span>)}</div>
-          </>}
-          {"confidential" in selected && selected.confidential && <p className="confidential-note">This is confidential internship work, so only the problem statement and objectives are shared here. Everything else, including methods, models, data and results, is confidential.</p>}
-          <div className="dialog-links">
-            {repositoryUrl(selected) && <a className="btn btn-ink" href={repositoryUrl(selected)!} target="_blank" rel="noreferrer"><CodeXml size={17} />View the code</a>}
-            {"live" in selected && selected.live && <a className="btn btn-light" href={selected.live} target="_blank" rel="noreferrer"><ArrowUpRight size={17} />Open live demo</a>}
-            <button className="btn btn-ghost" onClick={() => { const q = "confidential" in selected && selected.confidential ? "What did Simran work on in her Havells internship?" : "How does " + selected.title + " work?"; lastTrigger.current = null; setSelected(null); openGuide(q); }}><MessageCircle size={17} />Ask about this project</button>
-            {"visual" in selected && (selected.repository ? <a className="text-link" href={sourceUrl(selected)} target="_blank" rel="noreferrer">Read the README<ArrowUpRight size={16} /></a>
-              : <span className="private-note">The code is in a private repository.</span>)}
-          </div>
-        </div>
-      </div>}
-    </dialog>
+    {picked && !reading && <p className="finder" role="status"><span>{picked.length === 1 ? "1 book uses" : picked.length + " books use"} {skill}</span><button type="button" onClick={() => setSkill(null)}>Show all</button></p>}
+    {!reading && !asking && <button ref={bell} type="button" className="bell" aria-label="Ask the librarian" onClick={() => setAsking(true)} aria-haspopup="dialog"><span dangerouslySetInnerHTML={{ __html: BELL }} /><b aria-hidden="true">Ask<i> the librarian</i></b></button>}
+
+    <div id="desk" ref={desk} role="dialog" aria-modal="true" aria-label="Open book" hidden>
+      <div className="vol" />
+      <div className="ctl">
+        <button type="button" className="flip prev" ref={prev} aria-label="Previous page" onClick={() => reader.current?.turn(-1)}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H5m7-7-7 7 7 7" /></svg><span>Back</span></button>
+        <button type="button" onClick={() => void reader.current?.shut()}>Put it back</button>
+        {reading?.askable && <button type="button" ref={askBook} onClick={() => setAsking(true)}>Ask<span> about this book</span></button>}
+        <button type="button" className="flip next" ref={next} aria-label="Next page" onClick={() => reader.current?.turn(1)}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15m-7-7 7 7-7 7" /></svg><span>Next</span></button>
+      </div>
+    </div>
+    <Librarian open={asking} book={reading} onClose={closeLibrarian} />
   </>;
 }

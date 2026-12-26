@@ -22,11 +22,11 @@ The Smart Helmet System's main path, with the ESP32 helmet and the phone app wor
 
 1. The ESP32 reads the MPU6050 accelerometer and gyroscope continuously. The ML detector samples at 50 Hz into a 100-sample (2-second) ring buffer.
 2. Every 5 new samples (100 ms) the firmware normalizes the window with the training scaler and runs the TensorFlow Lite Micro model, which outputs a crash probability.
-3. A crash is reported only when the probability is at least 0.80 for 2 inferences in a row and the window also contains a real impact (the largest jump in acceleration magnitude from the window mean must be at least 0.75 sensor units). If the model fails to load, a threshold detector is used instead.
+3. A crash is reported only when the probability is at least 0.80 for 2 inferences in a row and the window also contains a real impact (a jump of at least 1.5 g inside the window). If the model fails to load, a threshold detector is used instead.
 4. On a crash the firmware's state machine moves from MONITOR to PENDING, turns the LED on, and publishes an `ACCIDENT_PENDING` message to the MQTT topic `helmet/H001/event`.
 5. The phone app, subscribed to `helmet/+/event`, shows the alert and, if the event came from the ESP32, publishes its own `ACCIDENT_PENDING` with the phone's GPS location. The server caches that location per helmet.
 6. The rider has 10 seconds. Pressing the helmet's button publishes `CRASH_CANCELLED` (reason `USER_OVERRIDE`) and the server logs a low-severity, cancelled event.
-7. If the window expires, the ESP32 publishes `CRASH_CONFIRMED` with g-force, tilt and x/y/z acceleration. The server merges this with the cached location, logs a high-severity event, and sends an emergency email if a location is available.
+7. If the window expires, the ESP32 publishes `CRASH_CONFIRMED` with g-force, tilt and x/y/z acceleration. The server merges this with the cached location, logs a high-severity event, and sends an emergency email with the location when it has one.
 8. Events are written to a JSON log file and, if enabled, to MongoDB. The dashboard reads that log to show alerts, history and analytics.
 
 The phone can also trigger the flow: its own detector publishes `ACCIDENT_PENDING` (with location) over MQTT, the ESP32 receives it and enters the same PENDING state, and the cancel or timeout decision is still made on the helmet. The app code notes that only the ESP32 cancels or times out in this mode.
@@ -38,7 +38,7 @@ The Smart Helmet System has five components that communicate over MQTT, Socket.I
 - MQTT broker: the public HiveMQ broker. The ESP32 and server use plain MQTT; the phone uses MQTT over WebSockets. All events go on `helmet/<id>/event` (the code uses helmet ID H001).
 - Server (`helmet-server/`, Node.js, Express, Socket.IO): subscribes to `helmet/+/event` with QoS 1, caches pending-event data per helmet, classifies and logs events, sends email with Nodemailer, and serves REST endpoints (`/api/accidents`, `/api/sensor-data`, `/api/location`, `/api/qr-code`). It shows a QR code and broadcasts its address over UDP (port 45454, every 3 seconds) so the phone app can find it on the local network. It also relays live `sensor_data` and `location_update` messages from the phone to other WebSocket clients.
 - Phone app (`helmet-sensor-app/`, Expo SDK 54, React Native 0.81, TypeScript): reads the phone accelerometer and gyroscope at 10 Hz, tracks GPS, connects to the server by auto-discovery, QR scan or a typed URL, streams sensor data, publishes MQTT events, and shows a live map and cancel UI.
-- Dashboard (`smart-helmet-dashboard/`, Next.js 16, React 19): live monitoring page, alerts, history, analytics, map, notifications and settings. Its API routes read the server's `logs/accidents.json` from the same machine.
+- Dashboard (`smart-helmet-dashboard/`, Next.js 16, React 19): live monitoring page, alerts, history, analytics, map, notifications and settings. Every page reads the same records from the server's `GET /api/accidents`, and helmet events appear live over Socket.IO.
 - ML training (`ml-data/`, Python): `data_collector.py` records labelled sensor sessions from the ESP32 over serial at 115200 baud, a Colab notebook trains the model, and `make_tflm_model.py` converts it for TensorFlow Lite Micro.
 
 ## Key design decisions
@@ -54,11 +54,11 @@ The Smart Helmet System made these design choices, as seen in the code:
 - Float model for TFLite Micro. The notebook's default optimization stored the second Conv1D layer's weights as int8 with float inputs ("hybrid" quantization), which TFLite Micro cannot run. `make_tflm_model.py` dequantizes those weights back to float32, producing a model of about 16 KB that fits a 24 KB tensor arena.
 
 ## Results and evaluation
+The Smart Helmet System was measured on recordings the model had not trained on. All 27 of the 27 replayed accident recordings raised an alarm, with a median of 4.5 seconds to the first alarm. Accuracy on two-second windows was 86.5%. False alarms fell to 1.0 a minute, from 4.2 a minute with the simple threshold rule. One model run takes 79 ms on the ESP32, and an alert reaches the dashboard in a median of 223 ms. The data is six lab recordings by one person, with the helmet hit and shaken by hand, so these are lab results and not real crashes.
+
 The Smart Helmet System is exercised with manual test scenarios described in the README: dropping a phone onto a soft surface from about 30 cm, quickly tilting the phone, pressing the cancel button, letting the 10-second timer expire, and shaking or dropping the helmet to check that the LED turns on and MQTT messages are published.
 
-- The training notebook (`ml-data/Smart_Helmet_ML_Training.ipynb`) reports test accuracy on a held-out 20% split when it is run.
-- The firmware can print the model probability and inference time on every run (`ML_DEBUG 1`).
-
+- 19 server tests, dashboard and app checks and a firmware build run on every push.
 
 ## Tech stack
 The Smart Helmet System uses:
@@ -81,10 +81,11 @@ The hardest part of building the Smart Helmet System was running the trained mod
 - No GPS on the helmet. Location had to come from the phone and be merged with the helmet's confirmed event on the server through a per-helmet cache.
 
 ## Next steps
-Next steps for the Smart Helmet System, as listed in the README, include adding user login, SMS (Twilio) and Telegram alerts, geofencing, emergency services integration, ride analytics, an offline mode, and running the ML model on the phone.
+Next steps for the Smart Helmet System, as listed in the README, include cutting the inference time, recording real riding sessions, a phone-only mode, real sign-in for the dashboard, a private MQTT broker and SMS alerts.
 
 ## Links
 - Repository: https://github.com/simran-kalkeri/smart-helmet-system
+- Project site: https://simran-kalkeri.github.io/smart-helmet-system/
 - Firmware: `SmartHelmet/` in the repository (thresholds in `SmartHelmet/config.h`)
 - ML training notebook: `ml-data/Smart_Helmet_ML_Training.ipynb`
 - Server, app and dashboard: `helmet-server/`, `helmet-sensor-app/`, `smart-helmet-dashboard/`
@@ -97,10 +98,10 @@ An IoT course project that detects possible crashes using an ESP32 and an MPU605
 On the ESP32, a small 1D convolutional neural network looks at the last 2 seconds of accelerometer and gyroscope data (100 samples at 50 Hz) every 100 ms. It reports a crash only if the crash probability is at least 0.80 on two consecutive runs and the window contains a real impact spike. If the model cannot load, a threshold detector based on g-force and tilt is used instead.
 
 **What thresholds are used?**
-In `config.h`: ML probability 0.80, 2 consecutive hits, inference every 5 samples, impact gate 0.75, and a 10,000 ms cancel window. The fallback threshold detector uses 4.5 g for a crash, 3.5 g as an immediate hard impact (any reading above 3.5 g triggers at once), 60 degrees tilt, a trigger confidence of 0.7 and a 3-second cooldown. The phone app's detector uses 2.0 g, 3.5 g and 60 degrees with a 30-second cooldown.
+In `config.h`: ML probability 0.80, 2 consecutive hits, inference every 5 samples, impact gate 1.5 g, and a 10,000 ms cancel window. The fallback threshold detector uses 2.5 g for an impact, 3.5 g as a hard impact that triggers at once, 60 degrees of tilt, a trigger confidence of 0.7 and a 3-second cooldown. The phone app uses the same numbers with a 30-second cooldown.
 
 **How does the fallback threshold detector score a crash?**
-It keeps a confidence value that decays by 0.85 each reading. G-force above 4.5 g adds 0.4, pitch or roll above 60 degrees adds 0.4, and g-force above 3.5 g sets confidence to 1.0. A crash is flagged when confidence reaches 0.7.
+An impact above 2.5 g adds 0.4 and a tilt above 60 degrees adds 0.4. A crash is flagged at 0.7, so it needs both. An impact above 3.5 g triggers at once.
 
 **What happens after a crash is detected?**
 The helmet LED turns on and an `ACCIDENT_PENDING` message goes out over MQTT. The rider has 10 seconds to press the helmet button. If they press it, `CRASH_CANCELLED` is published and the event is logged as low severity. If not, `CRASH_CONFIRMED` is published, the server logs it as high severity and emails an emergency contact.
@@ -115,7 +116,7 @@ From the phone app. The helmet has no GPS module, so when the phone sees an ESP3
 They are JSON on topic `helmet/H001/event` with a `type` field: `ACCIDENT_PENDING` (helmet ID, source, timestamp, and from the phone also location and telemetry), `CRASH_CANCELLED` (reason `USER_OVERRIDE`), and `CRASH_CONFIRMED` (g-force, tilt, x/y/z acceleration, and `cancelWindow: EXPIRED`).
 
 **What does the dashboard show?**
-A live page with g-force, tilt, location and pop-up notices for helmet events; an alerts page with filters (all, active, high, low), alerts marked active for 24 hours, and CSV export; an event history table with impact and whether an alert was sent or cancelled; a 10-day analytics chart of high and low severity events; a Leaflet map; a notifications page; and a dark/light theme. It also has a "Simulate Accident" button that runs a 10-second SOS countdown.
+A live page with g-force, tilt, location and pop-up notices for helmet events; an alerts page with filters (all, active, high, low), alerts marked active for 24 hours, and CSV export; an event history table with impact and whether an alert was sent or cancelled; a 10-day analytics chart of high and low severity events; a Leaflet map; a notifications page; and a dark/light theme. It also has a "Simulate crash" button that runs the 10-second cancel flow and marks the record as a simulation.
 
 **What does the CSV export contain?**
 ID, rider name, helmet ID, timestamp, location, latitude, longitude, severity, whether it was cancelled, and whether it is still active.

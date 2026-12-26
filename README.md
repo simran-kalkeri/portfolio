@@ -1,8 +1,8 @@
 # Simran Kalkeri — Portfolio
 
-**A pixel-art portfolio with a project guide you can question, grounded only in my own project notes.**
+**A portfolio built as a reading room, with a project guide you can question, grounded only in my own project notes.**
 
-A list of project cards answers "what did she build?" but rarely "how does it work?" or "what were the results?". This site pairs a pixel-art portfolio (a terminal hero with pets, an About section, a cartridge shelf of projects, a page per project and contact tiles) with a **project guide** chatbot. The guide retrieves passages from a curated Markdown knowledge base and either quotes them or has a Groq model write a short, cited answer. Layered guardrails keep it on topic, hide personal details and reject injected instructions.
+A list of project cards answers "what did she build?" but rarely "how does it work?" or "what were the results?". This site is a reading room: every project is a book on a shelf, and pulling one out opens it. It comes with a **project guide** chatbot. The guide retrieves passages from a curated Markdown knowledge base and either quotes them or has a Groq model write a short, cited answer. Layered guardrails keep it on topic, hide personal details and reject injected instructions.
 
 ## Badges
 
@@ -33,11 +33,12 @@ A list of project cards answers "what did she build?" but rarely "how does it wo
 
 ## Features
 
-- **Pixel-art portfolio with two modes:** light mode is a red grid board with paper cards; dark mode is green-on-black with falling binary rain. The toggle remembers the visitor's choice.
-- **Terminal hero:** a working terminal (`help`, `ls projects`, hidden commands) with pixel pets and roaming bugs that react when clicked.
-- **Cartridge shelf:** projects grouped into Top, Data, AI / ML, Software and Hardware tabs. Picking a cartridge shows its workflow; "Open project" opens its page, and coming back restores the tab and cartridge.
-- **A page per project** (`?project=<slug>`): title with a demo-video slot, an animated "How it works" workflow, "What it is" and "What I built", the project guide beside them, a project file with the stack, and the previous and next projects in the same area.
-- **Project guide chatbot:** on the home page ("Ask about me") and on every project page that has notes, where it is scoped to that project. Answers type out word by word and stay within about 60 words; the last few questions are kept as context for follow-ups.
+- **Projects as books:** shelves for each area of work. Pulling out a book opens it, and most open as a scrapbook with photos, a short video, how the project works and what it was made with.
+- **Light and dark:** the reading lamp switches between them. Light opens first.
+- **A skills catalogue:** picking a skill shows the projects that use it.
+- **A link per project** (`?project=<slug>`): opens that book directly, and Back closes it.
+- **Demo videos:** sixteen projects have a 30-second video in `public/videos/`, drawn by the Python scripts in `scripts/make-*-video.py` from facts in each project's repository.
+- **Project guide chatbot:** at the librarian's desk and in every book that has notes, where it is scoped to that project. Answers type out word by word and stay within about 60 words; the last few questions are kept as context for follow-ups.
 - **Curated knowledge base:** one Markdown file per project in `knowledge/`, compiled into `lib/knowledge.generated.ts` at build time. Each `## ` section becomes a chunk, long sections are split at about 180 words, and `TODO(Simran)` lines, HTML comments and `_`-prefixed files never reach the guide.
 - **BM25 retrieval in TypeScript:** `lib/retrieval.ts` ranks chunks with BM25 plus title and tag boosts, query aliases, project-name detection and follow-up handling. No embedding service is needed.
 - **Four guardrail layers** (`lib/guardrails.ts`, `lib/guide.ts`):
@@ -47,25 +48,19 @@ A list of project cards answers "what did she build?" but rarely "how does it wo
   4. Answer check: rejects empty, over-long, code or HTML answers, unapproved links or emails, and answers that talk about their own instructions. Uncited answers are discarded, and long answers are cut back to whole sentences.
 - **Two answer modes:** with a Groq key the guide writes answers (`mode: "ai"`); without one it quotes the best-matching sentences with source links (`mode: "sources"`) and never pretends to be a live LLM.
 - **Abuse controls on the server:** 8 KiB body cap, JSON-only, origin allow-list, per-visitor and global rate limits, and a daily model budget (see [API Documentation](#api-documentation)).
-- **Confidential work handled explicitly:** the Havells internship page and guide answers are limited to its problem statement and objectives.
-- **Reduced-motion support:** animations, the typing effect and the page wipe are switched off for visitors who ask for less motion.
+- **Confidential work handled explicitly:** the Havells internship book and guide answers are limited to its problem statement and objectives.
+- **Reduced-motion support:** animations, page turns and the typing effect are cut back for visitors who ask for less motion.
 
 ## Demo
 
 - **GitHub Pages:** https://simran-kalkeri.github.io/portfolio/ (the guide answers from the notes, or from a hosted guide when one is configured)
 - **Render:** one web service serving the site and the guide with AI-written answers (see [Deployment](#deployment))
 
-Hero illustration used on the site:
-
-![Hero illustration](public/assets/hero-girl-v2.png)
-
-The character illustrations in `public/assets/` are generated artwork; their prompts are saved in `assets/*.prompt.txt`.
-
 ## Tech Stack
 
 | Layer | Technologies |
 | --- | --- |
-| Frontend | React 19, TypeScript 5.9, hand-written CSS (`app/globals.css`, `app/pixel-theme.css`, `app/landing.css`, `app/project-page.css`), pixel fonts VT323 and Press Start 2P (`@fontsource`), lucide-react icons |
+| Frontend | React 19, TypeScript 5.9, hand-written CSS (`app/globals.css`, `app/library.css`), fonts from `@fontsource` |
 | Guide | BM25 retrieval and guardrails in TypeScript (`lib/`), Groq Chat Completions (`openai/gpt-oss-20b` by default) |
 | Servers | `server/render.mjs`, a dependency-free Node 24 server for Render; `app/api/chat/route.ts`, the same guide as a Next.js route on Cloudflare Workers with D1 rate limits |
 | Tools & DevOps | Vite 8, ESLint, Node test runner, GitHub Actions, GitHub Pages, Render Blueprint (`render.yaml`), Vinext and Wrangler for the Cloudflare build |
@@ -75,17 +70,16 @@ The character illustrations in `public/assets/` are generated artwork; their pro
 ```text
 portfolio/
 ├── app/
-│   ├── page.tsx              # Home page, the guide panel, and the router to project pages
+│   ├── page.tsx              # The reading room: shelves, skills, reading list, About and contact
 │   ├── layout.tsx            # Metadata and stylesheets
-│   ├── *.css                 # Base styles, pixel theme, landing page and project pages
+│   ├── *.css                 # Base styles and the reading room
 │   └── api/chat/route.ts     # Guide endpoint for Cloudflare: origin check, rate limits, budget, Groq call
 ├── components/
-│   ├── landing/              # Terminal hero, sprites, pets, roaming bugs, cartridge shelf
-│   ├── project/              # Project page, its guide chat, and page navigation
-│   └── shared.tsx            # Chat thread, area colours and workflow steps shared by both pages
+│   └── library/              # Shelves, the opening book, scrapbook pages and the librarian (guide)
 ├── lib/
 │   ├── portfolio-data.ts     # Profile, featured and smaller projects, skill groups
 │   ├── project-catalog.ts    # Every project on the shelf, its area, slug and whether it has notes
+│   ├── reading-list.ts       # Favourite books for the "What I read" shelf
 │   ├── guide.ts              # Answer pipeline: preflight, notes-only answers, Groq generation
 │   ├── guardrails.ts         # Input screen, answer check, system prompt, JSON schema
 │   ├── retrieval.ts          # BM25 retrieval, project hints, payload validation
@@ -94,8 +88,9 @@ portfolio/
 ├── server/render.mjs         # Node server for Render: the built site plus /api/chat
 ├── static-site/              # Vite entry for the static builds (GitHub Pages and Render)
 ├── scripts/build-knowledge.mjs # Compiles knowledge/ into lib/knowledge.generated.ts (--check in CI)
+├── scripts/make-*-video.py  # Draw the demo videos (Pillow and imageio-ffmpeg)
 ├── tests/                    # Guardrail and retrieval unit tests, HTTP smoke test
-├── public/                   # Illustrations, favicon, fonts
+├── public/                   # Illustrations, demo videos, favicon, fonts
 ├── render.yaml               # Render Blueprint
 └── .github/workflows/pages.yml
 ```
@@ -189,7 +184,7 @@ Cross-site calls from the GitHub Pages site are allowed through CORS (`OPTIONS` 
 ## Testing
 
 ```bash
-npm test                            # node --test tests/retrieval.test.mjs tests/guardrails.test.mjs
+npm test                            # node --test on the three files in tests/ (retrieval, guardrails, HR and general questions)
 ```
 
 The tests import TypeScript directly, so use Node 24 (as in CI) or Node 22.18+. They need no network or API key and cover retrieval relevance, follow-up context, unrelated questions, source attribution, short answers, missing personal information, prompt injection, task requests, the answer check and input bounds.
@@ -237,7 +232,6 @@ Do not commit `.dev.vars`, `.env*`, keys or `dist/`.
 
 ## Roadmap / Future Improvements
 
-- [ ] Record the demo videos the project pages already have a slot for (`video` field in `lib/portfolio-data.ts`).
 - [ ] Add screenshots to this README.
 - [ ] Remove unused starter code (`examples/`, most of `components/ui/`) to slim the repo.
 - [ ] Choose and add a license.
@@ -252,9 +246,9 @@ The original scaffolding (build and dev scripts in `scripts/`, `worker/`, `vite.
 
 - `scripts/vite/sites-vite-plugin.ts` — MIT License, Copyright (c) 2026 OpenAI (`scripts/vite/sites-vite-plugin.LICENSE`)
 - `vendor/shadcn-tailwind-4.13.0.css` and shadcn/ui components — MIT License, Copyright (c) 2023 shadcn (`vendor/shadcn-tailwind-4.13.0.LICENSE.md`)
-- VT323 and Press Start 2P (via `@fontsource`), Instrument Serif and DM Sans (`public/assets/fonts/*-OFL.txt`) — SIL Open Font License
+- The fonts installed through `@fontsource`, Instrument Serif and DM Sans (`public/assets/fonts/*-OFL.txt`) — SIL Open Font License
 
-The page design, styles, pixel art, project pages, project guide (`app/api/chat/route.ts`, `server/render.mjs`, `lib/`), knowledge base and build script, tests, static builds and workflow are the author's own work.
+The page design, styles, illustrations, scrapbook pages, project guide (`app/api/chat/route.ts`, `server/render.mjs`, `lib/`), knowledge base and build script, tests, static builds and workflow are the author's own work.
 
 ## Contact / Author
 

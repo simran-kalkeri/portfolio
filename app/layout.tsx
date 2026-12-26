@@ -1,9 +1,6 @@
 import type { Metadata } from "next";
-import "./globals.css";
-import "./pixel-theme.css";
-import "./landing.css";
-import "./project-page.css";
-import { THEME_BOOT_SCRIPT } from "../lib/pixel-theme";
+import "./library.css";
+import { LAMP_BOOT_SCRIPT } from "../lib/lamp";
 
 export const metadata: Metadata = {
   title: "Simran Kalkeri — Data, AI & Connected Hardware",
@@ -20,10 +17,10 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    // The boot script sets the theme class on <html> before React hydrates, hence suppressHydrationWarning.
+    // The lamp script may add the night class on <html> before React hydrates, hence suppressHydrationWarning.
     <html lang="en" suppressHydrationWarning>
       <head>
-        <script dangerouslySetInnerHTML={{ __html: THEME_BOOT_SCRIPT }} />
+        <script dangerouslySetInnerHTML={{ __html: LAMP_BOOT_SCRIPT }} />
       </head>
       <body>{children}</body>
     </html>

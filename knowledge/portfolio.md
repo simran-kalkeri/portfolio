@@ -62,7 +62,7 @@ This portfolio has an automated test suite, run with the Node test runner and ne
 - GitHub Actions and GitHub Pages: CI and the static site.
 
 ## Next steps
-A planned addition to this portfolio is short workflow demo videos for the featured project cards, which already have a slot for them.
+Sixteen projects on this portfolio have a 30-second demo video, checked against the latest version of its repository.
 
 ## Links
 - Repository: https://github.com/simran-kalkeri/simran-kalkeri-portfolio

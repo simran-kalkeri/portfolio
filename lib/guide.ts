@@ -26,7 +26,7 @@ const notCoveredFor = (message: string): GuideReply => guard(CONFIDENTIAL.test(m
 
 export type Preflight = { reply: GuideReply } | { chunks: KnowledgeChunk[]; fallback: GuideReply };
 
-/** Interview-style questions about how Simran works, and the About section that answers each. */
+/** Interview-style questions about Simran and how she works, and the About section that answers each. */
 const HR_QUESTIONS: [RegExp, string][] = [
   [/\b(stuck|blocked|hard problems?|difficult problems?|challenges?|obstacles?|problem[- ]solving|solves? problems|handles? (problems|failure|setbacks)|when (things|something) (go|goes) wrong|debug)\b/i, "about-me:how-simran-handles-problems-and-getting-stuck"],
   [/\b(weakness(es)?|weak (points?|spots?|areas?)|areas? (to|of|for) (grow|growth|improve|improvement)|improve on|needs? to improve|shortcomings?|flaws?)\b/i, "about-me:simran-s-weaknesses-and-areas-to-grow"],
@@ -34,6 +34,11 @@ const HR_QUESTIONS: [RegExp, string][] = [
   [/\b(how (does|do|did) (she|simran|you) learn|learns? (new|quickly|fast|things)|learning (new|style|process|curve)|keep(s)? learning|(fast|quick) learner|picks? up|new (tools?|technolog(y|ies)|skills?)|upskill\w*|self[- ]taught|curious|curiosity|growth)\b/i, "about-me:how-simran-learns-new-things"],
   [/\b(lead|leads|leader|leadership|collaborat\w*|work(s|ing)? with (others|people)|teamwork|team player|deadlines?|pressure|time management|organi[sz](e|es|ed|ing|er|ers)|mentor\w*)\b/i, "about-me:leadership-collaboration-and-deadlines"],
   [/\b(how does she work|how (do|does) (you|she|simran) work|work(ing)? style|approach to (work|projects)|how (she|simran) (works|approaches))\b/i, "about-me:how-simran-likes-to-work"],
+  [/^(?!.*\bhavells\b).*\b(internships?|interned|interning|work experience|worked at|companies)\b/i, "about-me:experience"],
+  [/^\s*(so\s+)?what (do|does|did|have|has|kinds? of (things|projects) (do|does)) (you|she|simran) (build|built|make|made|work on)\s*\??\s*$/i, "about-me:what-simran-builds"],
+  [/\b(tech(nology)? stack|(her|your|simran'?s?) (skills|tools|technologies)|what (skills|languages|tools|technologies) (do|does|has))\b/i, "about-me:skills-and-tools"],
+  [/\b(awards?|achievements?|publications?|research papers?|published|competitions?)\b/i, "about-me:achievements-and-papers"],
+  [/\bhackathons?\b/i, "about-me:hackathons-and-leadership"],
 ];
 
 /** The About section an interview-style question is asking for, when it is about Simran rather than one project. */

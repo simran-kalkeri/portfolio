@@ -1,4 +1,4 @@
-# 30-second Smart Helmet System explainer. Facts come from knowledge/smart-helmet.md.
+# 30-second Smart Helmet System explainer. Facts and results come from the README of the smart-helmet-system repository (checked 2026-12-21).
 # The sensor trace in the detection scene is a drawn illustration, and is labelled as one.
 # Usage (needs Pillow and imageio-ffmpeg): python scripts/make-smart-helmet-video.py out.mp4  |  --frames dir
 import math
@@ -60,8 +60,8 @@ def s_detect(d, t):
         box(d, 800, y, 416, 50, fill=mix(INK, FRAME, k), outline=mix(INK, col, k))
         d.rectangle([816, y + 15, 836, y + 35], fill=mix(INK, col, k))
         text(d, (852, y + 25), a, VT(30), mix(INK, CREAM, k), "lm")
-    text(d, (64, 520), typed("If the model can't load, a threshold detector takes over.", t, 4.2, 60), VT(30), MINT)
-    text(d, (64, 570), typed("The model is about 16 KB, converted to float32 so TFLite Micro can run it.", t, 5.0, 70), VT(28), NOTE)
+    text(d, (64, 520), typed("If the model can't load, a threshold detector takes over.", t, 3.4, 60), VT(30), MINT)
+    text(d, (64, 570), typed("The model is about 16 KB, converted to float32 so TFLite Micro can run it.", t, 4.2, 80), VT(28), NOTE)
 
 def s_cancel(d, t):
     header(d, TITLE, "2  THE CANCEL WINDOW", t)
@@ -108,6 +108,21 @@ def s_system(d, t):
     text(d, (W // 2, 418), "helmet/H001/event", VT(32), CREAM, "mm")
     text(d, (64, 640), "Every event goes to a JSON log; MongoDB is optional, so the demo needs no database.", VT(26), NOTE)
 
+TESTS = [("27 / 27", "crash replays raised an alarm", MINT), ("1 a minute", "false alarms, down from 4.2 with the simple rule", YELLOW),
+         ("79 ms", "for each run of the model on the ESP32", SKY), ("0.2 s", "from the helmet's message to the dashboard", RED)]
+
+def s_tests(d, t):
+    header(d, TITLE, "4  MEASURED", t)
+    text(d, (64, 116), "Tested on recordings the model never trained on", VT(40), YELLOW)
+    for i, (a, b, col) in enumerate(TESTS):
+        k = prog(t, 0.3 + i * 0.4, 0.4)
+        if k <= 0: continue
+        y = 184 + i * 102
+        box(d, 64, y, W - 128, 82, fill=mix(INK, FRAME, k), outline=mix(INK, col, k))
+        text(d, (92, y + 42), a, PIX(26), mix(INK, col, k), "lm")
+        text(d, (430, y + 42), b, VT(36), mix(INK, CREAM, k), "lm")
+    text(d, (64, 620), "A lab test: the helmet was hit and shaken by hand. These were not real crashes.", VT(30), NOTE)
+
 def s_end(d, t):
     k = prog(t, 0.1, 0.5)
     text(d, (W // 2, 170), "Smart Helmet System", PIX(40), mix(INK, CREAM, k), "mm")
@@ -116,8 +131,8 @@ def s_end(d, t):
     if kb > 0:
         bw = 860; x = W // 2 - bw // 2
         box(d, x, 300, bw, 70, fill=mix(INK, RED, kb), outline=INK)
-        text(d, (W // 2, 335), "github.com/simran-kalkeri/smart-helmet-system", VT(36), CREAM, "mm")
+        text(d, (W // 2, 335), "simran-kalkeri.github.io/smart-helmet-system", VT(36), CREAM, "mm")
     text(d, (W // 2, 440), "An IoT course project", VT(32), mix(INK, MINT, prog(t, 1.1, 0.5)), "mm")
     text(d, (W // 2, 510), "Built by Simran Kalkeri", PIX(16), mix(INK, YELLOW, prog(t, 1.3, 0.5)), "mm")
 
-main([(0.0, 4.0, s_title), (4.0, 9.0, s_problem), (9.0, 16.0, s_detect), (16.0, 22.0, s_cancel), (22.0, 27.0, s_system), (27.0, 30.0, s_end)])
+main([(0.0, 3.6, s_title), (3.6, 7.8, s_problem), (7.8, 13.8, s_detect), (13.8, 18.8, s_cancel), (18.8, 22.6, s_system), (22.6, 27.2, s_tests), (27.2, 30.0, s_end)])

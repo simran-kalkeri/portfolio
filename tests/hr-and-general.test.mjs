@@ -49,3 +49,14 @@ test("weakness questions get the areas-to-grow section", () => {
   assert.equal(firstChunk("What areas does she need to improve on?"), "about-me:simran-s-weaknesses-and-areas-to-grow");
   assert.equal(notesAnswer("what is her biggest weakness?", []).mode, "sources");
 });
+
+test("everyday questions about Simran use the matching About section", () => {
+  const cases = { "What internships has Simran done?": "about-me:experience", "Where has she interned?": "about-me:experience", "What do you build?": "about-me:what-simran-builds",
+    "What's your tech stack?": "about-me:skills-and-tools", "Has she won any awards?": "about-me:achievements-and-papers" };
+  for (const [question, id] of Object.entries(cases)) {
+    const pre = preflight(question, []);
+    assert.equal(pre.chunks?.[0]?.id, id, question);
+  }
+  // A question naming a project stays on that project.
+  assert.ok(preflight("What is the tech stack of EchoLens?", []).chunks.every((c) => !c.id.startsWith("about-me:skills")));
+});

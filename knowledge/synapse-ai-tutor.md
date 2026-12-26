@@ -25,7 +25,7 @@ A typical Synapse AI Tutor session in the React + FastAPI version:
 3. **Take the diagnostic.** `GET /api/v1/assessment/start/{topic}` builds 15 multiple-choice questions (5 easy, 5 intermediate, 5 hard). On submit, answers are scored with weights and a level is assigned.
 4. **Ask the tutor.** `POST /api/v1/tutor/explain` takes the topic, question, level and an explain mode. The backend loads the student's profile (mastery, knowledge gaps, weak and strong topics, recent mistakes, recent messages), runs GraphRAG retrieval over the textbook index, and builds a system prompt with the profile, level-specific teaching rules and the retrieved passages.
 5. **Generate.** The LLM client tries the configured providers in order and falls back if one fails. If all fail, a built-in fallback answer is assembled from the retrieved passages.
-6. **Stream the answer.** The answer streams to the client in small batches over SSE: text in chunks, then the sources (book and page), then metadata (provider, model, level), then a done event. The exchange is saved to the student's memory.
+6. **Stream the answer.** The answer streams to the client over SSE as the model writes it: text token by token, then the sources (book and page), then metadata (provider, model, level), then a done event. The exchange is saved to the student's memory.
 7. **Go further.** The student can open animated visualizations, a D3 knowledge-graph view, notes, a learning roadmap, spaced-repetition review, an AI mentor with goals and a daily brief, and a dashboard.
 
 ## Architecture
@@ -47,7 +47,7 @@ Synapse AI Tutor's GraphRAG combines a concept graph with vector search over PDF
 5. **Concept reranking.** Each chunk's score gets +0.08 for every graph concept that appears in its text, and the top k (5 for the tutor) are kept.
 6. **Prompt injection.** The chunks go into the tutor prompt as "Reference Material (from textbooks)" with source and page, and are returned to the frontend as citations.
 
-There is also a hybrid retriever (`ai/rag/hybrid_retriever.py`): FAISS dense search plus BM25 keyword search, merged with Reciprocal Rank Fusion, then reranked with the cross-encoder `ms-marco-MiniLM-L-6-v2`. The chat endpoint uses this hybrid path, combining dense and keyword retrieval with the knowledge-graph expansion above.
+Every route (tutor, agent, chat and search) uses this same pipeline, with plain vector search as the fallback, and chat replies list the passages they drew on.
 
 The knowledge graph also powers learning paths: for a knowledge gap, the shortest path from the topic to the concept becomes a "study A -> B -> C" recommendation.
 
@@ -79,11 +79,11 @@ Topic names are matched through an alias table ("attention" goes to transformer,
 
 ## Key design decisions
 - **JSON files instead of a database by default**, so the project runs with no setup during a hackathon. PostgreSQL and Redis are an optional add-on.
-- **Several LLM providers with fallback.** The client tries Ollama first when it is enabled, then Groq, then NVIDIA NIM. A query router picks the model by question type: short "what is" questions go to Groq `llama-3.1-8b-instant`, code, math and complex questions go to `llama-3.3-70b-versatile`, and "research"-style questions go to NVIDIA's Nemotron model.
+- **Several LLM providers with fallback.** A learner can pick a provider in the tutor. The default order is Ollama when it is enabled, then Groq, then NVIDIA NIM. If one fails before answering, the next takes over, and each answer says which model wrote it. A query router picks the model by question type: short "what is" questions go to Groq `llama-3.1-8b-instant`, code, math and complex questions go to `llama-3.3-70b-versatile`, and "research"-style questions go to NVIDIA's Nemotron model.
 - **Graph-guided retrieval** rather than plain vector search, so a question about one concept also pulls in passages about its prerequisites and related concepts.
 - **Fixed answer structure.** Every tutor answer must have four sections (Explanation, Analogy, Worked Example, Practice Questions), which the backend parses so the UI can show them separately.
 - **Six explain modes** on top of the level: `eli5`, `high_school`, `college`, `researcher`, `exam` and `interview`, each adding its own tone instructions.
-- **SSE for streaming**, so answers stream to the client in small batches and text shows up progressively.
+- **SSE for streaming**, so an answer appears word by word as the model writes it.
 - **Graceful degradation everywhere.** If retrieval, a provider or memory loading fails, the request still returns something.
 
 ## Results and evaluation
@@ -94,7 +94,7 @@ Synapse AI Tutor was assessed by the course's Gen AI teacher as part of the clas
 ## Tech stack
 - **React 19, TypeScript, Vite, Tailwind CSS v4, Framer Motion**: the frontend. **Zustand, TanStack Query, React Router v7**: state, data and routing. **D3.js, Recharts**: graph view and charts.
 - **FastAPI, Uvicorn, Pydantic v2**: REST and SSE API. **python-jose, bcrypt**: JWT and password hashing, with a small rate limiter on login and registration.
-- **FAISS + sentence-transformers (`BAAI/bge-large-en-v1.5`)**: vector search. **rank_bm25 + cross-encoder `ms-marco-MiniLM-L-6-v2`**: hybrid search and reranking. **NetworkX**: knowledge graph. **PyMuPDF**: reading PDFs.
+- **FAISS + sentence-transformers (`BAAI/bge-large-en-v1.5`)**: vector search. **NetworkX**: knowledge graph. **PyMuPDF**: reading PDFs.
 - **Groq SDK, OpenAI SDK (for NVIDIA NIM), Ollama**: LLM providers.
 - **Faster-Whisper** (local, int8; optional Groq Whisper): speech-to-text. **gTTS, optional ElevenLabs**: text-to-speech; the React tutor page also uses the browser's SpeechSynthesis.
 - **Matplotlib, Pillow**: the visual engine. **Streamlit**: the original prototype UI.
@@ -104,10 +104,11 @@ Synapse AI Tutor was assessed by the course's Gen AI teacher as part of the clas
 The hardest part of building Synapse AI Tutor was moving it from a Streamlit prototype to a FastAPI backend with a React frontend, which was solved by keeping the AI core intact and rebuilding the UI on top of it. Synapse AI Tutor started as a Streamlit prototype and was then moved to a FastAPI backend with a React frontend (a commit titled "upgrade to enterprise SaaS platform"). The AI core was kept and the UI was rebuilt. The code also shows smaller fixes, such as not counting topics a student has not studied yet as knowledge gaps, and saving users and refresh tokens to JSON so logins survive a restart.
 
 ## Next steps
-Next steps for Synapse AI Tutor, from the README roadmap, include adding animation frames inside the Concepts and Tutor pages, a voice button and microphone input in the React app, deeper PostgreSQL integration, more visualizers (CNNs, GANs, diffusion models), and non-English voice and answers.
+Next steps for Synapse AI Tutor, from the README roadmap, include deeper PostgreSQL integration, a background worker for longer jobs, more visualizers (CNNs, GANs, diffusion models), broader tests, and voice and answers in more languages.
 
 ## Links
 - Repository: https://github.com/simran-kalkeri/synapse-ai-tutor
+- Project site: https://simran-kalkeri.github.io/synapse-ai-tutor/
 - When run locally, FastAPI serves interactive API docs at `/docs` (Swagger) and `/redoc`.
 
 ## Frequently asked questions
@@ -120,8 +121,8 @@ A: Team A2, a team that included Simran, built it for a Gen AI class hackathon t
 **Q: How does GraphRAG work here?**
 A: The question is matched to concepts in a NetworkX knowledge graph, their prerequisites and related concepts are added to the query, FAISS finds matching textbook chunks, and chunks that mention more of those concepts are moved up before being given to the LLM.
 
-**Q: Where do BM25 and FAISS fit in?**
-A: FAISS (with BGE-large embeddings) handles meaning-based search. A hybrid retriever adds BM25 keyword search, merges both lists with Reciprocal Rank Fusion, and reranks with a cross-encoder.
+**Q: Where does FAISS fit in?**
+A: FAISS (with BGE-large embeddings) finds textbook passages by meaning. The knowledge graph expands the question first and helps rank the passages afterwards.
 
 **Q: How does the diagnostic decide my level?**
 A: 15 questions: 5 easy (1 point each), 5 intermediate (2 points) and 5 hard (3 points), 30 in total. 0-12 is Beginner, 13-22 is Intermediate, 23-30 is Advanced.
@@ -142,7 +143,7 @@ A: Groq-hosted Llama models (8B for simple questions, 70B for code, math and com
 A: Yes. Speech-to-text uses Faster-Whisper locally (with optional Groq Whisper), and text-to-speech uses gTTS or ElevenLabs on the backend. The React tutor page can also read answers aloud with the browser's built-in speech.
 
 **Q: How does streaming work?**
-A: The tutor endpoint streams answers to the client in small batches over Server-Sent Events: answer text in chunks, then sources with book and page, then metadata, then a done signal.
+A: The tutor endpoint streams answers over Server-Sent Events as the model writes them: answer text token by token, then sources with book and page, then metadata, then a done signal.
 
 **Q: Does it need a database?**
 A: No. By default everything is stored in JSON files; PostgreSQL and Redis are optional.

@@ -87,6 +87,9 @@ const ALLOWED_URL_PREFIXES = [
   "https://github.com/simran-kalkeri",
   "https://simran-kalkeri.github.io/",
   "https://echolens-api-0ok3.onrender.com",
+  // Team project sites built by Simran's teammates.
+  "https://sparshsunilnaik.github.io/youth-competency-graph",
+  "https://geeky-rish.github.io/proj-verdantia.github.io",
   "https://www.linkedin.com/in/simran-kalkeri",
   "https://linkedin.com/in/simran-kalkeri",
 ];

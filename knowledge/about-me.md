@@ -28,7 +28,7 @@ When Simran is stuck on a hard problem, her projects show the same approach: pin
 Simran's strengths show in her projects. She builds complete systems end to end, from data and models to the app people use. She designs for reliability, with guardrails, retries and human review wherever AI could be wrong. She measures results instead of assuming them, for example timing every Bayaan voice turn (median 1.8 seconds) and comparing DC-SAM against the same backbone on DomainBed. She also documents her work clearly so others can use it. Her achievements include a Best Paper award at ComSIA 2026 and a 17th-place global finish in the WiDS Datathon 2025.
 
 ## Simran's weaknesses and areas to grow
-Simran's main area to grow is industry experience, which is still early: one completed internship at KnitSpace in 2025 and a current one at Havells. She makes up for it by testing her work with real users, as with Cobot and real students. She also tends to take on ambitious projects, so she plans them in versions: the Self-Healing ML Agent went from a tabular version 3 to a rebuilt multimodal version 4, and the Synapse AI Tutor started as a Streamlit prototype before being rebuilt with FastAPI and React.
+Simran's main area to grow is industry experience, which is still early: one completed internship at KnitSpace in 2025 and a current one at Havells. She makes up for it by testing her work with real users, as with Cobot and real students. She also tends to take on ambitious projects, so she plans them in versions: the Self-Healing ML Agent went from a tabular prototype to a rebuilt multimodal version, and the Synapse AI Tutor started as a Streamlit prototype before being rebuilt with FastAPI and React.
 
 ## How Simran learns new things
 Simran learns new tools by building real projects with them. She took on 4-bit QLoRA fine-tuning of a vision-language model for the Web VLA Agent, TensorFlow Lite Micro on an ESP32 for the Smart Helmet, and LangGraph agents for the Self-Healing ML Agent. She was selected for the Amazon ML Summer School 2026 cohort, and as technical lead of her college's Data Science Club she runs workshops and mentors peers.
@@ -41,7 +41,7 @@ Simran's main languages are Python, TypeScript, JavaScript and C++. For applicat
 
 ## Experience
 Simran is currently a project intern at Havells, which she joined in mid-2026, working on offline appliance command parsing. The details of this work are confidential.
-From June to August 2025, Simran was a software engineering intern at KnitSpace, where she built a search and recommendation engine for e-commerce products: a structured query parser and a search engine with fuzzy matching, ranking and recommendations. This is the Kintsugi Search Engine project on her portfolio.
+From June to August 2025, Simran was a software engineering intern at KnitSpace, where she built a search and recommendation engine for e-commerce products: a structured query parser and a search engine with fuzzy matching, ranking and recommendations. This is the Kintsugi Search Engine project on her portfolio, which she rebuilt in December 2026.
 
 ## Internship at Havells
 Simran's internship at Havells is confidential work, so only its problem statement and objectives are shared here.
@@ -53,7 +53,7 @@ Everything else about the Havells internship, including methods, models, data an
 Simran won the Best Paper award at ComSIA 2026 for her published research on reinforcement learning for dynamic pricing. She ranked 17th globally in the WiDS Datathon 2025, among more than 1,000 international teams, and was selected for the Amazon ML Summer School 2026 cohort.
 
 ## Hackathons and leadership
-Simran was the lead organiser and technical lead of the Ignitrix Hackathon 2026 (Agent AI Hack Ignitrix), a state-level event at her college, where she also delivered a workshop on agentic AI using her Email Summarizer project as the worked example. Her team qualified in the Smart India Hackathon 2025 with TouristGuardian, a tourist-safety system for the tourism theme that uses blockchain-based digital IDs. The Synapse AI Tutor was built for a Gen AI class hackathon and assessed by the course's Gen AI teacher. Simran is also a core member of the AWS Student Builder Group, a student-led community for hands-on cloud learning, and the technical lead of her college's Data Science Club, where she organises workshops and mentors peers.
+Simran was the lead organiser and technical lead of the Ignitrix Hackathon 2026 (Agent AI Hack Ignitrix), a state-level event at her college, where she also delivered a workshop on agentic AI using her Email Summarizer project as the worked example. Her team qualified in the Smart India Hackathon 2025 with TouristGuardian, a tourist-safety system for the tourism theme that uses a blockchain for tamper-evident records. The Synapse AI Tutor was built for a Gen AI class hackathon and assessed by the course's Gen AI teacher. Simran is also a core member of the AWS Student Builder Group, a student-led community for hands-on cloud learning, and the technical lead of her college's Data Science Club, where she organises workshops and mentors peers.
 
 ## Interests
 Outside of building things, Simran is a keen reader with a particular love for literature.

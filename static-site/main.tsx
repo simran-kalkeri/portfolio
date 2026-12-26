@@ -4,10 +4,7 @@
 // otherwise, or if that server fails, the guide runs in notes-only mode: the same guardrails and
 // retrieval, answering by quoting the knowledge docs.
 import { createRoot } from "react-dom/client";
-import "../app/globals.css";
-import "../app/pixel-theme.css";
-import "../app/landing.css";
-import "../app/project-page.css";
+import "../app/library.css";
 import Page from "../app/page.tsx";
 import { notesAnswer } from "../lib/guide.ts";
 import { validateChatPayload } from "../lib/retrieval.ts";

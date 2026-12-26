@@ -118,7 +118,8 @@ EchoLens's README roadmap lists these next steps: persistent quotas and optional
 These are the public links for EchoLens.
 
 - Repository: https://github.com/simran-kalkeri/echolens
-- Live dashboard: https://simran-kalkeri.github.io/echolens/
+- Project site: https://simran-kalkeri.github.io/echolens/
+- Live dashboard: https://simran-kalkeri.github.io/echolens/app/
 - API: https://echolens-api-0ok3.onrender.com (readiness at `/api/ready`, Swagger docs at `/docs`, schema at `/openapi.json`)
 - Evaluation report: `docs/EVALUATION.md` in the repository
 - Architecture diagrams: `architectures/` in the repository

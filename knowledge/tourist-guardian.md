@@ -9,86 +9,95 @@ status: complete
 # TouristGuardian
 
 ## Summary
-TouristGuardian is a full-stack tourist safety and incident response system built by a team for Smart India Hackathon (SIH). Tourists register with face verification and get an on-chain ID on a local Ethereum blockchain; their movement is tracked on a live map (simulated IoT updates every 5 seconds), they can raise an SOS, and admins and police see alerts, risk zones and analytics on dashboards. It combines a React web app, a React Native mobile app, a Node/Express + MongoDB backend, a Solidity smart contract, and a small Python ML service for safety scores and anomaly detection.
+TouristGuardian looks out for people travelling in remote places. It follows a trip against its plan, notices when something goes wrong, and gets the right people looking. It has a phone app with an SOS button, a live control room, a trained detector and a blockchain registry that shows if a report was changed. A team first built it for Smart India Hackathon 2025, where the team qualified, and Simran rebuilt it in December 2026.
 
 ## Why Simran built it
 TouristGuardian was built by Simran's team for Smart India Hackathon 2025, under a tourism theme in which using blockchain was a requirement. The team focused on tourist safety in remote or unfamiliar areas, where authorities often lack a verified identity, a last known location and a quick way to raise and track an incident. They wanted the project to show identity, live location, geofenced risk zones, SOS handling and incident reports working together in one system, with the blockchain keeping identity and SOS records tamper-evident.
 
 ## The problem
-TouristGuardian addresses tourist safety in remote or unfamiliar areas, with seed locations in Northeast India such as Kaziranga, Tawang and Kohima. When a tourist goes missing or gets into trouble, authorities often lack a verified identity, a last known location and a quick way to raise and track an incident. The project tries to put identity, live location, geofenced risk zones, SOS handling and incident reports in one system, with identity records stored on a blockchain so they are tamper-evident.
+TouristGuardian addresses safety in remote areas, and is set in North-East India. A traveller can get lost, be hurt, be taken away or go quiet, and it can take a long time before anyone notices. When they do, the authorities may not know who the person is or where they were last seen.
 
 ## How it works
-TouristGuardian handles a tourist's trip in these steps:
-1. The tourist registers in the mobile app (name, Aadhaar or passport, trip dates, emergency contact, itinerary) and completes face verification with a photo; registration is refused without it. The blockchain registration job redacts the raw ID number and emergency contact and carries SHA-256 hashes instead, and the contract stores only a hash of the ID number.
-2. The backend assigns a wallet from a pool and registers the tourist on the `TouristRegistry` smart contract through a transaction queue with retries.
-3. Location updates arrive every 5 seconds from a server-side IoT simulation (or from the mobile app). Each update is checked against geofenced risk zones (circles or polygons stored in MongoDB); entering a high-risk zone creates a geofence alert.
-4. An anomaly detector flags GPS dropouts, long inactivity, route deviation, speed anomalies and location anomalies, with a severity and confidence.
-5. An SOS can be triggered from the app, by API, or by voice: a browser speech-recognition component listens for words like "help", "emergency" or "police".
-6. Alerts reach the admin and police dashboards in real time over WebSockets. Police can work with electronic FIR (E-FIR) records with statuses from pending to closed, assigned to a police station.
-7. Admins reset SOS states and can delete tourist records after the trip. The mobile app also shows nearby attractions fetched from OpenStreetMap's Overpass API.
+TouristGuardian handles a trip in these steps:
+1. The traveller starts a trip in the phone app with a name, an ID number, an emergency contact, dates and the places they plan to visit.
+2. The phone shares its position once a minute. Without signal it keeps everything and sends it later, with any SOS first.
+3. Walking into a risk zone warns the traveller and, for moderate and high risk zones, the control room.
+4. Every minute a detector compares the trip with its plan: how long since the last signal, how far off the route, whether the person is moving away, and whether they are standing still where nobody stops. An alarm comes with its reason in words.
+5. The big SOS button puts the person at the top of the control room with their last position and nearest police station. Only staff can close an SOS.
+6. Staff close alerts with a note and write incident reports. Each registration, SOS and report leaves a fingerprint on a blockchain.
+7. When the trip ends, the track, the last position and the emergency contact are deleted.
 
 ## Architecture
-TouristGuardian has five parts:
-- `frontend/`: React with Tailwind and Leaflet. Admin dashboard, police dashboard, analytics (KPIs, density heatmap, SOS timeline), risk zone editor, wallet pool and transaction queue admin pages, a blockchain status banner, voice SOS, and a language selector.
-- `mobile/`: a React Native app on Expo with registration (camera and gallery for face verification), a map screen and a recommendations screen.
-- `backend/`: Node/Express with MongoDB (Mongoose). Services for geofencing, anomaly detection, IoT simulation, wallet pool, wallet queue, transaction queue, blockchain status and recommendations; JWT authentication with role checks (admin, police, tourism department); audit middleware for registrations, SOS events and access to personal data; a WebSocket server; and cron cleanup jobs.
-- `contracts/` and `blockchain/`: the Solidity `TouristRegistry` contract (Solidity ^0.8.19), deployed with Truffle to a local Ganache chain, accessed from the backend with ethers.js.
-- `ml/`: a Python FastAPI service on a local port with a LightGBM safety-score model and an anomaly detector, trained on synthetic data.
+TouristGuardian has these parts:
+- `app/`: the phone app, built with Expo and React Native for Android, iOS and the web, in eight languages.
+- `web/`: the control room, built with React and Leaflet, with a live map, alerts, drawn risk zones and reports.
+- `server/`: a Node.js and Express API with a WebSocket live feed. Records go to MongoDB, or to a file when no database is set.
+- `core/`: distances, places, the trip simulator and the detector, shared by the server, the app and the project site.
+- `contracts/`: the Solidity `TouristRegistry` contract on an Ethereum chain, reached with ethers.
+- `ml/`: Python code that trains the LightGBM detector, and a benchmark.
 
 ## Key design decisions
-- TouristGuardian stores tourist identity and SOS state on a blockchain so records are tamper-evident, while keeping bulk and query-heavy data (locations, alerts, zones, E-FIRs) in MongoDB.
-- Only hashes of sensitive fields such as the ID number and emergency contact are stored with the on-chain record, and contract read functions for all tourists are admin-only.
-- A wallet pool and a transaction queue with retries were added so many registrations and SOS events don't fail on nonce clashes or a busy local chain.
-- A local Ganache chain was chosen over a public testnet for speed and zero cost during the hackathon.
-- Movement comes from an IoT simulation because real tracking devices were not available.
-- Face verification is called through a backend proxy so the verification service's key stays on the server.
-- The interface supports English and several Indian languages, including Hindi, Tamil, Punjabi, Telugu, Kannada and Assamese.
+- TouristGuardian keeps no passport or Aadhaar numbers. It stores a salted fingerprint, enough to check a number somebody shows.
+- No names, numbers or positions go on the blockchain, only fingerprints and dates.
+- Only police and admins can see an emergency contact, and every look is logged.
+- The trained model is a small set of trees that runs inside the Node.js server, so no separate Python service is needed.
+- The detector learned from trips in one set of places and is tested in places it had never seen.
+- If the blockchain is unreachable, stamps wait and arrive once it is back.
+- A face check at registration is optional and needs an outside service. Without one, people show as "not checked".
 
 ## Results and evaluation
-TouristGuardian's recorded metrics are for the ML service, trained on synthetic data. The LightGBM safety score model (0-100) reached test RMSE 5.03, MAE 4.00 and R² 0.936. The anomaly detection models (Isolation Forest and One-Class SVM) were set to flag about 10% of records as outliers.
-TouristGuardian's team qualified in the Smart India Hackathon 2025.
-TouristGuardian addressed the Smart India Hackathon 2025 tourism-theme problem of smart tourist safety monitoring and incident response, where a blockchain-based digital ID for tourists was a requirement.
+TouristGuardian's detector was tested on 1,200 simulated trips in places it had never seen, half of them with something going wrong.
+- It noticed 561 of 600 people in trouble, compared with 470 for fixed limits.
+- The typical time to notice was 24 minutes, compared with 55.
+- It raised 24 false alarms on 600 calm trips, compared with 388.
+- Fixed limits were quicker for a vehicle that speeds away: 7 minutes against 17. Somebody hurt was the hardest case, with 111 of 150 noticed.
+These are simulated trips, not real travellers. The team qualified in the Smart India Hackathon 2025.
 
 ## Tech stack
-- TouristGuardian's web frontend uses React, Tailwind CSS and Leaflet (maps, heatmaps).
-- Mobile: React Native with Expo (camera, image picker, location, notifications).
-- Backend: Node.js, Express, MongoDB with Mongoose, ws (WebSockets), node-cron, JWT auth, axios.
-- Blockchain: Solidity, Truffle, Ganache, ethers.js.
-- ML: Python, FastAPI, LightGBM, scikit-learn (Isolation Forest, One-Class SVM), pandas, NumPy.
-- External data: OpenStreetMap Overpass API for nearby attractions; an external face verification service.
-TouristGuardian verifies a tourist's identity by sending a live photo from the mobile app to a separate face-verification service through the backend; the service returns a match score, which is compared against a threshold before registration completes.
+- TouristGuardian's control room uses React, Vite and Leaflet.
+- Phone app: React Native with Expo.
+- Server: Node.js, Express, WebSockets, and MongoDB or a file.
+- Blockchain: Solidity, Hardhat and ethers.
+- Detector: LightGBM, trained in Python and run in JavaScript.
+- Places nearby come from OpenStreetMap.
 
 ## Challenges
-The hardest part of building TouristGuardian was keeping MongoDB and the blockchain in sync under a high volume of location updates and SOS events, which was solved by re-registering tourists missing on chain and adding a wallet pool and a transaction queue with retries.
-
-- TouristGuardian's README troubleshooting notes describe several problems solved during the build: the admin wallet having 0 ETH when Ganache restarted with different keys, solved by a fixed development mnemonic; "could not decode result data" errors when the backend used a stale contract address or ABI after redeploying; and MongoDB duplicate-key errors from old unique indexes, fixed by dropping them on startup.
-- Keeping MongoDB and the chain in sync: a tourist could exist in MongoDB but not on chain, so the backend re-registers them.
-- High transaction volume from frequent location updates and SOS events led to the wallet pool and transaction queue.
+The hardest part of building TouristGuardian was keeping MongoDB and the blockchain in sync under a high volume of location updates and SOS events. The hackathon version solved it by re-registering tourists missing on chain and adding a wallet pool and a transaction queue with retries. The rebuilt version keeps positions off the chain, and stamps that cannot be sent wait and arrive once when the chain is back.
 
 ## Next steps
-TouristGuardian runs on a local development blockchain with simulated location data and ML models trained on synthetic data. Its README roadmap includes on-chain event indexing for analytics and an offline-first mobile client; WebSocket updates, geofencing and JWT role-based access from the same roadmap are already in the project. Further directions include deployment beyond the local chain, real tracking devices, and training the ML models on real-world data.
+TouristGuardian has only been measured on simulated trips, so the natural next step is trying it with real travellers. The five risk zones that come with it are examples and need replacing with official ones before anyone relies on them.
 
 ## Links
 - Repository: https://github.com/simran-kalkeri/tourist-guardian
+- Project site: https://simran-kalkeri.github.io/tourist-guardian/
 
 ## Frequently asked questions
 **What is TouristGuardian?**
-A team project for Smart India Hackathon: a tourist safety system with on-chain tourist IDs, live location tracking, geofenced risk zones, SOS alerts, and admin and police dashboards.
+A safety system for people travelling in remote places: a phone app with an SOS button, a live control room, a detector that notices when a trip goes wrong, and tamper-evident records.
 
 **Why use a blockchain?**
-To keep tourist identity and SOS records tamper-evident. It runs on a local Ganache chain via a Solidity contract; detailed data lives in MongoDB.
+To show whether an SOS or a report was changed later. Each one leaves a fingerprint on an Ethereum contract, and an edited report stops matching. The hackathon theme also required blockchain.
 
 **Is the location tracking real?**
-Movement comes from a server-side IoT simulation updating every 5 seconds, and the mobile app can also send locations.
+The phone app shares the phone's real position once a minute. The demo and the benchmark simulate tourist movement with made-up travellers.
 
 **How can a tourist raise an SOS?**
-From the app, through the API, or by voice: the web app listens for keywords such as "help", "emergency", "SOS" or "police".
+With the big SOS button in the phone app. Without signal the SOS is kept, even if the app closes, and is sent first when the signal returns.
 
 **What does the ML part do?**
-A FastAPI service gives a 0-100 safety score (LightGBM, test R² 0.936 on synthetic data) and flags anomalies like GPS dropouts, inactivity or route deviation.
+A LightGBM model of 120 small trees watches how each trip compares with its plan. In simulated tests it noticed 561 of 600 people in trouble, with 24 false alarms on 600 calm trips.
+
+**How good or accurate is the TouristGuardian detector?**
+On 1,200 simulated trips it noticed 561 of 600 people in trouble, typically within 24 minutes, and raised 24 false alarms on 600 calm trips. Fixed limits noticed 470, typically within 55 minutes, with 388 false alarms.
+
+**What happens to people's data?**
+ID numbers are never stored, and the track, last position and emergency contact are deleted when the trip ends.
 
 **Is it deployed?**
-It runs locally.
+The project site is live at https://simran-kalkeri.github.io/tourist-guardian/. The full system runs on your own computer with one demo command.
 
 **Was it built alone?**
-No, it was a team project for Smart India Hackathon.
+The first version was a team project for Smart India Hackathon 2025. Simran rebuilt it in December 2026.
+
+**What changed in the rebuild?**
+The detector is now trained and tested against fixed limits, the app works without signal, personal data is kept to a minimum, and the server is tested against a real private blockchain. The voice SOS and the separate Python service from the hackathon version were removed.
